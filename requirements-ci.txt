@@ -41,6 +41,7 @@ mcp>=2.3,<3            # MCP server (mcp_server/): API + app tools for LLM clien
 
 # ─── Supporting libraries ─────────────────────────────────────────────────────
 tenacity>=8.0.0
+croniter>=2.0          # etl/schedule.py: cross-DAG sensor dates (Airflow ships it in the container)
 structlog>=24.0.0
 joblib>=1.3.0
 redis>=5.0.0

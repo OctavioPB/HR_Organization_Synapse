@@ -20,6 +20,8 @@ from datetime import datetime, timedelta
 from airflow.decorators import dag, task
 from airflow.sensors.external_task import ExternalTaskSensor
 
+from etl.schedule import ORG_HEALTH_CRON, latest_run_of
+
 logger = logging.getLogger(__name__)
 
 _DEFAULT_ARGS = {
@@ -45,7 +47,8 @@ def weekly_digest_dag():
     wait_for_org_health = ExternalTaskSensor(
         task_id="wait_for_org_health",
         external_dag_id="org_health_dag",
-        external_task_id="score_org_health",
+        external_task_id="compute_health",
+        execution_date_fn=latest_run_of(ORG_HEALTH_CRON),
         allowed_states=["success"],
         mode="reschedule",
         timeout=3600,

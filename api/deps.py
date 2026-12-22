@@ -12,6 +12,7 @@ Multi-tenant (F6):
 
 from __future__ import annotations
 
+import hmac
 import os
 from collections.abc import Generator
 
@@ -146,7 +147,24 @@ def require_role(*roles: str) -> Callable:
 # ─── Admin dependency (F6) ───────────────────────────────────────────────────
 
 
-_ADMIN_SECRET = os.environ.get("ADMIN_SECRET_KEY", "")
+def verify_admin_key(x_admin_key: str) -> None:
+    """Raise unless ``x_admin_key`` matches ADMIN_SECRET_KEY.
+
+    The secret is read on every call, so setting or rotating it needs no
+    restart, and the "disabled" check and the comparison always agree. The
+    comparison is constant-time.
+    """
+    secret = os.environ.get("ADMIN_SECRET_KEY", "")
+    if not secret:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Admin API is disabled — set ADMIN_SECRET_KEY to enable.",
+        )
+    if not x_admin_key or not hmac.compare_digest(x_admin_key.encode(), secret.encode()):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Invalid or missing X-Admin-Key header.",
+        )
 
 
 def get_admin_db(
@@ -158,19 +176,7 @@ def get_admin_db(
     Protect with ADMIN_SECRET_KEY env var.  If ADMIN_SECRET_KEY is not set,
     the admin endpoints are disabled (returns 503).
     """
-    if not _ADMIN_SECRET:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Admin API is disabled — set ADMIN_SECRET_KEY to enable.",
-        )
-
-    # Reload at call time so env var changes take effect without restart
-    secret = os.environ.get("ADMIN_SECRET_KEY", "")
-    if not x_admin_key or x_admin_key != secret:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Invalid or missing X-Admin-Key header.",
-        )
+    verify_admin_key(x_admin_key)
 
     conn = _open_connection()
     try:

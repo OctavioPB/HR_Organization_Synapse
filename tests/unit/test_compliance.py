@@ -460,15 +460,13 @@ class TestConsentEndpoint:
 
 
 class TestPurgeEndpoint:
-    def test_missing_admin_key_returns_403(self):
-        import api.deps
+    def test_missing_admin_key_returns_403(self, monkeypatch):
         from api.main import app
 
         client = TestClient(app, raise_server_exceptions=True)
-        # _ADMIN_SECRET is evaluated at import time; patch it so the route
-        # reaches the key-comparison check instead of returning 503.
-        with patch.object(api.deps, "_ADMIN_SECRET", "some-secret"):
-            resp = client.post("/compliance/purge")
+        # The secret is read per request: with one configured, a missing key is 403 (not 503).
+        monkeypatch.setenv("ADMIN_SECRET_KEY", "some-secret")
+        resp = client.post("/compliance/purge")
         assert resp.status_code == 403
 
     def test_returns_202_on_success(self, admin_client):

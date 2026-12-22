@@ -20,10 +20,13 @@ Tests cover:
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
+import time
 from unittest.mock import MagicMock, patch
 
 import pytest
+from fastapi import Request
 from fastapi.testclient import TestClient
 
 
@@ -42,11 +45,31 @@ def mock_conn():
 
 
 @pytest.fixture()
-def admin_client(monkeypatch):
+def db_conn(monkeypatch):
+    """Connection handed out by api.deps._open_connection (admin routes, webhook)."""
+    cursor = MagicMock()
+    cursor.__enter__ = lambda s: cursor
+    cursor.__exit__ = MagicMock(return_value=False)
+    conn = MagicMock()
+    conn.cursor.return_value = cursor
+    conn.closed = False
+    monkeypatch.setattr("api.deps._open_connection", lambda: conn)
+    return conn, cursor
+
+
+@pytest.fixture()
+def admin_client(monkeypatch, db_conn):
     monkeypatch.setenv("ADMIN_SECRET_KEY", "test-admin-secret")
+    monkeypatch.delenv("STRIPE_WEBHOOK_SECRET", raising=False)
     from api.main import app
 
     return TestClient(app, raise_server_exceptions=True)
+
+
+def _stripe_headers(payload: bytes, secret: str, ts: int | None = None) -> dict:
+    ts = int(time.time()) if ts is None else ts
+    sig = hmac.new(secret.encode(), f"{ts}.".encode() + payload, hashlib.sha256).hexdigest()
+    return {"Content-Type": "application/json", "Stripe-Signature": f"t={ts},v1={sig}"}
 
 
 # ─── Hash / key generation ────────────────────────────────────────────────────
@@ -116,6 +139,7 @@ class TestResolveTenant:
             "stripe_customer_id": None,
             "key_id": "key-uuid-001",
             "key_hash": key_hash,
+            "role": "hr_admin",
         }
 
     def test_valid_credentials_return_context(self, mock_conn):
@@ -129,6 +153,7 @@ class TestResolveTenant:
         assert ctx is not None
         assert ctx.slug == "acme"
         assert ctx.plan == "pro"
+        assert ctx.role == "hr_admin"
 
     def test_wrong_api_key_returns_none(self, mock_conn):
         from api.tenant import _hash_key, resolve_tenant
@@ -184,21 +209,11 @@ class TestRecordUsage:
 class TestTenantMiddleware:
     def test_header_extraction(self):
         from fastapi import FastAPI
-        from fastapi.testclient import TestClient
+
         from api.middleware.tenant_middleware import TenantMiddleware
 
         app = FastAPI()
         app.add_middleware(TenantMiddleware)
-
-        @app.get("/test")
-        def _test_route(request):
-            return {
-                "tenant_id": getattr(request.state, "tenant_id", ""),
-                "api_key": getattr(request.state, "api_key", ""),
-            }
-
-        # Import Request for the route
-        from fastapi import Request
 
         @app.get("/check")
         def _check(request: Request):
@@ -218,8 +233,8 @@ class TestTenantMiddleware:
         assert body["api_key"] == "secret"
 
     def test_missing_headers_sets_empty_strings(self):
-        from fastapi import FastAPI, Request
-        from fastapi.testclient import TestClient
+        from fastapi import FastAPI
+
         from api.middleware.tenant_middleware import TenantMiddleware
 
         app = FastAPI()
@@ -293,7 +308,7 @@ class TestAdminCreateTenant:
 
 
 class TestAdminListTenants:
-    def test_returns_200_with_list(self, admin_client):
+    def test_returns_200_with_list(self, admin_client, db_conn):
         from datetime import datetime
 
         rows = [
@@ -309,20 +324,8 @@ class TestAdminListTenants:
             }
         ]
 
-        mock_cursor = MagicMock()
-        mock_cursor.__enter__ = lambda s: mock_cursor
-        mock_cursor.__exit__ = MagicMock(return_value=False)
-        mock_cursor.fetchall.return_value = rows
-
-        mock_conn = MagicMock()
-        mock_conn.cursor.return_value = mock_cursor
-        mock_conn.closed = False
-
-        with patch("api.deps._open_connection", return_value=mock_conn):
-            resp = admin_client.get(
-                "/admin/tenants",
-                headers={"X-Admin-Key": "test-admin-secret"},
-            )
+        db_conn[1].fetchall.return_value = rows
+        resp = admin_client.get("/admin/tenants", headers={"X-Admin-Key": "test-admin-secret"})
         assert resp.status_code == 200
         body = resp.json()
         assert "tenants" in body
@@ -332,74 +335,54 @@ class TestAdminListTenants:
 
 
 class TestBillingWebhook:
-    def test_valid_event_returns_200(self, admin_client):
+    SECRET = "whsec_test"
+
+    def _post(self, client, payload: bytes, headers: dict):
+        return client.post("/billing/webhook", content=payload, headers=headers)
+
+    def test_valid_event_returns_200(self, admin_client, db_conn, monkeypatch):
+        monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", self.SECRET)
+        db_conn[1].fetchone.return_value = None  # not seen before
         payload = json.dumps(
-            {
-                "id": "evt_test_001",
-                "type": "invoice.paid",
-                "data": {"object": {"customer": "cus_001", "amount_due": 5000}},
-            }
+            {"id": "evt_test_001", "type": "invoice.paid", "data": {"object": {"customer": "cus_001"}}}
         ).encode()
-
-        mock_cursor = MagicMock()
-        mock_cursor.__enter__ = lambda s: mock_cursor
-        mock_cursor.__exit__ = MagicMock(return_value=False)
-        mock_cursor.fetchone.return_value = None  # not duplicate
-
-        mock_conn = MagicMock()
-        mock_conn.cursor.return_value = mock_cursor
-        mock_conn.closed = False
-
-        with patch("api.routers.billing.psycopg2.connect", return_value=mock_conn):
-            resp = admin_client.post(
-                "/billing/webhook",
-                content=payload,
-                headers={"Content-Type": "application/json"},
-            )
+        resp = self._post(admin_client, payload, _stripe_headers(payload, self.SECRET))
         assert resp.status_code == 200
+        assert resp.json()["status"] == "ok"
 
-    def test_duplicate_event_returns_duplicate_status(self, admin_client):
-        payload = json.dumps(
-            {
-                "id": "evt_dup_001",
-                "type": "invoice.paid",
-                "data": {"object": {"customer": "cus_001"}},
-            }
-        ).encode()
-
-        mock_cursor = MagicMock()
-        mock_cursor.__enter__ = lambda s: mock_cursor
-        mock_cursor.__exit__ = MagicMock(return_value=False)
-        mock_cursor.fetchone.return_value = {"1": 1}  # already processed
-
-        mock_conn = MagicMock()
-        mock_conn.cursor.return_value = mock_cursor
-
-        with patch("api.routers.billing.psycopg2.connect", return_value=mock_conn):
-            resp = admin_client.post(
-                "/billing/webhook",
-                content=payload,
-                headers={"Content-Type": "application/json"},
-            )
+    def test_duplicate_event_returns_duplicate_status(self, admin_client, db_conn, monkeypatch):
+        monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", self.SECRET)
+        db_conn[1].fetchone.return_value = {"1": 1}  # already processed
+        payload = json.dumps({"id": "evt_dup_001", "type": "invoice.paid", "data": {"object": {}}}).encode()
+        resp = self._post(admin_client, payload, _stripe_headers(payload, self.SECRET))
         assert resp.status_code == 200
         assert resp.json()["status"] == "duplicate"
 
     def test_invalid_signature_returns_400(self, admin_client, monkeypatch):
-        monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", "real-secret")
-        import api.routers.billing as billing_mod
-
-        billing_mod._STRIPE_WEBHOOK_SECRET = "real-secret"
-
+        monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", self.SECRET)
         payload = b'{"id":"evt_bad","type":"invoice.paid","data":{"object":{}}}'
-        resp = admin_client.post(
-            "/billing/webhook",
-            content=payload,
-            headers={
-                "Content-Type": "application/json",
-                "Stripe-Signature": "t=123,v1=invalid",
-            },
-        )
-        assert resp.status_code == 400
+        headers = {"Content-Type": "application/json", "Stripe-Signature": f"t={int(time.time())},v1=invalid"}
+        assert self._post(admin_client, payload, headers).status_code == 400
 
-        # Restore
-        billing_mod._STRIPE_WEBHOOK_SECRET = ""
+    def test_unsigned_webhook_refused_when_secret_unset(self, admin_client):
+        # Fail closed: without a secret anyone could post plan changes.
+        payload = b'{"id":"evt_x","type":"customer.subscription.updated","data":{"object":{}}}'
+        resp = self._post(admin_client, payload, {"Content-Type": "application/json"})
+        assert resp.status_code == 503
+
+    def test_replayed_signature_rejected(self, admin_client, monkeypatch):
+        monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", self.SECRET)
+        payload = b'{"id":"evt_old","type":"invoice.paid","data":{"object":{}}}'
+        old = int(time.time()) - 3600
+        assert self._post(admin_client, payload, _stripe_headers(payload, self.SECRET, ts=old)).status_code == 400
+
+    def test_any_v1_signature_may_match_during_rotation(self):
+        from api.routers.billing import _validate_stripe_signature
+
+        body, ts = b"{}", 1_700_000_000
+        good = hmac.new(b"new", f"{ts}.".encode() + body, hashlib.sha256).hexdigest()
+        header = f"t={ts},v1=deadbeef,v1={good}"
+        assert _validate_stripe_signature(body, header, "new", now=ts)
+        assert not _validate_stripe_signature(body, header, "", now=ts)
+        assert not _validate_stripe_signature(body, "garbage", "new", now=ts)
+        assert not _validate_stripe_signature(body, f"t={ts},v1=\u00e9", "new", now=ts)  # non-ASCII → 400, not 500

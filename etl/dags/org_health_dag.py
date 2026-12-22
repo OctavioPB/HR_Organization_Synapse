@@ -22,6 +22,8 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.sensors.external_task import ExternalTaskSensor
 
+from etl.schedule import GRAPH_BUILDER_CRON, ORG_HEALTH_CRON, latest_run_of
+
 logger = logging.getLogger(__name__)
 
 _API_URL = os.environ.get("API_INTERNAL_URL", "http://api:8000")
@@ -219,7 +221,7 @@ def _deliver_email(
 with DAG(
     dag_id="org_health_dag",
     description="Weekly Org Health Score computation and executive briefing delivery",
-    schedule_interval="0 6 * * 1",  # Every Monday 06:00 UTC
+    schedule_interval=ORG_HEALTH_CRON,  # Every Monday 06:00 UTC
     start_date=datetime(2025, 1, 6),
     catchup=False,
     default_args=default_args,
@@ -229,6 +231,7 @@ with DAG(
         task_id="wait_for_graph_builder",
         external_dag_id="graph_builder_dag",
         external_task_id="compute_metrics",
+        execution_date_fn=latest_run_of(GRAPH_BUILDER_CRON),
         timeout=3600,
         mode="reschedule",
         poke_interval=300,
