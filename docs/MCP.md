@@ -6,7 +6,7 @@ The MCP server lets an LLM client (Claude Code, Claude Desktop, an IDE assistant
 - Draft a succession brief.
 - Model merging HR into Sales.
 
-It is a thin layer over the REST API, so the LLM sees exactly what a dashboard user with the same API key would see. Code: [`mcp_server/`](../mcp_server).
+It is a thin layer over the REST API, so the LLM sees exactly what a dashboard user sees. Code: [`mcp_server/`](../mcp_server).
 
 ```
 LLM client ──MCP (stdio or HTTP)──► mcp_server ──HTTP──► FastAPI (api/) ──► Postgres
@@ -61,7 +61,7 @@ The HTTP transport has no authentication of its own. Keep it on localhost, or pu
 | `SYNAPSE_TIMEOUT` | `60` | Request timeout, in seconds |
 | `MCP_TRANSPORT`, `MCP_HOST`, `MCP_PORT` | `stdio`, `127.0.0.1`, `8765` | Defaults for the command-line flags |
 
-**Use the least-privileged key that does the job.** Individual churn probabilities are `hr_admin` data. A `manager` key limits the LLM to what a manager may see, because the API enforces roles, not the MCP server.
+**Roles are not a safeguard yet.** The API's data routes don't check `X-Tenant-ID`, `X-Api-Key` or the key's role today, so the MCP server sees everything a dashboard user sees, whatever key it holds ([ARCHITECTURE §4](ARCHITECTURE.md#4-multi-tenancy-and-access-control)). Network placement is the control: run the server and the API where only intended users can reach them. Once roles are enforced, give the server the least-privileged key that does the job; the MCP server will need no changes, because it already forwards the headers.
 
 ## 3. What it exposes
 

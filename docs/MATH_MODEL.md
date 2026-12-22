@@ -649,7 +649,7 @@ Real data has no "who is truly withdrawing" labels, and no HR records: for churn
 
 Fetch the data with `python scripts/fetch_external_data.py`; it is not committed, because SNAP states no redistribution license. The tests skip when it is absent, and CI fetches it on a best-effort basis. Please cite Yin et al. (KDD 2017), Leskovec et al. (TKDD 2007) and Paranjape et al. (WSDM 2017) when publishing results.
 
-The full tables are in the [README](../README.md#validation--results). What these results mean for decisions is in [LESSONS_LEARNED.md](LESSONS_LEARNED.md).
+The full tables are in [VALIDATION.md](VALIDATION.md). What these results mean for decisions is in [LESSONS_LEARNED.md](LESSONS_LEARNED.md).
 
 ---
 

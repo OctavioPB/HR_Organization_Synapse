@@ -156,9 +156,19 @@ This was worse than missing features. The request-time `search_path` is `tenant,
 **What happened:** After a crashed uvicorn, port 8000 stayed in LISTEN with no owning process.
 **Workaround:** API dev port moved to 8001 and `demo.ps1` clears ports. The README still documents 8000.
 
-### 2.8 Excluded tests rot 🔴
-**What happened:** `test_tenant.py` and `test_compliance.py` were excluded from CI after a `TenantContext` change broke their fixtures. They still fail. Meanwhile the README reports 100 % coverage for `graph/compliance.py`, which comes from that excluded file.
+### 2.8 Excluded tests rot ✅
+**What happened:** `test_tenant.py` and `test_compliance.py` were excluded from CI after a `TenantContext` change broke their fixtures. Meanwhile the README reported 100 % coverage for `graph/compliance.py`, which came from that excluded file. By December 2026 `test_compliance.py` had started passing again unnoticed, and `test_tenant.py` was failing for three unrelated reasons: mocks without `role`, a patch target that no longer existed, and tests that opened a real Postgres connection.
 **Lesson:** An `--ignore` needs an owner and a date. Otherwise it's permanent.
+**Changed:** both files are fixed and back in CI. The admin key is read per request, so tests set it with `monkeypatch.setenv` instead of patching a module constant.
+
+### 2.9 An access model documented but not wired in 🔴
+**What happened:** the architecture, DPIA, privacy page and MCP guide all described per-tenant schemas and role-filtered responses (`manager` keys never receive numeric scores). In code, 55 data routes use `get_db`, which opens the public schema and checks no credentials. Only `/billing/usage` uses `get_tenant_db`; `require_role` guards three scenario routes. Without a resolved tenant, `get_current_role` defaults to `hr_admin`, so the headers are ignored and every caller sees everything.
+**Lesson:** a security control needs a test that fails when it is missing: a request with a `manager` key must get 403 or a redacted body. A dependency that defaults to the most privileged role turns a missing wire-up into silent full access.
+**Changed:** the docs now say what is enforced. Wiring `get_tenant_db` and role checks into every data route, and giving the frontend a credential, is open item 10.
+
+### 2.10 Cross-DAG sensors that could never succeed ✅
+**What happened:** seven `ExternalTaskSensor`s waited on a DAG with a different schedule and set neither `execution_delta` nor `execution_date_fn`. Airflow then looks for an upstream run with the sensor's own logical date, which never exists. Churn scoring (daily), plus succession, equity, org health, knowledge scoring and the weekly digest, would wait out their timeout and fail. The weekly digest also waited for an `org_health_dag` task called `score_org_health`; the task is `compute_health`. Two schedule comments still described a graph build at 01:00; it runs at 02:00.
+**Changed:** `etl/schedule.py` holds the upstream crons, which both sides import, and `latest_run_of(cron)` targets the upstream's latest run that has started. Churn scoring moved from 01:30 to 02:30 so it scores the same day's graph. `tests/unit/test_dag_schedule.py` fails if a sensor has no date function or names a task its upstream DAG doesn't have.
 
 ---
 
@@ -203,7 +213,7 @@ Observed while capturing the screenshots in these docs (seeded demo, 120 employe
 **Partly fixed:** MATH_MODEL.md reconstructs those sections from the source.
 
 ### 4.3 Placeholders ship 🟡
-**What happened:** README badges pointed at `YOUR_ORG/…` until November 2026. The README still documents API port 8000 while dev runs on 8001.
+**What happened:** README badges pointed at `YOUR_ORG/…` until November 2026. Until December 2026 the README, SETUP and Makefile documented API port 8000 while dev ran on 8001; all now say 8001.
 **Lesson:** Grep for placeholders (`YOUR_`, `TODO`, `changeme`) in the release checklist ([ENGINEERING §7](ENGINEERING.md#7-release-checklist)).
 
 ### 4.4 Synthetic validation is necessary, not sufficient 🟡
@@ -214,6 +224,8 @@ Observed while capturing the screenshots in these docs (seeded demo, 120 employe
 
 ## 5. Open items, ranked
 
+Resolved in December 2026: the consent/active filter on dashboard edge queries (former item 2), `test_tenant.py` and `test_compliance.py` back in CI (2.8, former item 6), cross-DAG sensors that could never succeed (2.10), and a Stripe webhook that accepted unsigned events when no secret was set.
+
 Resolved in November 2026: dependency pins and boot smoke test (2.1), tenants provisioned from migrations (2.2), profile risk badge and ego-network chart coloring (3.1), equity small-group suppression (3.5).
 
 | # | Item | Lesson | Effort |
@@ -223,7 +235,6 @@ Also resolved in November 2026: employees have unique identifiers (work e-mail, 
 | # | Item | Lesson | Effort |
 |---|---|---|---|
 | 1 | Run `scripts/migrate_tenants.py` against any environment with tenants provisioned before the 2.2 fix | 2.2 | S |
-| 2 | **Privacy:** add the consent/active filter to the dashboard edge queries (`fetch_graph_edges`, ego-network edges in `api/db.py`) | 3.5 | S |
 | 3 | Re-run the graph, risk and health DAGs (or re-seed) so stored scores reflect the corrected math | 1.12–1.14 | S |
 | 4 | Apply migration 018 (`sudden_withdrawal` alert type) to existing databases; run `scripts/migrate_tenants.py` for tenant schemas | 1.14 | S |
 | 5 | Backtest SPOF weights on real departures (impact reports) and refit per tenant once there are enough labels: today's weights are fitted to one real network + one synthetic org | 1.18 | L |
@@ -231,10 +242,12 @@ Also resolved in November 2026: employees have unique identifiers (work e-mail, 
 | 5b | Suppress `sudden_withdrawal` alerts during HRIS-recorded leave (vacations look identical) | 1.17 | S |
 | 5c | Apply migration 019 and let `churn_gnn_score` run daily: the churn model cannot train until the feature log holds ≥ 90 days plus enough leavers (≥ 20 in the training fold) | 1.19 | S |
 | 5f | Monitor churn calibration in production (held-out ECE is logged; consider refitting the intercept to the most recent elapsed base rate) | 1.19 | M |
-| 6 | Fix and re-enable `test_tenant.py`, `test_compliance.py` | 2.8 | S |
 | 7 | Isolate cache unit tests from a live local Redis (two tests fail when one is running on :6379) | 2.8 | S |
 | 8 | Unify the dashboard silo KPI with department-level alerts | 3.3 | S |
 | 9 | Make `seed_dev.py` idempotent; seed recent hires and score history | 2.5, 3.4 | M |
+| 10 | **Security:** enforce tenant resolution and roles on every data route (`get_tenant_db` + `require_role`, or a redacting response layer for `manager`/`analyst`/`executive`), give the frontend a credential, and add a test per role | 2.9 | L |
+| 11 | **Security:** the Admin Panel reads `VITE_ADMIN_KEY` into the browser bundle, so the admin secret ships to every visitor of a production build; move admin actions behind a server-side session | 2.9 | M |
+| 12 | `/internal/alerts/broadcast` accepts any caller when `INTERNAL_API_KEY` is empty; require it outside local development | 2.9 | S |
 
 ---
 
