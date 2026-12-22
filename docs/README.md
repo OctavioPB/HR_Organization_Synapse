@@ -30,6 +30,7 @@ Start with the [project README](../README.md). The pages below are grouped by wh
 | [DEVELOPMENT.md](DEVELOPMENT.md) | run the tests, linters and coverage |
 | [Decisions.md](Decisions.md) | look up why each technology and design choice was made (ADR-style) |
 | [LESSONS_LEARNED.md](LESSONS_LEARNED.md) | learn what went wrong, what changed, and what's still open |
+| [thesis/](thesis/README.md) | read the whole project as an academic review, in English or Spanish (PDF) |
 
 **Privacy and compliance**
 
