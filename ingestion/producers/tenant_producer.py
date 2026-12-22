@@ -21,13 +21,15 @@ from __future__ import annotations
 import json
 import logging
 import os
-
-from kafka import KafkaProducer
-from kafka.admin import KafkaAdminClient, NewTopic
-from kafka.errors import KafkaError, TopicAlreadyExistsError
+from typing import TYPE_CHECKING
 
 from ingestion.producers.base_producer import BaseProducer
 from ingestion.schemas.collaboration_event import CollaborationEvent
+
+if TYPE_CHECKING:
+    # kafka-python is imported lazily so tenant_topic() and the wrapper can be
+    # imported (and unit-tested) without the Kafka client installed.
+    from kafka import KafkaProducer
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +48,9 @@ def ensure_topic(tenant_slug: str, bootstrap_servers: str) -> None:
 
     Idempotent — silently ignores TopicAlreadyExistsError.
     """
+    from kafka.admin import KafkaAdminClient, NewTopic
+    from kafka.errors import TopicAlreadyExistsError
+
     topic_name = tenant_topic(tenant_slug)
     admin = KafkaAdminClient(bootstrap_servers=bootstrap_servers.split(","))
     try:
@@ -154,6 +159,8 @@ class TenantAwareProducer:
 
     def _publish(self, event: CollaborationEvent, kafka_producer: KafkaProducer) -> None:
         """Publish one event to the tenant-namespaced topic."""
+        from kafka.errors import KafkaError
+
         try:
             kafka_producer.send(self._topic, value=event.model_dump(mode="json"))
         except KafkaError as exc:
@@ -167,6 +174,8 @@ class TenantAwareProducer:
 
     @staticmethod
     def _build_kafka_producer(bootstrap_servers: str) -> KafkaProducer:
+        from kafka import KafkaProducer
+
         return KafkaProducer(
             bootstrap_servers=bootstrap_servers.split(","),
             value_serializer=lambda v: json.dumps(v).encode("utf-8"),

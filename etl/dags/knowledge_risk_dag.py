@@ -24,6 +24,8 @@ from datetime import date, datetime, timedelta
 from airflow.decorators import dag, task
 from airflow.sensors.external_task import ExternalTaskSensor
 
+from etl.schedule import GRAPH_BUILDER_CRON, KNOWLEDGE_INGEST_CRON, latest_run_of
+
 logger = logging.getLogger(__name__)
 
 _DEFAULT_ARGS: dict = {
@@ -43,7 +45,7 @@ _DEFAULT_ARGS: dict = {
 @dag(
     dag_id="knowledge_ingest",
     description="Daily Confluence + Notion document metadata ingestion",
-    schedule="30 0 * * *",  # 00:30 UTC daily
+    schedule=KNOWLEDGE_INGEST_CRON,  # 00:30 UTC daily
     start_date=datetime(2025, 1, 1),
     catchup=False,
     default_args=_DEFAULT_ARGS,
@@ -150,6 +152,7 @@ def knowledge_score_dag():
         task_id="wait_for_knowledge_ingest",
         external_dag_id="knowledge_ingest",
         external_task_id="log_ingestion_summary",
+        execution_date_fn=latest_run_of(KNOWLEDGE_INGEST_CRON),
         allowed_states=["success"],
         mode="reschedule",
         timeout=3600,
@@ -161,6 +164,7 @@ def knowledge_score_dag():
         task_id="wait_for_graph_builder",
         external_dag_id="graph_builder_dag",
         external_task_id="compute_metrics",
+        execution_date_fn=latest_run_of(GRAPH_BUILDER_CRON),
         allowed_states=["success"],
         mode="reschedule",
         timeout=7200,

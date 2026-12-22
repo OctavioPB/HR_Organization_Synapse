@@ -25,6 +25,8 @@ from datetime import date, datetime, timedelta
 from airflow.decorators import dag, task
 from airflow.sensors.external_task import ExternalTaskSensor
 
+from etl.schedule import GRAPH_BUILDER_CRON, latest_run_of
+
 logger = logging.getLogger(__name__)
 
 _DEFAULT_ARGS: dict = {
@@ -149,7 +151,7 @@ temporal_gnn_train_dag()
 @dag(
     dag_id="temporal_gnn_score",
     description="Daily temporal anomaly scoring — writes to temporal_anomaly_scores",
-    schedule="0 2 * * *",  # Every day at 02:00 UTC (after graph_builder_dag at 01:00)
+    schedule="0 2 * * *",  # Every day at 02:00 UTC; waits for the graph build that starts at the same time
     start_date=datetime(2025, 1, 1),
     catchup=False,
     default_args=_DEFAULT_ARGS,
@@ -160,6 +162,7 @@ def temporal_gnn_score_dag():
         task_id="wait_for_graph_builder",
         external_dag_id="graph_builder_dag",
         external_task_id="compute_metrics",
+        execution_date_fn=latest_run_of(GRAPH_BUILDER_CRON),
         allowed_states=["success"],
         mode="reschedule",
         timeout=3600,

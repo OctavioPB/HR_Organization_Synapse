@@ -136,7 +136,7 @@ Replayability is particularly important here: if the graph schema changes (e.g.,
 
 **Why.** Airflow provides: (1) a visual UI showing DAG run history, task status, and logs — critical for debugging why the system produced a given risk score on a given day; (2) retry logic with exponential backoff built into the task framework; (3) ExternalTaskSensor to declare cross-DAG dependencies (e.g., churn scoring must not run until graph building completes); (4) configurable scheduling with cron expressions.
 
-**Alternative considered.** Cron jobs (native OS scheduler). Rejected because cron provides no visibility into job history, no retry logic, no dependency management between jobs, and no alerting on failures. If the graph builder DAG fails at 02:00, the churn scorer should not run at 01:30 the next day with stale data. Cron cannot express this dependency.
+**Alternative considered.** Cron jobs (native OS scheduler). Rejected because cron provides no visibility into job history, no retry logic, no dependency management between jobs, and no alerting on failures. If the graph builder DAG fails at 02:00, the churn scorer should not run at 02:30 the same day with stale data. Cron cannot express this dependency.
 
 **Alternative considered.** Celery Beat. Rejected because Celery Beat is a periodic task scheduler, not a DAG orchestrator. It does not support task dependencies, does not have a built-in web UI for pipeline monitoring, and does not have a concept of backfill (re-running historical pipeline runs).
 
@@ -158,7 +158,7 @@ Replayability is particularly important here: if the graph schema changes (e.g.,
 
 **What was decided.**
 - `graph_builder_dag`: daily at 02:00 UTC
-- `churn_gnn_score`: daily at 01:30 UTC, waits for `graph_builder_dag` via `ExternalTaskSensor`
+- `churn_gnn_score`: daily at 02:30 UTC, waits for `graph_builder_dag` via `ExternalTaskSensor`
 - `succession_dag`: weekly (Sunday) at 04:00 UTC
 - `org_health_dag`: weekly schedule, depends on graph metrics
 
@@ -397,9 +397,9 @@ with default weights 0.40 / 0.25 / 0.35 (sum = 1.0).
 
 ### Decision: Vite Proxy for API Calls
 
-**What was decided.** `vite.config.js` proxies all `/api` prefixed requests to `http://localhost:8000`, stripping the `/api` prefix before forwarding.
+**What was decided.** `vite.config.js` proxies all `/api` prefixed requests to `http://localhost:8001`, stripping the `/api` prefix before forwarding.
 
-**Why.** During development, the frontend runs on port 5173 and the API on port 8000. Browser same-origin policy would block direct API calls from 5173 to 8000. The Vite proxy forwards requests from the same origin (5173) to the API, bypassing CORS. This also means the frontend code uses `/api/graph/snapshot` rather than `http://localhost:8000/graph/snapshot`, so the URL is environment-agnostic and works identically in development and production (where both are served from the same origin).
+**Why.** During development, the frontend runs on port 5173 and the API on port 8001 (8000 is avoided because of orphaned sockets on Windows; see ENGINEERING §3). Browser same-origin policy would block direct API calls from 5173 to 8001. The Vite proxy forwards requests from the same origin (5173) to the API, bypassing CORS. This also means the frontend code uses `/api/graph/snapshot` rather than `http://localhost:8001/graph/snapshot`, so the URL is environment-agnostic and works identically in development and production (where both are served from the same origin).
 
 ---
 
@@ -447,7 +447,7 @@ with default weights 0.40 / 0.25 / 0.35 (sum = 1.0).
 
 ### Decision: A Configurable Synthetic Data Generator for Development and Demo
 
-**What was decided.** `data/synthetic/generate_org_data.py` generates realistic collaboration edge lists for a configurable number of employees over a configurable number of days. The generator models three departments (Engineering, Sales, HR), connector employees with cross-department edges, and optionally a withdrawal pattern (declining edge count over time for a selected employee).
+**What was decided.** `scripts/generate_org_data.py` generates realistic collaboration edge lists for a configurable number of employees over a configurable number of days. The generator models three departments (Engineering, Sales, HR), connector employees with cross-department edges, and optionally a withdrawal pattern (declining edge count over time for a selected employee).
 
 **Why.** The system requires graph data with specific structural properties to demonstrate its value: a bridge node with high betweenness centrality, a siloed department, and a withdrawing employee whose SPOF score rises over time. Real organizational data is not available in a demo or development context. The generator allows every demo to produce the same structural properties while generating different specific employee IDs and timestamps, making each run feel fresh.
 

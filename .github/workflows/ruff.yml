@@ -41,13 +41,13 @@ jobs:
       # appear as inline comments on the PR diff.
       - name: ruff check
         run: |
-          ruff check graph/ ml/ ingestion/ api/ etl/ tests/ \
+          ruff check graph/ ml/ ingestion/ api/ etl/ mcp_server/ scripts/ tests/ \
             --output-format=github
 
       # ── Format ─────────────────────────────────────────────────────────────
       - name: ruff format --check
         run: |
-          ruff format --check graph/ ml/ ingestion/ api/ etl/ tests/
+          ruff format --check graph/ ml/ ingestion/ api/ etl/ mcp_server/ scripts/ tests/
 
       # ── Diff hint on format failure ────────────────────────────────────────
       # Shows exactly what ruff format would change so the author doesn't need
@@ -55,4 +55,4 @@ jobs:
       - name: Show format diff (on failure)
         if: failure()
         run: |
-          ruff format graph/ ml/ ingestion/ api/ etl/ tests/ --diff
+          ruff format graph/ ml/ ingestion/ api/ etl/ mcp_server/ scripts/ tests/ --diff

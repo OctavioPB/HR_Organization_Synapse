@@ -9,7 +9,7 @@ Usage:
     python scripts/reset_db.py --yes      # non-interactive (CI / scripting)
     python scripts/reset_db.py --yes --seed   # reset then immediately reseed
 
-    """
+"""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 except ImportError:
     pass
@@ -65,10 +66,10 @@ _TABLES = [
 
 def _db_params() -> dict:
     return {
-        "host":     os.environ.get("POSTGRES_HOST", "localhost"),
-        "port":     int(os.environ.get("POSTGRES_PORT", "5433")),
-        "dbname":   os.environ.get("POSTGRES_DB", "org_synapse"),
-        "user":     os.environ.get("POSTGRES_USER", "opb"),
+        "host": os.environ.get("POSTGRES_HOST", "localhost"),
+        "port": int(os.environ.get("POSTGRES_PORT", "5433")),
+        "dbname": os.environ.get("POSTGRES_DB", "org_synapse"),
+        "user": os.environ.get("POSTGRES_USER", "opb"),
         "password": os.environ.get("POSTGRES_PASSWORD", "changeme"),
     }
 
@@ -110,6 +111,7 @@ def reset(yes: bool) -> None:
     # Flush Redis cache so stale snapshots are not served after the reset
     try:
         from api.cache import flush_all
+
         n = flush_all()
         if n:
             print(f"  OK  Flushed {n} Redis cache key(s).\n")
@@ -119,10 +121,10 @@ def reset(yes: bool) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Reset the org_synapse dev database.")
-    parser.add_argument("--yes",  "-y", action="store_true", help="Skip confirmation prompt")
-    parser.add_argument("--seed",        action="store_true", help="Run seed_dev.py after reset")
-    parser.add_argument("--employees",   type=int, default=120, help="Employees to seed (default 120)")
-    parser.add_argument("--days",        type=int, default=60,  help="Days of events to seed (default 60)")
+    parser.add_argument("--yes", "-y", action="store_true", help="Skip confirmation prompt")
+    parser.add_argument("--seed", action="store_true", help="Run seed_dev.py after reset")
+    parser.add_argument("--employees", type=int, default=120, help="Employees to seed (default 120)")
+    parser.add_argument("--days", type=int, default=60, help="Days of events to seed (default 60)")
     args = parser.parse_args()
 
     reset(yes=args.yes)
@@ -131,9 +133,7 @@ def main() -> None:
         seed_script = Path(__file__).parent / "seed_dev.py"
         print("  Running seed_dev.py …\n")
         result = subprocess.run(
-            [sys.executable, str(seed_script),
-             "--employees", str(args.employees),
-             "--days",      str(args.days)],
+            [sys.executable, str(seed_script), "--employees", str(args.employees), "--days", str(args.days)],
             check=False,
         )
         sys.exit(result.returncode)

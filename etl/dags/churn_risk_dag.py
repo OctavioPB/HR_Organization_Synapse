@@ -8,7 +8,7 @@ leakage-free split (see ml/churn/model.py docstring).
 
 Schedules:
     churn_gnn_train   — every Sunday at 02:00 UTC (weekly model refresh)
-    churn_gnn_score   — every day    at 01:30 UTC (daily inference)
+    churn_gnn_score   — every day    at 02:30 UTC (daily inference)
 
 Dependency:
     graph_builder_dag must have run on the same date before churn_gnn_score
@@ -30,6 +30,8 @@ from datetime import date, datetime, timedelta
 
 from airflow.decorators import dag, task
 from airflow.sensors.external_task import ExternalTaskSensor
+
+from etl.schedule import GRAPH_BUILDER_CRON, latest_run_of
 
 logger = logging.getLogger(__name__)
 
@@ -136,7 +138,7 @@ churn_gnn_train_dag()
 @dag(
     dag_id="churn_gnn_score",
     description="Daily ChurnGAT scoring — writes to churn_scores",
-    schedule="30 1 * * *",  # Every day at 01:30 UTC (after graph_builder_dag at 01:00)
+    schedule="30 2 * * *",  # Every day at 02:30 UTC; waits for that day's 02:00 graph build
     start_date=datetime(2025, 1, 1),
     catchup=False,
     default_args=_DEFAULT_ARGS,
@@ -148,6 +150,7 @@ def churn_gnn_score_dag():
         task_id="wait_for_graph_builder",
         external_dag_id="graph_builder_dag",
         external_task_id="compute_metrics",
+        execution_date_fn=latest_run_of(GRAPH_BUILDER_CRON),
         allowed_states=["success"],
         mode="reschedule",
         timeout=3600,

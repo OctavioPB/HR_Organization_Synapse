@@ -63,7 +63,7 @@ def fetch_graph_nodes(snapshot_date: date, conn) -> list[dict]:
                 gs.clustering,
                 gs.community_id
             FROM graph_snapshots gs
-            JOIN employees e ON gs.employee_id = e.id
+            JOIN employees e ON gs.employee_id = e.id AND e.consent = true
             WHERE gs.snapshot_date = %s
             ORDER BY gs.betweenness DESC NULLS LAST
             """,
@@ -84,6 +84,10 @@ def fetch_graph_edges(snapshot_date: date, window_days: int, conn) -> list[dict]
                 re.target_id::text AS target,
                 SUM({weighted_edge_sql("re")}) AS weight
             FROM raw_events re
+            -- Same population as the graph builder: people who opted out or left
+            -- must not appear, not even as an anonymous edge endpoint.
+            JOIN employees es ON re.source_id = es.id AND es.consent = true AND es.active = true
+            JOIN employees et ON re.target_id = et.id AND et.consent = true AND et.active = true
             WHERE re.ts BETWEEN %s::timestamptz AND %s::timestamptz
             GROUP BY re.source_id, re.target_id
             ORDER BY weight DESC
@@ -121,7 +125,7 @@ def fetch_ego_network(
                 rs.flag,
                 rs.scored_at::date AS risk_scored_at
             FROM graph_snapshots gs
-            JOIN employees e ON gs.employee_id = e.id
+            JOIN employees e ON gs.employee_id = e.id AND e.consent = true
             -- Latest SPOF score on or before the snapshot date (NULLs if never scored).
             LEFT JOIN LATERAL (
                 SELECT r.spof_score, r.flag, r.scored_at
@@ -150,10 +154,12 @@ def fetch_ego_network(
         cur.execute(
             """
             SELECT DISTINCT
-                CASE WHEN source_id::text = %s THEN target_id ELSE source_id END AS neighbor_id
-            FROM raw_events
-            WHERE ts BETWEEN %s::timestamptz AND %s::timestamptz
-              AND (source_id::text = %s OR target_id::text = %s)
+                CASE WHEN re.source_id::text = %s THEN re.target_id ELSE re.source_id END AS neighbor_id
+            FROM raw_events re
+            JOIN employees es ON re.source_id = es.id AND es.consent = true AND es.active = true
+            JOIN employees et ON re.target_id = et.id AND et.consent = true AND et.active = true
+            WHERE re.ts BETWEEN %s::timestamptz AND %s::timestamptz
+              AND (re.source_id::text = %s OR re.target_id::text = %s)
             """,
             (employee_id, start_ts, end_ts, employee_id, employee_id),
         )
@@ -177,7 +183,7 @@ def fetch_ego_network(
                     rs.flag,
                     rs.scored_at::date AS risk_scored_at
                 FROM graph_snapshots gs
-                JOIN employees e ON gs.employee_id = e.id
+                JOIN employees e ON gs.employee_id = e.id AND e.consent = true
                 -- Same lookup as the centre node, so every node in the ego
                 -- chart is colored from the same scoring run (NULLs if unscored).
                 LEFT JOIN LATERAL (
@@ -207,6 +213,8 @@ def fetch_ego_network(
                 re.target_id::text AS target,
                 SUM({weighted_edge_sql("re")}) AS weight
             FROM raw_events re
+            JOIN employees es ON re.source_id = es.id AND es.consent = true AND es.active = true
+            JOIN employees et ON re.target_id = et.id AND et.consent = true AND et.active = true
             WHERE re.ts BETWEEN %s::timestamptz AND %s::timestamptz
               AND re.source_id = ANY(%s::uuid[])
               AND re.target_id = ANY(%s::uuid[])

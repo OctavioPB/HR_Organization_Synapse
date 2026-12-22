@@ -428,7 +428,7 @@ alert ⇔ Benjamini–Hochberg at PEER_CONTAGION_FDR = 0.10   and   share(v) ≥
 - **Permutation budget.** Sequential stopping keeps the cost low: a person stops after 10 null draws above them. The budget max(2000, ⌈2m / fdr⌉) gives BH enough resolution.
 
 Results (§13):
-- **Random departures:** 0.00 alerts per run on a synthetic org (the old rule: 2.3) and 0.2 on real e-mail (the old rule: 23.3).
+- **Random departures:** 0.00 alerts per run on a synthetic org (the old rule: 2.3) and on real e-mail one alert in 2 of 20 runs, none in the rest (the old rule: about 23 per run, every run). BH bounds the share of null runs with any alert by q = 0.10; when a run does slip, its false alerts can come as a cluster, so the per-run mean is not a stable summary.
 - **Half of a 10-person team leaving within a month:** 40 % of the remaining members are flagged. The evidence for each person is weak in a 120-person org, because losing 2 of 5 departures from your close ties happens by chance about 2–3 % of the time.
 - **On real e-mail, exposure does not predict leaving** (AUROC 0.566 with it, 0.560 without). The alert is therefore worded as a handover and workload check-in, not a churn prediction. It can't tell contagion from a shared cause, such as a team losing its manager.
 
@@ -642,14 +642,14 @@ Real data has no "who is truly withdrawing" labels, and no HR records: for churn
 | Sudden withdrawal | Each person's 12 weeks shuffled | **1.5 %** false alarms (Poisson v1: 32–43 %) | 0.05 % (v1) |
 | Sudden withdrawal | 90 % drop injected for 3 weeks | **53 %** power per person | 94–100 % (v1) |
 | Sudden withdrawal, population | Everyone's weeks shuffled, one run ≈ 117 people | **0.00** false alerts per run (raw α: 1.4–1.7) | — |
-| Peer departures | 20 random people "depart" in the last 90 days | **0.2** false alerts per run (old rule: 23.3) | 0.00 |
+| Peer departures | 20 random people "depart" in the last 90 days | Runs with any alert **10 %** (BH bound 10 %), median **0** (old rule: ~23 per run) | 0.00 |
 | Structural equity | Random demographic labels on real betweenness and degree | **0.2** flags per run (old rule: 2.5) | 0.10 |
 | Churn | People who stop appearing = departures (331); purged out-of-time test | AUROC **0.57**, Brier skill +0.004, ECE **0.046** (base rate drifted 1.1 % → 5.9 %) | 0.81, ECE 0.011 |
 | Peer exposure as a churn feature | Same labels, with vs. without E(v) | AUROC 0.566 vs 0.560: **no signal on this network** | — |
 
 Fetch the data with `python scripts/fetch_external_data.py`; it is not committed, because SNAP states no redistribution license. The tests skip when it is absent, and CI fetches it on a best-effort basis. Please cite Yin et al. (KDD 2017), Leskovec et al. (TKDD 2007) and Paranjape et al. (WSDM 2017) when publishing results.
 
-The full tables are in the [README](../README.md#validation--results). What these results mean for decisions is in [LESSONS_LEARNED.md](LESSONS_LEARNED.md).
+The full tables are in [VALIDATION.md](VALIDATION.md). What these results mean for decisions is in [LESSONS_LEARNED.md](LESSONS_LEARNED.md).
 
 ---
 

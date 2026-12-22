@@ -17,6 +17,7 @@ neo4j>=5.0
 
 # ─── ML / Anomaly detection ───────────────────────────────────────────────────
 scikit-learn>=1.4.0
+scipy>=1.11.0          # sparse tie matrices (ml/churn/contagion.py)
 pyod>=1.1.0
 
 # ─── GNN (F1 — Churn Risk, F2 — Temporal Graph Analysis) ─────────────────────
@@ -36,8 +37,12 @@ mcp>=2.3,<3            # MCP server (mcp_server/): API + app tools for LLM clien
 
 # ─── Utils ────────────────────────────────────────────────────────────────────
 tenacity>=8.0.0
+croniter>=2.0          # etl/schedule.py: cross-DAG sensor dates (Airflow ships it in the container)
 structlog>=24.0.0
 joblib>=1.3.0
+
+# ─── LLM (NL query, briefings, digests) ───────────────────────────────────────
+anthropic>=0.40.0
 
 # ─── Caching ──────────────────────────────────────────────────────────────────
 redis>=5.0.0

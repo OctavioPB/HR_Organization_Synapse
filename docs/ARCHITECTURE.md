@@ -144,7 +144,7 @@ sequenceDiagram
     A-->>B: JSON (role-filtered)
 ```
 
-- **Role filtering happens server-side.** `require_role()` is a dependency factory. Numeric SPOF and churn scores are never serialized for `manager` or `analyst` keys, so there's nothing to hide in the UI.
+- **Role filtering is designed to happen server-side.** `require_role()` is a dependency factory, so numeric SPOF and churn scores need never be serialized for `manager` or `analyst` keys. Today it guards only the scenario writes; see the status note in §4.
 - **Live alerts** use `WS /alerts/live`. Airflow `POST`s to `/internal/alerts/broadcast`, which publishes to Redis pub/sub, so every API worker fans the alert out to its own WebSocket clients.
 - **Natural-language queries** (`POST /query/natural`) use Claude with tool use. The model calls the query tools defined in [`api/nl/tools.py`](../api/nl/tools.py) rather than writing free-form SQL.
 
@@ -179,6 +179,8 @@ PostgreSQL is the only system of record. Neo4j and Redis can be dropped and rebu
 ---
 
 ## 4. Multi-tenancy and access control
+
+> **Status (December 2026): designed, not yet enforced on data routes.** The data routers use `get_db`, a single-tenant connection that checks no credentials, so `X-Tenant-ID`, `X-Api-Key` and the key's role are ignored there and every caller is treated as `hr_admin`. Only `/billing/usage` resolves the tenant and only the scenario writes call `require_role`. Until that changes, keep the API on a private network or behind an authenticating gateway. See [LESSONS_LEARNED 2.9](LESSONS_LEARNED.md#29-an-access-model-documented-but-not-wired-in-).
 
 - **Provisioning:** a tenant schema is built by running `data/migrations/` inside it (`api.tenant.apply_tenant_migrations`), so it always matches the default schema. `scripts/migrate_tenants.py` brings existing tenants up to date.
 - **Isolation:** each tenant gets its own schema. `TenantMiddleware` resolves `X-Tenant-ID` + `X-Api-Key` to a schema and sets `search_path` for that request's connection. No query carries a `tenant_id` predicate that someone could forget to add.
@@ -258,7 +260,7 @@ Several dependencies are soft imports, so the core keeps working when they're mi
 
 ## 8. Interface surface
 
-The API is self-documenting at `/docs`. The README's [API reference](../README.md#api-reference) groups the endpoints by purpose.
+The API is self-documenting at `/docs`. The [API reference](API.md) groups the endpoints by purpose.
 
 ![FastAPI Swagger UI](screenshots/api-swagger.png)
 

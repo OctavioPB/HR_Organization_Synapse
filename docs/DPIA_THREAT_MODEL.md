@@ -138,7 +138,7 @@ Technical controls prevent secondary use beyond declared purposes:
 
 - **No external model training:** Customer data never leaves the customer's own infrastructure; Org Synapse is deployed as an on-premises or single-tenant SaaS, not a shared multi-tenant model training pool.
 - **No data brokering:** The platform exposes no bulk export API to third parties. All exports are audit-logged.
-- **Role-based purpose segregation:** The API enforces purpose at the endpoint level — managers cannot access numerical risk scores even if they attempt to call the `hr_admin` endpoints. Purpose is enforced by code, not only by policy.
+- **Role-based purpose segregation (designed; not yet enforced on data routes, see the status note in [ARCHITECTURE §4](ARCHITECTURE.md#4-multi-tenancy-and-access-control)):** The API is designed to enforce purpose at the endpoint level — managers cannot access numerical risk scores even if they attempt to call the `hr_admin` endpoints. Purpose is enforced by code, not only by policy.
 
 ---
 
@@ -408,7 +408,7 @@ It does not cover infrastructure threats (DDoS, cloud provider breach) that are 
 | T-MISUSE-03 | Surveillance drift | Medium | High | **High** | Org-level default views; audit logging; employee transparency | **Low** |
 | T-MISUSE-04 | Legal discovery of scores | High | High | **High** | Retention limits; documented prohibitions; consent audit trail | **Medium** |
 | T-TECH-01 | Unauthenticated API access | Low | **Critical** | **High** | Auth dependencies; tenant middleware; tested | **Low** |
-| T-TECH-02 | Horizontal privilege escalation | Low | High | Medium | Role enforcement as dependency injection | **Low** |
+| T-TECH-02 | Horizontal privilege escalation | Low | High | Medium | Role enforcement as dependency injection (planned for data routes; open item 10 in LESSONS_LEARNED) | **Open** |
 | T-TECH-03 | SQL injection via table names | Very Low | High | Medium | Internal constants only; parameterized queries for user input | **Very Low** |
 | T-TECH-04 | Bulk exfiltration via export API | Medium | High | **High** | Audit logging; no bulk endpoint; rate limiting (deployment) | **Medium** |
 | T-MODEL-01 | Demographic bias amplification | High | **Critical** | **Critical** | Equity monitoring; slice-eval requirement; employment decision prohibition | **Medium** |

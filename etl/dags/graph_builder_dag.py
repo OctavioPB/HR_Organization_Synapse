@@ -21,6 +21,8 @@ from airflow.decorators import dag, task
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 from airflow.utils.dates import days_ago
 
+from etl.schedule import GRAPH_BUILDER_CRON
+
 logger = logging.getLogger(__name__)
 
 _WINDOW_DAYS = int(os.environ.get("GRAPH_WINDOW_DAYS", "30"))
@@ -50,7 +52,7 @@ def _on_failure_callback(context: dict) -> None:
 @dag(
     dag_id="graph_builder_dag",
     description="Daily graph build: edges → metrics → silos → SPOF scores",
-    schedule="0 2 * * *",
+    schedule=GRAPH_BUILDER_CRON,
     start_date=days_ago(1),
     catchup=False,
     default_args=_DEFAULT_ARGS,

@@ -20,6 +20,8 @@ from datetime import date, datetime, timedelta
 from airflow.decorators import dag, task
 from airflow.sensors.external_task import ExternalTaskSensor
 
+from etl.schedule import GRAPH_BUILDER_CRON, latest_run_of
+
 logger = logging.getLogger(__name__)
 
 _DEFAULT_ARGS: dict = {
@@ -48,6 +50,7 @@ def succession_dag():
         task_id="wait_for_graph_builder",
         external_dag_id="graph_builder_dag",
         external_task_id="compute_metrics",
+        execution_date_fn=latest_run_of(GRAPH_BUILDER_CRON),
         allowed_states=["success"],
         mode="reschedule",
         timeout=7200,

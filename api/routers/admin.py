@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import os
 import subprocess
 import sys
 from datetime import date
@@ -17,7 +16,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from pydantic import BaseModel, Field
 
-from api.deps import get_admin_db
+from api.deps import get_admin_db, verify_admin_key
 from api.models.schemas import (
     TenantCreateRequest,
     TenantCreateResponse,
@@ -285,17 +284,7 @@ def _require_admin(
     x_admin_key: str = Header(default="", alias="X-Admin-Key"),
 ) -> None:
     """Auth-only variant of get_admin_db (no DB connection needed)."""
-    secret = os.environ.get("ADMIN_SECRET_KEY", "")
-    if not secret:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Admin API is disabled — set ADMIN_SECRET_KEY to enable.",
-        )
-    if not x_admin_key or x_admin_key != secret:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Invalid or missing X-Admin-Key header.",
-        )
+    verify_admin_key(x_admin_key)
 
 
 async def _run_script(args: list[str]) -> str:

@@ -25,8 +25,11 @@ htmlcov/
 .tox/
 .nox/
 coverage.xml
+coverage.json
 *.cover
 .hypothesis/
+
+.ruff_cache/
 
 # Type checking
 .mypy_cache/

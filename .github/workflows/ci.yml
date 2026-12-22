@@ -46,7 +46,7 @@ jobs:
             --exclude "graph/org_health.py" \
             --exclude "graph/temporal/"
 
-  # ─── Job 3: Unit tests + coverage ────────────────────────────────────────────
+  # ─── Job 2: Unit tests + coverage ────────────────────────────────────────────
   test:
     name: Unit tests & validation (${{ matrix.python-version }})
     runs-on: ubuntu-latest
@@ -77,19 +77,16 @@ jobs:
         run: python scripts/fetch_external_data.py
 
       - name: Run tests
-        # Excluded test files contain pre-existing failures unrelated to CI setup:
-        #   test_tenant.py     — KeyError 'role': mock fixture missing field
-        #                        added when TenantContext was extended (#TODO)
-        #   test_compliance.py — same mock gap in the admin-key validation path
-        # All other unit tests and the full validation suite run here.
+        # Every unit test and the full validation suite run here.
         run: |
           pytest tests/unit/ tests/validation/ \
             -m "not integration" \
-            --ignore=tests/unit/test_tenant.py \
-            --ignore=tests/unit/test_compliance.py \
+            --cov=api \
+            --cov=etl \
             --cov=graph \
             --cov=ml \
             --cov=ingestion \
+            --cov=mcp_server \
             --cov-report=xml \
             --cov-report=term-missing:skip-covered \
             -q

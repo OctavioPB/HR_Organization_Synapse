@@ -19,6 +19,7 @@ import hmac
 import json
 import logging
 import os
+import time
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, status
 
@@ -28,9 +29,6 @@ from api.tenant import PLAN_LIMITS
 
 router = APIRouter(prefix="/billing", tags=["billing"])
 logger = logging.getLogger(__name__)
-
-_STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
-
 
 # ─── Usage ────────────────────────────────────────────────────────────────────
 
@@ -65,23 +63,37 @@ def get_billing_usage(
 # ─── Stripe webhook ───────────────────────────────────────────────────────────
 
 
-def _validate_stripe_signature(body: bytes, sig_header: str, secret: str) -> bool:
-    """Validate Stripe-Signature header using HMAC-SHA256.
+# Stripe's own libraries reject signatures older than five minutes (replay protection).
+_STRIPE_TOLERANCE_SECONDS = 300
 
-    Stripe sig format: "t=<timestamp>,v1=<signature>"
-    Signed payload: "<timestamp>.<body>"
+
+def _validate_stripe_signature(
+    body: bytes,
+    sig_header: str,
+    secret: str,
+    now: float | None = None,
+    tolerance: int = _STRIPE_TOLERANCE_SECONDS,
+) -> bool:
+    """Validate a Stripe-Signature header (HMAC-SHA256).
+
+    Header format: "t=<timestamp>,v1=<signature>[,v1=<signature>…]". Stripe sends
+    several v1 values while a signing secret is being rotated, so any of them
+    may match. Signed payload: "<timestamp>.<body>". An empty secret never
+    validates: an unsigned webhook could otherwise change any tenant's plan.
     """
     if not secret:
-        return True  # Dev mode: skip validation when secret not configured
-
+        return False
     try:
-        parts = dict(s.split("=", 1) for s in sig_header.split(","))
-        timestamp = parts.get("t", "")
-        v1 = parts.get("v1", "")
-        payload = f"{timestamp}.{body.decode('utf-8')}"
-        expected = hmac.new(secret.encode(), payload.encode(), hashlib.sha256).hexdigest()
-        return hmac.compare_digest(expected, v1)
-    except Exception:
+        pairs = [part.split("=", 1) for part in sig_header.split(",") if "=" in part]
+        timestamp = next(v for k, v in pairs if k.strip() == "t")
+        signatures = [v for k, v in pairs if k.strip() == "v1"]
+        current = time.time() if now is None else now
+        if abs(current - int(timestamp)) > tolerance:
+            return False
+        signed = timestamp.encode() + b"." + body
+        expected = hmac.new(secret.encode(), signed, hashlib.sha256).hexdigest()
+        return any(hmac.compare_digest(expected, sig) for sig in signatures)
+    except (StopIteration, ValueError, TypeError):  # TypeError: non-ASCII signature
         return False
 
 
@@ -97,7 +109,13 @@ async def stripe_webhook(
     """
     body = await request.body()
 
-    if not _validate_stripe_signature(body, stripe_signature, _STRIPE_WEBHOOK_SECRET):
+    secret = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
+    if not secret:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Stripe webhook is disabled — set STRIPE_WEBHOOK_SECRET to enable.",
+        )
+    if not _validate_stripe_signature(body, stripe_signature, secret):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Invalid Stripe signature.",
@@ -114,18 +132,10 @@ async def stripe_webhook(
     if not event_id:
         raise HTTPException(status_code=400, detail="Missing event id.")
 
-    # Import here to avoid circular import at module load
-    import psycopg2
-    import psycopg2.extras
+    # Public schema, outside any tenant: the webhook is authenticated by its signature.
+    from api import deps
 
-    conn = psycopg2.connect(
-        host=os.environ.get("POSTGRES_HOST", "localhost"),
-        port=int(os.environ.get("POSTGRES_PORT", "5432")),
-        dbname=os.environ.get("POSTGRES_DB", "org_synapse"),
-        user=os.environ.get("POSTGRES_USER", "opb"),
-        password=os.environ.get("POSTGRES_PASSWORD", "changeme"),
-        cursor_factory=psycopg2.extras.RealDictCursor,
-    )
+    conn = deps._open_connection()
     try:
         # Idempotency check
         with conn.cursor() as cur:

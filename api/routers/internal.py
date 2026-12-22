@@ -11,6 +11,7 @@ Endpoints:
 
 from __future__ import annotations
 
+import hmac
 import logging
 import os
 from datetime import datetime
@@ -36,7 +37,7 @@ def _check_api_key(x_internal_key: str | None = Header(default=None)) -> None:
     (suitable for local dev / single-tenant deployments where the endpoint is
     network-isolated).
     """
-    if _INTERNAL_API_KEY and x_internal_key != _INTERNAL_API_KEY:
+    if _INTERNAL_API_KEY and not hmac.compare_digest((x_internal_key or "").encode(), _INTERNAL_API_KEY.encode()):
         raise HTTPException(status_code=403, detail="Invalid internal API key.")
 
 

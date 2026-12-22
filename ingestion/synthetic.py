@@ -1,7 +1,7 @@
 """Core synthetic data generation logic.
 
 All functions are pure (no side effects) so they can be unit-tested without
-a database or Kafka connection. The CLI in data/synthetic/generate_org_data.py
+a database or Kafka connection. The CLI in scripts/generate_org_data.py
 is a thin wrapper around this module.
 """
 

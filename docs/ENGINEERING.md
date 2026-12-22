@@ -123,16 +123,16 @@ The CI scope is `graph/`, `ml/anomaly/`, and `ml/features/`, with `--ignore-miss
 | Suite | What it proves | Needs | Runtime |
 |---|---|---|---|
 | `tests/validation/` (synthetic) | Models recover **planted ground truth**: bridges, withdrawers, sole experts, silos, anomalies, entropy-trend accuracy, sudden-withdrawal false alarms and power, churn calibration, peer-departure, equity and conformal-anomaly nulls (51 tests) | nothing | < 1 min |
-| `tests/validation/real_network_evaluator.py` | The same models on a **real** e-mail network: real-data nulls (shuffled labels or weeks) and injected withdrawals (8 tests) | `python scripts/fetch_external_data.py` (skips otherwise) | ~15 s |
-| `tests/unit/` | Pure functions + API routers with `dependency_overrides` mocking the DB (~497 tests) | nothing | fast |
+| `tests/validation/real_network_evaluator.py` | The same models on a **real** e-mail network: real-data nulls (shuffled labels or weeks) and injected withdrawals (14 tests) | `python scripts/fetch_external_data.py` (skips otherwise) | ~15 s |
+| `tests/unit/` | Pure functions + API routers with `dependency_overrides` mocking the DB (~710 tests) | nothing | fast |
 | `tests/integration/` | DAG import/wiring; Kafka → consumer → Postgres | Docker Compose | `-m integration` |
 | `tests/performance/` | Load test of the API | running API | manual |
 
-`pytest.ini` collects `test_*.py`, `*_validator.py` and `*_evaluator.py`, which is why the validation files don't need a `test_` prefix.
+pytest's configuration in `pyproject.toml` collects `test_*.py`, `*_validator.py` and `*_evaluator.py`, which is why the validation files don't need a `test_` prefix.
 
 **CI** ([`ci.yml`](../.github/workflows/ci.yml)) runs the unit and validation suites on Python **3.11 and 3.12**. It installs CPU-only torch first to avoid the 2 GB CUDA wheel, and uploads coverage to Codecov from the 3.11 leg without ever failing the build on an upload error.
 
-Two files are excluded from CI because of known mock-fixture gaps: `test_tenant.py` (fixture missing the `role` field added to `TenantContext`) and `test_compliance.py` (same gap on the admin-key path). Fixing those fixtures is the cheapest coverage win in the repo.
+No test file is excluded from CI. `test_tenant.py` and `test_compliance.py` were skipped until December 2026 (LESSONS_LEARNED 2.8).
 
 ### 4.4 Coverage, honestly
 
