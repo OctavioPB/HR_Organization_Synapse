@@ -24,7 +24,7 @@ Exit codes:
 
 Prerequisites:
     - API must be running with at least one populated graph snapshot.
-    - Seeded with: python data/synthetic/generate_org_data.py --employees 200 --days 90
+    - Seeded with: python scripts/generate_org_data.py --employees 200 --days 90
     - Environment variable LOAD_TEST_API_TOKEN can hold a Bearer token if auth is enabled.
 """
 

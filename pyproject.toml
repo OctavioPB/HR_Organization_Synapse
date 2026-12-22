@@ -1,7 +1,7 @@
 [project]
 name = "org-synapse"
 version = "0.1.0"
-description = "Organizational Synapse & Knowledge Risk — graph-based HR intelligence platform"
+description = "Organizational Synapse — graph-based HR intelligence from collaboration metadata"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.0",
@@ -31,22 +31,27 @@ dev = [
 
 [build-system]
 requires = ["setuptools>=68.0"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["ingestion*", "graph*", "ml*", "api*", "etl*"]
+include = ["ingestion*", "graph*", "ml*", "api*", "etl*", "mcp_server*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-python_files = ["test_*.py"]
+# Validation suites live in *_validator.py / *_evaluator.py (tests/validation/).
+python_files = ["test_*.py", "*_validator.py", "*_evaluator.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 pythonpath = ["."]
-asyncio_mode = "auto"
+addopts = "--tb=short -q"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: needs external services (Kafka + Postgres via docker-compose). Run with: pytest -m integration",
+]
 
 [tool.coverage.run]
-source = ["ingestion", "graph", "ml", "api"]
+source = ["api", "etl", "graph", "ingestion", "mcp_server", "ml"]
 omit = ["tests/*", "data/*"]
 
 # ─── Ruff ─────────────────────────────────────────────────────────────────────

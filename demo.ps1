@@ -11,7 +11,7 @@
     5.  Starts all Docker Compose services (project name: org-synapse).
     6.  Waits for Postgres, Kafka, Neo4j, Redis, Airflow webserver,
         Prometheus, and Grafana to be healthy/running.
-    7.  Opens a new PowerShell window for the FastAPI server  (port 8000).
+    7.  Opens a new PowerShell window for the FastAPI server  (port 8001).
     8.  Opens a new PowerShell window for the Vite dashboard  (port 5173).
     9.  Waits for the API to respond, then opens the browser.
     10. Prints a URL summary.
@@ -399,9 +399,9 @@ Write-Host "  Platform Info                   http://localhost:5173/info"       
 Write-Host "  Admin Panel                     http://localhost:5173/admin"                   -ForegroundColor Green
 
 Write-Host $div2 -ForegroundColor DarkGray
-Write-Host "  API (FastAPI)                   http://localhost:8000"                         -ForegroundColor Cyan
-Write-Host "  API docs (Swagger)              http://localhost:8000/docs"                    -ForegroundColor Cyan
-Write-Host "  API docs (ReDoc)                http://localhost:8000/redoc"                   -ForegroundColor Cyan
+Write-Host "  API (FastAPI)                   http://localhost:8001"                         -ForegroundColor Cyan
+Write-Host "  API docs (Swagger)              http://localhost:8001/docs"                    -ForegroundColor Cyan
+Write-Host "  API docs (ReDoc)                http://localhost:8001/redoc"                   -ForegroundColor Cyan
 
 Write-Host $div2 -ForegroundColor DarkGray
 Write-Host "  Airflow (DAG monitor)           http://localhost:8088  (admin/admin)"          -ForegroundColor DarkGray
