@@ -94,7 +94,7 @@ The deployed model is a logistic regression on **point-in-time** features read f
 | Detector | Null (no real signal) | Old rule | New test | Power |
 |---|---|---|---|---|
 | Peer departures | Random departures, synthetic org | 2.3 alerts/run | **0.00** | Team losing half its members: 40 % of the rest flagged |
-| Peer departures | Random departures, real e-mail | 23.3 alerts/run | **0.2** | — |
+| Peer departures | Random departures, real e-mail | ~23 alerts/run | **10 %** of runs with any alert, median 0 | — |
 | Structural equity | Random labels, 120 people | 1.35 flags/run | **0.10** | Degree −40 %: 100 % · betweenness −60 %: 80 % (old rule 0 %) |
 | Structural equity | Random labels, real network | 2.5 flags/run | **0.2** | — |
 

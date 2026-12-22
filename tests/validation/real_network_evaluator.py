@@ -379,8 +379,16 @@ def test_peer_exposure_adds_nothing_on_real_departures(churn_examples):
 
 
 def test_peer_exposure_null_on_real_email(events):
-    """20 random people 'depart' in the last 90 days of real e-mail.  New test: false
-    alerts per run [0.2]; old unweighted 30 %-of-neighbours rule [23.3]."""
+    """20 random people 'depart' in the last 90 days of real e-mail.
+
+    Under this global null, BH at q = 0.10 bounds the share of runs with *any*
+    alert by 0.10; when a run does slip, its false alerts come as a correlated
+    cluster, so the mean per run is dominated by the odd run and is the wrong
+    thing to assert.  New test: runs with any alert [0.10], median alerts [0];
+    old unweighted 30 %-of-neighbours rule: median alerts per run [~23].
+
+    Departure dates are drawn in array order, never by iterating a set, so the
+    result does not depend on PYTHONHASHSEED."""
     import collections
     from datetime import timedelta
 
@@ -396,14 +404,17 @@ def test_peer_exposure_null_on_real_email(events):
         nbrs[b].add(a)
     as_of = base + timedelta(days=end)
     new, old = [], []
-    for seed in range(10):
+    for seed in range(20):
         rng = np.random.default_rng(seed)
-        gone = set(rng.choice(people, 20, replace=False))
-        deps = {g: as_of - timedelta(days=int(rng.integers(0, 90))) for g in gone}
+        chosen = [str(g) for g in rng.choice(people, 20, replace=False)]
+        deps = {g: as_of - timedelta(days=int(rng.integers(0, 90))) for g in chosen}
+        gone = set(chosen)
         new.append(sum(r.flagged for r in select_peer_exposure(edges, deps, as_of, seed=seed).values()))
         old.append(sum(1 for e, ns in nbrs.items() if e not in gone and len(ns & gone) / len(ns) > 0.3))
-    assert np.mean(new) <= 0.5, new
-    assert np.mean(old) >= 10 * max(np.mean(new), 0.1), old
+    new_a = np.array(new)
+    assert (new_a > 0).mean() <= 0.2, new
+    assert np.median(new_a) == 0, new
+    assert np.median(old) >= 10, old
 
 
 def test_equity_null_on_real_network(static_graph):
