@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Organizational Synapse: An Academic Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #003366; --primary-80: #1A4D80; --primary-60: #336699; --primary-30: #99BBDD; --primary-10: #E0EAF4;
+  --gold: #C8982A; --gold-light: #E8C46A; --dark: #1C1C2E; --mid: #6B7280; --light: #F4F6F9; --white: #FFFFFF;
+  --green: #27B97C; --green-ice: #E0F7EF; --red: #E03448; --red-ice: #FDE7EA; --orange: #F07020; --orange-ice: #FEF0E6;
+  --purple: #7C4DBD; --purple-ice: #EFE8F8;
+  --fd: 'Fraunces', Georgia, serif; --fb: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--white); color: var(--dark); font-family: var(--fb);
+  font-size: 9.1pt; line-height: 1.43; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; padding: 0.5in 0.6in 0.66in; position: relative; overflow: hidden;
+  page-break-after: always; break-after: page; }
+.page::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--gold)); }
+.foot { position: absolute; bottom: 0.32in; left: 0.62in; right: 0.62in; display: flex; justify-content: space-between;
+  font-size: 7.2pt; color: var(--mid); border-top: 1px solid var(--primary-10); padding-top: 5px; }
+.foot b { font-family: var(--fd); color: var(--primary); font-weight: 600; letter-spacing: .5px; }
+.foot b i { color: var(--gold); }
+.eyebrow { font-size: 7.4pt; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); font-weight: 600;
+  display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gold); display: inline-block; }
+h1 { font-family: var(--fd); font-weight: 300; font-size: 19pt; line-height: 1.1; color: var(--primary); margin: 0 0 6px; }
+h1 em { font-style: italic; color: var(--gold); }
+h2 { font-family: var(--fd); font-weight: 400; font-size: 11.6pt; color: var(--primary); margin: 8px 0 2px; }
+h3 { font-size: 9.6pt; font-weight: 600; color: var(--primary-80); margin: 8px 0 2px; }
+p { margin: 0 0 5px; text-align: justify; hyphens: auto; }
+.lead { font-size: 9.7pt; color: var(--primary-80); margin-bottom: 6px; }
+code, .mono { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; font-size: 8.2pt; color: var(--primary-80);
+  background: var(--primary-10); padding: 0 3px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; font-size: 7.8pt; margin: 3px 0 6px; }
+th { background: var(--primary); color: #fff; font-weight: 500; font-size: 6.9pt; letter-spacing: 1.1px; text-transform: uppercase;
+  text-align: left; padding: 3px 5px; }
+td { padding: 2.6px 5px; border-bottom: 1px solid var(--primary-10); vertical-align: top; }
+tr:nth-child(even) td { background: #F7FAFD; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.cap { font-size: 7.6pt; color: var(--mid); margin: -2px 0 8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.box { background: var(--primary-10); border-left: 3px solid var(--primary); padding: 7px 11px; border-radius: 0 6px 6px 0; margin: 6px 0 8px; }
+.box.gold { background: #FBF4E4; border-left-color: var(--gold); }
+.box.red { background: var(--red-ice); border-left-color: var(--red); }
+.box.green { background: var(--green-ice); border-left-color: var(--green); }
+.box h4 { margin: 0 0 3px; font-size: 7.2pt; letter-spacing: 2.4px; text-transform: uppercase; color: var(--primary); }
+.box.gold h4 { color: #8A6512; } .box.red h4 { color: #9B1C2C; } .box.green h4 { color: #0D5C3A; }
+.box p, .box li { font-size: 8.1pt; margin-bottom: 2px; }
+ul, ol { margin: 0 0 6px 16px; padding: 0; } li { margin-bottom: 2px; }
+.badge { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 7pt; font-weight: 600; white-space: nowrap; }
+.b-acc { background: var(--green-ice); color: #0D5C3A; } .b-rej { background: var(--red-ice); color: #9B1C2C; }
+.b-pro { background: var(--orange-ice); color: #8A3A08; } .b-sup { background: #ECEEF2; color: #4B5563; }
+.b-na { background: var(--purple-ice); color: #4B2A85; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0; }
+.stat { background: var(--light); border-radius: 6px; padding: 7px 9px; }
+.stat .v { font-family: var(--fd); font-size: 17pt; font-weight: 300; color: var(--dark); line-height: 1; }
+.stat .v small { font-size: 8pt; color: var(--gold); font-family: var(--fb); }
+.stat .l { font-size: 6.8pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--mid); margin-top: 3px; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 7.8pt; }
+.bar .lab { width: 190px; text-align: right; color: var(--mid); flex-shrink: 0; }
+.bar .track { flex: 1; height: 15px; background: var(--light); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 3px; color: #fff; font-size: 7pt; font-weight: 600; display: flex; align-items: center; padding-left: 6px; }
+.flow { display: flex; flex-wrap: wrap; gap: 5px; align-items: stretch; margin: 6px 0; }
+.flow .st { flex: 1 1 0; min-width: 0; background: var(--primary-10); border-radius: 5px; padding: 5px 6px; font-size: 7.2pt; line-height: 1.3; }
+.flow .st b { display: block; color: var(--primary); font-size: 7.6pt; }
+.flow .st.g { background: #FBF4E4; } .flow .st.r { background: var(--red-ice); } .flow .st.gr { background: var(--green-ice); }
+.flow .ar { align-self: center; color: var(--gold); font-weight: 700; }
+img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px; display: block; }
+.fig { margin: 4px 0 8px; }
+/* cover */
+.cover { background: var(--primary); color: #fff; padding: 0.9in 0.8in;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 48px 48px; }
+.cover::before { height: 6px; }
+.cover .series { font-size: 8pt; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); }
+.cover h1 { color: #fff; font-size: 34pt; margin-top: 1.2in; }
+.cover h1 em { color: var(--gold-light); }
+.cover .sub { font-family: var(--fd); font-weight: 300; font-size: 13pt; color: #D7E3F0; max-width: 5.6in; margin-top: 14px; }
+.cover .ed { display: inline-block; margin-top: 22px; border: 1px solid var(--gold); color: var(--gold-light); padding: 4px 12px;
+  border-radius: 14px; font-size: 8pt; letter-spacing: 2.5px; text-transform: uppercase; }
+.cover .meta { position: absolute; bottom: 0.9in; left: 0.8in; right: 0.8in; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+.cover .meta .k { font-size: 7pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+.cover .meta .vv { font-size: 10pt; color: #fff; } .cover .meta .vv span { display: block; font-size: 8.5pt; color: #B8CBE0; }
+.cover .mono-mark { position: absolute; top: 0.85in; right: 0.8in; font-family: var(--fd); font-weight: 600; font-size: 22pt; color: #fff; }
+.cover .mono-mark i { color: var(--gold-light); }
+.cover .disc { margin-top: 26px; max-width: 5.8in; font-size: 8.4pt; color: #C9D7E6; border-left: 2px solid var(--gold); padding-left: 12px; }
+.toc { columns: 1; font-size: 9pt; }
+.toc div { display: flex; gap: 8px; padding: 3.2px 0; border-bottom: 1px dotted var(--primary-30); }
+.toc div span:first-child { width: 26px; color: var(--gold); font-weight: 600; }
+.toc div span:nth-child(2) { flex: 1; } .toc div span:last-child { color: var(--mid); }
+.kw { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.kw span { font-size: 7pt; padding: 1px 8px; border-radius: 10px; background: var(--primary-10); color: var(--primary-80); }
+.small { font-size: 8pt; } .muted { color: var(--mid); }
+.page.tight { font-size: 8.75pt; line-height: 1.38; }
+.page.tight table { font-size: 7.5pt; } .page.tight td { padding: 2.2px 5px; }
+.page.tight .box p, .page.tight .box li { font-size: 7.8pt; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="series">OPB Reference Series · Academic Review</div>
+  <div class="mono-mark">O<i>PB</i></div>
+  <h1>Who holds the organization together,<br><em>and how sure can we be?</em></h1>
+  <div class="sub">An engineering review of an organizational network analysis platform for HR: a collaboration graph built from metadata
+    only, structural risk scores fitted to measured damage, alerts held to a false-alarm budget, and a real network that overturned
+    what the simulations said.</div>
+  <div class="ed">Edition 1 · repository state of 22 December 2026</div>
+  <div class="disc">This document is a technical and critical review, not a commercial proposal. Every figure comes from the project's own
+    test suites (<span class="mono" style="background:transparent;color:#E8C46A">tests/validation/</span>), its CI, its documentation, or
+    published sources cited in the references. The organizations in the screenshots and most tests are synthetic; the real-data results
+    use the public SNAP email-Eu-core network of a European research institution, not employee records of any customer. No result has been
+    validated against real HR departures. Most of the work after November 2026 was carried out by an AI coding agent under the product
+    owner's instructions.</div>
+  <div class="meta">
+    <div><div class="k">Author</div><div class="vv">Octavio Pérez Bravo<span>Data &amp; AI Strategy Architect</span></div></div>
+    <div><div class="k">Subject system</div><div class="vv">Organizational Synapse<span>55 commits · PRs #1–#9</span></div></div>
+    <div><div class="k">Date</div><div class="vv">December 2026<span>Edition 1</span></div></div>
+  </div>
+</section>
+
+
+<section class="page tight" id="sabs">
+  <div class="eyebrow">Contents</div>
+  <h1>Index</h1>
+  <div class="toc">
+    <div><span>—</span><span>Abstract</span><span class="tp" data-ref="sabs"></span></div>
+    <div><span>1</span><span>Introduction: problem, research questions and scope</span><span class="tp" data-ref="s1"></span></div>
+    <div><span>2</span><span>Context: the informal organization and HR's blind spot</span><span class="tp" data-ref="s2"></span></div>
+    <div><span>3</span><span>Business value: hypothesis, levers, costs and limits</span><span class="tp" data-ref="s3"></span></div>
+    <div><span>4</span><span>Theoretical framework: brokerage, entropy, homophily and multiple testing</span><span class="tp" data-ref="s4"></span></div>
+    <div><span>5</span><span>Methodology: design science in two phases, two kinds of ground truth</span><span class="tp" data-ref="s5"></span></div>
+    <div><span>6</span><span>Architecture: from collaboration event to HR decision</span><span class="tp" data-ref="s6"></span></div>
+    <div><span>7</span><span>The SPOF score: weights fitted to measured damage</span><span class="tp" data-ref="s7"></span></div>
+    <div><span>8</span><span>Withdrawal: a noisy trend and a sudden stop</span><span class="tp" data-ref="s8"></span></div>
+    <div><span>9</span><span>Silos, knowledge risk and organizational health</span><span class="tp" data-ref="s9"></span></div>
+    <div><span>10</span><span>Alerts with a false-alarm budget: churn, peers, equity, anomalies</span><span class="tp" data-ref="s10"></span></div>
+    <div><span>11</span><span>Prescriptive models: succession, scenarios, teams and onboarding</span><span class="tp" data-ref="s11"></span></div>
+    <div><span>12</span><span>Privacy and governance, and the control that was not wired in</span><span class="tp" data-ref="s12"></span></div>
+    <div><span>13</span><span>Language models: a natural-language agent and an MCP server</span><span class="tp" data-ref="s13"></span></div>
+    <div><span>14</span><span>The product surface</span><span class="tp" data-ref="s14"></span></div>
+    <div><span>15</span><span>Evaluation I: planted ground truth</span><span class="tp" data-ref="s15"></span></div>
+    <div><span>16</span><span>Evaluation II: a real network</span><span class="tp" data-ref="s16"></span></div>
+    <div><span>17</span><span>Critical review: threats to validity and limits</span><span class="tp" data-ref="s17"></span></div>
+    <div><span>18</span><span>Conclusion: answers to the research questions and actual value</span><span class="tp" data-ref="s18"></span></div>
+    <div><span>—</span><span>References</span><span class="tp" data-ref="sref"></span></div>
+  </div>
+  <div class="eyebrow" style="margin-top:12px">Abstract</div>
+  <p>Organizations depend on people the org chart does not show: brokers who connect departments, sole holders of a body of knowledge,
+    colleagues whose withdrawal precedes a departure. HR usually learns of these dependencies when one breaks. This review examines
+    Organizational Synapse, a platform that builds a weighted collaboration graph from who-works-with-whom metadata (never content, and only
+    for consenting, active employees), scores structural single points of failure (SPOF), detects withdrawal, silos and peer departures,
+    estimates calibrated 90-day departure probabilities, and simulates reorganizations, successions and team compositions.</p>
+  <p>The work proceeded in two phases. A first build (April–July 2026) produced the full stack. A review in November–December 2026 rebuilt
+    most of the mathematics under one rule: every score must be fitted to, or tested against, something observable, and every alert must
+    say how many it raises when nothing is happening. On a public real e-mail network of 986 people, the redesigned SPOF score tracks measured
+    removal damage with Spearman 0.85 (0.81 before); a sudden-withdrawal detector calibrated to 0.05 % false alarms in simulation false-alarmed
+    on 32–43 % of real histories and was replaced (1.5 %); and false alerts from four detectors fell to near zero under permutation nulls
+    with Benjamini–Hochberg control. Departure prediction remains weak on real data (AUROC 0.57). The central finding: structure can be
+    measured reliably; intent to leave, from metadata alone, largely cannot.</p>
+  <div class="kw"><span>organizational network analysis</span><span>people analytics</span><span>betweenness centrality</span><span>key-person risk</span>
+    <span>turnover</span><span>false discovery rate</span><span>conformal prediction</span><span>calibration</span><span>privacy by design</span><span>design science</span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>Organizational Synapse · An academic review · O. Pérez Bravo</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s1">
+  <div class="eyebrow">01 · Introduction</div>
+  <h1>The org chart shows authority, <em>not dependency</em></h1>
+  <p class="lead">A senior engineer leaves and two teams lose their only link. Two departments stop working together months before a project
+    slips. Surveys show how people feel; they do not show how much the company depends on each of them.</p>
+  <h2>1.1 Motivation</h2>
+  <p>Collaboration tools already record who works with whom: messages in Slack and Teams, issue assignments in Jira, code reviews in GitHub,
+    meetings in calendars, pages in Confluence. Read as a graph, that metadata exposes the informal organization that classical network
+    research describes: brokers spanning structural holes, communities of practice, and groups that drift apart. Read carelessly, the same
+    metadata becomes workplace surveillance, and a score on a person can turn into an input to a termination. A platform in this space must
+    therefore be right about structure, honest about what it cannot predict, and restrictive about what it reveals and to whom.</p>
+  <h2>1.2 Problem statement</h2>
+  <p>The project asks whether structural people risk (who the network depends on, who is withdrawing, which groups are closing in, what a
+    reorganization would break) can be estimated from collaboration metadata alone, with uncertainty stated, with alert volumes that stay
+    bounded when nothing is happening, and within privacy constraints enforced by construction rather than by policy.</p>
+  <h2>1.3 Research questions</h2>
+  <table>
+    <tr><th>RQ</th><th>Question</th><th>Answered in</th></tr>
+    <tr><td>RQ1</td><td>Does a composite structural score identify the people whose removal damages the network most, on real data and not only on simulations that share the model's assumptions?</td><td>§7, §16</td></tr>
+    <tr><td>RQ2</td><td>Can withdrawal, silos, peer departures, structural inequity and anomalies be detected with a known false-alarm rate when nothing is happening?</td><td>§8–§10, §15–§16</td></tr>
+    <tr><td>RQ3</td><td>Can 90-day departure risk be estimated from metadata with calibrated probabilities, and how well does it rank on real data?</td><td>§10, §16</td></tr>
+    <tr><td>RQ4</td><td>Are the privacy and access promises (metadata only, consent, small-group suppression, role-filtered views) enforced in code?</td><td>§12, §17</td></tr>
+    <tr><td>RQ5</td><td>What is the system's actual value today, and what remains unverified?</td><td>§17, §18</td></tr>
+  </table>
+  <h2>1.4 Contributions</h2>
+  <ul>
+    <li>SPOF weights fitted by constrained search to measured removal damage on a real and a synthetic network, with a bootstrap probability of being critical (§7).</li>
+    <li>A rule applied to every detector: calibrate against a null built from the same data, then control the false discovery rate across employees (§8, §10).</li>
+    <li>A real-network test bed that overturned two simulated results and confirmed two (§16), and a published record of what failed (§17).</li>
+    <li>A point-in-time feature log that makes a 90-day churn label trainable when raw events are purged after 90 days (§10).</li>
+  </ul>
+  <h2>1.5 Scope and conventions</h2>
+  <p>The review covers the repository as of 22 December 2026, after pull request #9. It does not evaluate legal compliance in any jurisdiction
+    and does not judge any individual. "SPOF" is used for the structural single-point-of-failure score; "departure" means voluntary exit.</p>
+  <div class="box">
+    <h4>Conflict of interest</h4>
+    <p>The author is the product owner. From November 2026 most code, tests and documents were written by an AI coding agent on the owner's
+      instructions; the same agent ran the evaluations reported here. The review therefore cites only test outputs and recorded results, and
+      reports failures and rejected designs with the same weight as successes (§17).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>1 · Introduction</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s2">
+  <div class="eyebrow">02 · Context</div>
+  <h1>Two organizations: the one on paper, <em>and the one that works</em></h1>
+  <h2>2.1 The informal organization</h2>
+  <p>Moreno's sociometry (1934) mapped whom people actually seek out. Granovetter (1973) showed that novel information travels through weak
+    ties between groups rather than through close colleagues, who share what one already knows. Burt (1992, 2004) formalized the gap between
+    two groups that do not talk as a <i>structural hole</i>: whoever bridges it controls information flow between them and is disproportionately
+    hard to replace. Wenger (1998) described communities of practice that form across formal units around shared problems. Cross and Parker
+    (2004) brought these ideas into management as organizational network analysis (ONA), usually run as periodic surveys.</p>
+  <table>
+    <tr><th>What HR can see</th><th>What it cannot see without network data</th></tr>
+    <tr><td>Headcount and reporting lines</td><td>Who the actual knowledge hubs and brokers are</td></tr>
+    <tr><td>Performance ratings, promotion lists</td><td>Which informal links carry cross-team coordination</td></tr>
+    <tr><td>Engagement survey scores</td><td>Who is quietly narrowing their collaboration</td></tr>
+    <tr><td>Resignation letters</td><td>Network change in the weeks before a resignation</td></tr>
+    <tr><td>Job titles and skills taxonomies</td><td>Who holds a domain no one else documents</td></tr>
+  </table>
+  <h2>2.2 From surveys to passive metadata</h2>
+  <p>Survey ONA is slow, has response bias and is out of date when it is analysed. Passive ONA reads the digital exhaust of collaboration
+    tools continuously. It trades self-report for behaviour, and with it gains scale and loses context: an e-mail is not a relationship, a
+    holiday looks like withdrawal, and a channel's volume says nothing about its importance. Media-richness theory (Daft &amp; Lengel, 1986)
+    motivates weighting channels unequally; a code review carries more tacit knowledge than a chat message.</p>
+  <h2>2.3 Turnover and its network signals</h2>
+  <p>Replacement costs are commonly quoted at 50–200 % of salary (SHRM), and they understate the cost of losing a broker, whose links must be
+    rebuilt rather than refilled. The turnover literature reports that employees reduce their engagement before leaving, and that departures
+    cluster among connected colleagues (turnover contagion; Felps et al., 2009; AlKetbi et al., 2025). Whether either signal is visible in
+    metadata, at a usable error rate, is an empirical question this project had to answer for itself (§16).</p>
+  <h2>2.4 Employees as data subjects</h2>
+  <p>Employees cannot freely refuse their employer, so consent is weak as a sole legal basis, and scoring people is high-risk processing under
+    GDPR Art. 35. Art. 22 restricts decisions based solely on automated processing; the EU AI Act lists AI used for employment decisions as high
+    risk. The design response is to keep the platform a triage instrument for HR, never an input to pay, promotion or termination (§12).</p>
+  <div class="box gold">
+    <h4>What the system does not attempt</h4>
+    <p>It does not read message content, rate performance, predict who should be dismissed, or show managers numeric scores about their reports.
+      It does not claim that a network position measures a person's contribution: SPOF measures dependency, not value.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>2 · Context</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s3">
+  <div class="eyebrow">03 · Business value</div>
+  <h1>A value hypothesis, <em>not yet a measurement</em></h1>
+  <p class="lead">The value does not come from the dashboards. It comes from decisions made earlier, or made differently, because a structural
+    signal was visible.</p>
+  <h2>3.1 Decisions it changes</h2>
+  <table>
+    <tr><th>Decision</th><th>Usual basis</th><th>With the platform</th></tr>
+    <tr><td>Who to retain first</td><td>Seniority, title, intuition</td><td>Ranked structural dependency with P(critical)</td></tr>
+    <tr><td>When to intervene</td><td>Resignation letter</td><td>Confident withdrawal trend; sudden-stop alert</td></tr>
+    <tr><td>Who succeeds a critical person</td><td>9-box, potential ratings</td><td>Shared network share, domain overlap, embeddedness</td></tr>
+    <tr><td>What a reorganization will break</td><td>Redrawn org chart</td><td>Simulated path length, new isolated groups, SPOF shifts</td></tr>
+    <tr><td>Who staffs a cross-functional team</td><td>Availability, who-you-know</td><td>Greedy cover of department pairs and domains, avoiding hubs</td></tr>
+    <tr><td>Whether a new hire is integrating</td><td>90-day review</td><td>Cohort-relative integration score, day-60 alert</td></tr>
+  </table>
+  <h2>3.2 Value levers and a worked example</h2>
+  <p>Five levers are modelled, each with a measurable input. The dominant one is avoided departures of structurally critical people:
+    <span class="mono">Value_A = N_critical × p_leave × uplift_retained × C_replace</span>. On the 120-person demo organization (1,799 edges,
+    18 critical nodes) and placeholder inputs, the levers sum to about $235k a year:</p>
+  <div class="bar"><span class="lab">A · Retention of critical people</span><span class="track"><span class="fill" style="width:43%;background:var(--primary)">$101k</span></span></div>
+  <div class="bar"><span class="lab">B · Faster recovery after an exit</span><span class="track"><span class="fill" style="width:31%;background:var(--primary-60)">$72k</span></span></div>
+  <div class="bar"><span class="lab">C · Reorganization damage avoided</span><span class="track"><span class="fill" style="width:10%;background:var(--gold)">$24k</span></span></div>
+  <div class="bar"><span class="lab">D · New-hire integration</span><span class="track"><span class="fill" style="width:8%;background:var(--gold)">$19k</span></span></div>
+  <div class="bar"><span class="lab">E · Analyst and HRBP time</span><span class="track"><span class="fill" style="width:8%;background:var(--mid)">$19k</span></span></div>
+  <p class="cap">Figure 1. Illustrative annual value by lever (BUSINESS_VALUE.md §4). Every monetary input is an assumption to be replaced.</p>
+  <p>Two properties matter more than the total. Value scales with how concentrated structural risk is, not with headcount: a 120-person
+    company with 18 hubs has more at stake per head than a flat 1,000-person one. And the estimate is linear in <i>uplift_retained</i>, the
+    share of exits an early conversation prevents, which is the least known input of all.</p>
+  <h2>3.3 How the hypothesis would be tested</h2>
+  <table>
+    <tr><th>Phase</th><th>Weeks</th><th>Exit criterion</th></tr>
+    <tr><td>Baseline</td><td>0–2</td><td>HRBPs agree that ≥ 70 % of the top 20 are people they would worry about losing</td></tr>
+    <tr><td>Shadow</td><td>3–8</td><td>Scores recorded before every departure; each exit gets an impact report</td></tr>
+    <tr><td>Act</td><td>9–12</td><td>Interventions logged; at least one scenario run before a real change</td></tr>
+    <tr><td>Readout</td><td>13</td><td>Flagged vs. unflagged exit rates; every assumption in §3.2 replaced by a measurement</td></tr>
+  </table>
+  <div class="box red">
+    <h4>Evidence status</h4>
+    <p>No pilot has been run. The value model is a hypothesis with a protocol, not a result. Section 16 adds a sobering input: on real data,
+      departure ranking is only slightly better than chance, so Lever A depends on structural risk, not on predicting who will leave.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>3 · Business value</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s4">
+  <div class="eyebrow">04 · Theoretical framework</div>
+  <h1>The concepts <em>the design rests on</em></h1>
+  <h2>4.1 Brokerage and betweenness</h2>
+  <p>Betweenness centrality (Freeman, 1977) is the share of shortest paths between other pairs that pass through a node; Brandes (2001) computes
+    it in O(nm). It is the standard proxy for Burt's brokerage. On a weighted graph, path cost is the inverse of tie strength, so frequent
+    collaborators are "closer". Betweenness is extremely right-skewed, so any linear composite that mixes it with bounded quantities is dominated
+    by it unless the inputs are put on a common scale first, for example by percentile rank.</p>
+  <h2>4.2 Entropy as spread of attention</h2>
+  <p>Shannon entropy of a person's distribution of interactions over partners, H = −Σ p log₂ p, measures how widely they collaborate. A falling
+    entropy means attention narrowing to fewer people: the withdrawal signal. With four weekly points, a slope estimate is noisy. Theil–Sen
+    (median of pairwise slopes) resists outliers; empirical Bayes shrinkage pulls each noisy estimate toward the population in proportion to
+    its variance; DerSimonian–Laird (1986) estimates the between-person variance when each person's noise is different and known.</p>
+  <h2>4.3 Homophily and silos</h2>
+  <p>A department's internal share of interactions grows with its size even under random mixing. Coleman's homophily index,
+    H = (p − q)/(1 − q), corrects the observed internal share p by the share q expected by chance, so a single threshold means the same thing
+    for a department of 5 and one of 60. Louvain modularity (Blondel et al., 2008) finds communities, but its labels are arbitrary between runs.</p>
+  <h2>4.4 Counts with overdispersion</h2>
+  <p>Weekly activity counts are overdispersed: on real e-mail their variance is about five times the mean, with a strong weekly cycle. A Poisson
+    model treats that variance as signal and false-alarms; a negative binomial with a personal baseline treats it as noise.</p>
+  <h2>4.5 Many people, many tests</h2>
+  <p>A detector run daily on every employee is a multiple-testing problem: a per-person α of 1 % produces about one false alert per hundred
+    people per run, forever. Benjamini–Hochberg (1995) controls the false discovery rate across a run; under a global null it bounds the
+    probability that a run raises any alert by q. Valid p-values come from three sources here:</p>
+  <table>
+    <tr><th>Source of the null</th><th>Idea</th><th>Used for</th></tr>
+    <tr><td>Permutation</td><td>Shuffle the thing that carries the signal (departure targets, group labels, week order) and recompute</td><td>Peer departures, equity, sudden withdrawal</td></tr>
+    <tr><td>Split conformal</td><td>Score today against a held-out calibration set from the recent past; p is uniform if nothing changed (Vovk et al., 2005)</td><td>Anomalies</td></tr>
+    <tr><td>Sequential Monte Carlo</td><td>Stop drawing permutations for a person once enough null draws exceed them (Besag &amp; Clifford, 1991)</td><td>Peer departures</td></tr>
+  </table>
+  <h2>4.6 Calibration and leakage</h2>
+  <p>A probability is calibrated if events forecast at 20 % happen about 20 % of the time; expected calibration error (ECE) and the Brier score
+    measure it. Class reweighting improves recall but destroys calibration. A temporal evaluation must purge training rows whose label window
+    overlaps the test period, and every feature must be known at the anchor date; otherwise the model sees the future.</p>
+  <h2>4.7 Submodular selection</h2>
+  <p>Covering department pairs and knowledge domains with a team is a coverage objective; it is monotone submodular, so the greedy choice is
+    within (1 − 1/e) of optimal (Nemhauser et al., 1978).</p>
+  <h2>4.8 Design science</h2>
+  <p>Hevner et al. (2004) frame information-systems research as building an artefact and evaluating it against the problem it addresses; the
+    evaluation, not the build, is the contribution. Architecture decisions are recorded in the style of Nygard (2011).</p>
+  <div class="foot"><b>O<i>PB</i></b><span>4 · Theoretical framework</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s5">
+  <div class="eyebrow">05 · Methodology</div>
+  <h1>Design science in two phases, <em>two kinds of ground truth</em></h1>
+  <h2>5.1 Approach</h2>
+  <p>The artefact was built first and then evaluated against the questions in §1.3. Real HR outcome data is not available to the project, so the
+    evaluation uses two complementary kinds of ground truth, each of which answers a different question.</p>
+  <div class="cols">
+    <div class="box">
+      <h4>Planted ground truth (synthetic)</h4>
+      <p>Generated organizations with known bridges, withdrawing employees, sole experts and silos. Checks that the code implements the model.
+        Cannot check that the model fits the world, because the generator shares the model's assumptions.</p>
+    </div>
+    <div class="box gold">
+      <h4>Real nulls and injections</h4>
+      <p>The public SNAP email-Eu-core networks: 1,005 people, 42 departments, 332,334 timestamped e-mails over 803 days. Signals are removed by
+        shuffling (a null known to contain nothing) or injected into real histories (a signal known to be there).</p>
+    </div>
+  </div>
+  <h2>5.2 Process and timeline</h2>
+  <div class="flow">
+    <div class="st"><b>Apr 2026</b>Graph engine, Airflow, ML, API, first commit 25 Apr</div><div class="ar">›</div>
+    <div class="st"><b>May–Jul</b>Roadmap features, validation framework, DPIA, lint, client review 28 Jun</div><div class="ar">›</div>
+    <div class="st g"><b>25 Nov</b>Code-level review; math rebuilt; real-network test bed</div><div class="ar">›</div>
+    <div class="st g"><b>26 Nov</b>Statistical alerting, unique identifiers, MCP server (PRs #1–#8)</div><div class="ar">›</div>
+    <div class="st r"><b>22 Dec</b>Audit: DAG sensors, consent leak, webhook auth, docs (PR #9)</div>
+  </div>
+  <p class="cap">Figure 2. Two phases: a feature-complete build, then a review that treated every score as a claim to be tested.</p>
+  <h2>5.3 Measurement protocol</h2>
+  <ul>
+    <li><b>Gates before tuning.</b> Each validation test states its threshold in code (for example Precision@critical ≥ 80 %, false alerts per quiet run ≤ 0.3); a change that breaks a gate fails CI.</li>
+    <li><b>Null first.</b> For every alert, the first question was how many it raises when nothing is happening; only then how many it catches.</li>
+    <li><b>Fit to the observable.</b> Where the target of a score can be measured, even only in a test bed, the score is fitted to it rather than argued.</li>
+    <li><b>Determinism.</b> Seeds are fixed, and iteration never depends on Python's hash order; a test that passed only under one hash seed was found and fixed in December (§17).</li>
+    <li><b>Drift ledger.</b> Each difference between the model specification and the code is a row in MATH_MODEL.md §12, resolved or justified, and each resolved row is pinned by a test.</li>
+  </ul>
+  <h2>5.4 Size of the artefact</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">25.2k</div><div class="l">lines of Python (app)</div></div>
+    <div class="stat"><div class="v">13.6k</div><div class="l">lines of tests</div></div>
+    <div class="stat"><div class="v">781</div><div class="l">collected tests</div></div>
+    <div class="stat"><div class="v">72</div><div class="l">API routes · 18 routers</div></div>
+    <div class="stat"><div class="v">14</div><div class="l">Airflow DAG files</div></div>
+    <div class="stat"><div class="v">21</div><div class="l">SQL migrations</div></div>
+    <div class="stat"><div class="v">11</div><div class="l">dashboard pages</div></div>
+    <div class="stat"><div class="v">34</div><div class="l">MCP tools · 1 write</div></div>
+  </div>
+  <h2>5.5 Delegated work</h2>
+  <p>From November the owner directed and an AI agent implemented, measured and documented. That made the review fast and broad, and it puts a
+    burden on the record: a result counts here only if a test produces it. The agent also wrote this review; §17 lists where that matters.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>5 · Methodology</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s6">
+  <div class="eyebrow">06 · Architecture</div>
+  <h1>From collaboration event <em>to HR decision</em></h1>
+  <p class="lead">A batch-first platform with a thin real-time layer: metadata streams in continuously, the graph and models are recomputed on a
+    schedule, and an API and dashboard serve what was computed.</p>
+  <div class="flow">
+    <div class="st"><b>Sources</b>Slack, Teams, Jira, GitHub, Calendar; Confluence, Notion; Workday, BambooHR</div><div class="ar">›</div>
+    <div class="st"><b>Ingestion</b>Producers → Kafka (KRaft) → edge consumer → <span class="mono">raw_events</span></div><div class="ar">›</div>
+    <div class="st g"><b>Airflow</b>Daily graph build 02:00; weekly churn, succession, equity, health, digest</div><div class="ar">›</div>
+    <div class="st"><b>PostgreSQL 15</b>System of record; Redis cache and pub/sub; Neo4j optional</div><div class="ar">›</div>
+    <div class="st gr"><b>Serving</b>FastAPI, React + Sigma.js, WebSocket alerts, Claude, MCP</div>
+  </div>
+  <p class="cap">Figure 3. Data flow. PostgreSQL is the only system of record; Redis and Neo4j can be dropped and rebuilt from it.</p>
+  <h2>6.1 Metadata only, by schema</h2>
+  <p>Every source is reduced to one record: <span class="mono">{event_id, source, target, channel, direction, timestamp, weight}</span>. The schema
+    has no field that could hold a message body, subject or attachment, so content cannot enter the system by mistake. Raw events are kept 90
+    days and daily graph snapshots 365 days.</p>
+  <h2>6.2 The daily spine</h2>
+  <div class="flow">
+    <div class="st"><b>sync_hris</b></div><div class="ar">›</div><div class="st"><b>build_graph</b>30-day window, consent ∧ active</div><div class="ar">›</div>
+    <div class="st"><b>compute_metrics</b></div><div class="ar">›</div><div class="st"><b>detect_silos</b></div><div class="ar">›</div>
+    <div class="st"><b>score_risks</b>bootstrap</div><div class="ar">›</div><div class="st r"><b>flag_spof</b></div><div class="ar">›</div>
+    <div class="st"><b>broadcast</b></div>
+  </div>
+  <p>Every other DAG waits on this one through an Airflow sensor or reads what it wrote. Writes are upserts keyed by date and employee, so
+    re-runs are idempotent. In December the audit found that seven cross-DAG sensors could never succeed: with different schedules and no date
+    function, each waited for an upstream run with its own logical date, which never exists. Shared schedule constants and a
+    <span class="mono">latest_run_of(cron)</span> function fixed them, and a test now fails if a sensor lacks a date function or names a task
+    its upstream does not have.</p>
+  <h2>6.3 Serving and tenancy</h2>
+  <p>The API has 18 routers and 72 routes. A tenant middleware resolves an API key (stored as a SHA-256 hash) to a schema and a role, and sets
+    the connection's <span class="mono">search_path</span>, so no query carries a tenant predicate that could be forgotten. Tenant schemas are
+    provisioned by running the same migrations as the default schema. Live alerts flow from Airflow to Redis pub/sub to every API worker's
+    WebSocket clients. Section 12 explains why the role model is designed but not yet enforced on data routes.</p>
+  <div class="cols">
+    <div>
+      <h3>Graceful degradation</h3>
+      <p class="small">Redis, Neo4j, the Claude API and the GNN libraries are optional; their absence degrades a feature, never the core pipeline.</p>
+    </div>
+    <div>
+      <h3>Pure core, thin shell</h3>
+      <p class="small">Scoring code takes plain data and never touches the database, so the 65-test validation suite runs in about a minute with no infrastructure.</p>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>6 · Architecture</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s7">
+  <div class="eyebrow">07 · Structural risk</div>
+  <h1>The SPOF score: <em>weights fitted to measured damage</em></h1>
+  <h2>7.1 Graph and components</h2>
+  <p>Edge weight sums events in a 30-day window, scaled by channel (GitHub 3.0, calendar 2.5, Jira 1.5, chat and e-mail 1.0) and direction
+    (reviewed 1.5 … sent 0.7). Betweenness is computed on the undirected projection with path cost 1/strength, exactly up to 500 people and by
+    Brandes k-pivot sampling (k = 200) above that. Each component is converted to a percentile rank R before weighting:</p>
+  <div class="box"><p class="mono" style="background:transparent">SPOF(v) = clip( α·R(BC) + β·R(CDR) + γ·R(1 − CC) − δ·R(entropy_trend), 0, 1 )
+    &nbsp;&nbsp; α, β, γ, δ = 0.50, 0.325, 0.05, 0.125</p></div>
+  <p>CDR is the share of a person's outgoing ties that cross departments; 1 − CC rewards sparse, non-redundant neighbourhoods; the entropy
+    term lowers the score of people whose collaboration is widening. Rank-transforming first was itself a correction: in v1, raw betweenness
+    dominated whatever its nominal weight, so α = 0.4 behaved like 0.9.</p>
+  <h2>7.2 Where the weights come from</h2>
+  <p>"Damage if this person leaves" is observable in a test bed: remove each person, recompute average path length and reachability. A
+    least-squares fit on the 986-person real network gave BC ≈ 0.81, CDR ≈ 0.13 and clustering ≈ −0.06: the v2 clustering weight of 0.2
+    carried no signal. Pure betweenness, however, flags sole experts and silo members on the synthetic org. The final weights were therefore
+    chosen by constrained search over 575 sets in 0.025 steps, keeping only sets that pass every archetype gate (all bridges critical,
+    precision@critical ≥ 80 %, sole experts &lt; 0.7, silo members &lt; 0.5) and ranking survivors by damage agreement on both networks.</p>
+  <table>
+    <tr><th>Spearman (SPOF, measured removal damage)</th><th class="n">v2 · 0.4/0.3/0.2/0.1, directed</th><th class="n">v3.4 · fitted, undirected</th></tr>
+    <tr><td>Real network, all 986 removals</td><td class="n">0.81</td><td class="n"><b>0.85</b></td></tr>
+    <tr><td>Synthetic org, all 100 removals</td><td class="n">0.35</td><td class="n"><b>0.57</b></td></tr>
+  </table>
+  <p>Raw undirected betweenness alone reaches 0.87–0.91 on the real network. The composite gives up a little damage agreement in exchange for
+    the separation HR needs: a sole expert is a knowledge risk, scored separately (§9), not a structural bridge.</p>
+  <h2>7.3 Uncertainty: P(critical)</h2>
+  <p>Resampling a window's events kept only about 77 % of the real network's top 20 brokers; a baseline #3 landed anywhere from #2 to #20.
+    Data noise, not weight choice, is the main uncertainty. Thirty replicates resample events with replacement, rebuild the graph, draw
+    weights from Dirichlet(200·w), and rescore; P(critical) is the share of replicates scoring ≥ 0.7.</p>
+  <table>
+    <tr><th>Flag</th><th>Rule</th><th>Action</th></tr>
+    <tr><td><span class="badge b-rej">critical</span></td><td>score ≥ 0.7 and P(critical) ≥ 0.9</td><td>Automatic alert</td></tr>
+    <tr><td><span class="badge b-pro">critical_uncertain</span></td><td>score ≥ 0.7, P(critical) &lt; 0.9</td><td>Human review, no automatic alert</td></tr>
+    <tr><td><span class="badge b-pro">warning</span> · <span class="badge b-sup">elevated</span></td><td>0.5–0.7 · 0.4–0.5</td><td>Cross-training · watch entropy</td></tr>
+  </table>
+  <div class="box red">
+    <h4>Known limits</h4>
+    <p>The weights are fitted to two networks, one real research institution and one synthetic org. Rank tiers flag a roughly fixed share of any
+      organization (12.6 % of the real network scores ≥ 0.7); a structure-adaptive rule was tested and flagged almost no one, so it was not adopted.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>7 · The SPOF score</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s8">
+  <div class="eyebrow">08 · Withdrawal</div>
+  <h1>A noisy trend <em>and a sudden stop</em></h1>
+  <h2>8.1 The trend that had never been computed</h2>
+  <p>The entropy trend is the earliest-moving input in the system. The November review found that it had never been computed on real data: the
+    bucketing SQL used <span class="mono">EXTRACT(EPOCH FROM (date − date))</span>, which fails in PostgreSQL because <span class="mono">date − date</span>
+    is an integer, so every stored trend was 0. The SPOF entropy term, the anomaly detector's entropy features and the health score's withdrawal
+    component had been running without their signal. The buckets were also unequal, biasing slopes upward.</p>
+  <h2>8.2 Fix the estimator before the threshold</h2>
+  <p>With real slopes available, a four-point least-squares slope proved too noisy: its 10th–90th percentile range on the demo data was
+    −0.46 to +0.38 bits per week, so the old rule ("any negative slope is withdrawal") flagged 51 % of stable simulated employees and 53 of 118
+    demo employees. The estimator was rebuilt in three steps: a Theil–Sen slope; a delta-method noise variance per person plus a
+    population-level week-to-week term σ²<sub>extra</sub>; and DerSimonian–Laird shrinkage toward the median. The flag became a statement of
+    confidence: P(true slope &lt; −0.05) ≥ 0.90.</p>
+  <table>
+    <tr><th>Entropy flag</th><th>Synthetic org</th><th>Real e-mail</th></tr>
+    <tr><td>Slope RMSE vs. least squares</td><td>0.300 → <b>0.140</b> (−53 %)</td><td>no ground truth</td></tr>
+    <tr><td>False positives on stable / week-shuffled people</td><td><b>2.5 %</b> (old rule 50.8 %)</td><td><b>2.0 %</b> (old 48.9 %; 12.5 % without σ²<sub>extra</sub>)</td></tr>
+    <tr><td>Power</td><td>37 %; 84 % at ≥ 20 events/week</td><td><b>58 %</b> for re-routed last 2 weeks</td></tr>
+  </table>
+  <p>The first shrinkage version passed its own simulation and collapsed on the demo database, shrinking everyone onto the median: the variance
+    formula over-predicted noise by 1.5–14×, and the method-of-moments τ² broke when noise varied by orders of magnitude between people. Both
+    were found only by running on data the simulation did not generate.</p>
+  <h2>8.3 Sudden withdrawal: what the real network overturned</h2>
+  <p>The shrunk trend reacts slowly to an abrupt stop. A first detector, a Poisson change-point on 28 daily counts calibrated in simulation to
+    0.05 % false alarms, false-alarmed on <b>32–43 %</b> of order-shuffled real histories: real e-mail has weekends at about 0.1× weekdays and
+    variance about 4.8× the mean. Seasonal and quasi-Poisson patches cut false alarms to about 14 % but power collapsed to 6–16 %. The
+    replacement compares a person's last three weeks of <i>initiated</i> interactions with a negative-binomial fit to their own previous nine.</p>
+  <div class="cols">
+    <table>
+      <tr><th>Real e-mail</th><th class="n">Poisson v1</th><th class="n">NB baseline</th></tr>
+      <tr><td>False alarms, shuffled histories</td><td class="n">32–43 %</td><td class="n"><b>1.5 %</b></td></tr>
+      <tr><td>Power, 90 % drop</td><td class="n">—</td><td class="n"><b>53 %</b></td></tr>
+      <tr><td>False alerts per run (~117 people)</td><td class="n">1.4–1.7</td><td class="n"><b>0.00</b></td></tr>
+    </table>
+    <div class="box gold" style="margin-top:3px">
+      <h4>Volume control</h4>
+      <p>Raw NB p-values on real data were about 15× too small. They are recalibrated against a pooled null of every employee's weeks shuffled
+        about 20,000 times, then controlled with Benjamini–Hochberg at q = 0.10. Vacations still look exactly like a drop; the alert asks HR to
+        check for leave first.</p>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>8 · Withdrawal</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s9">
+  <div class="eyebrow">09 · Groups and knowledge</div>
+  <h1>Silos, knowledge risk <em>and organizational health</em></h1>
+  <h2>9.1 Silos: every share needs a baseline</h2>
+  <p>The first detector flagged departments whose internal-to-outgoing ratio exceeded 2.5. Under random mixing that ratio is (n−1)/(N−n): about
+    1.0 for a department holding half the organization and 0.24 for a small one. On the demo data it inverted the ranking: Engineering (60
+    people) scored most siloed at 5.95, while HR, the most inward relative to its size (12.4× its random baseline), scored least. The detector
+    now uses Coleman homophily on interaction volume, per department (the unit someone owns), not per Louvain community, which can absorb a
+    siloed department into a hub.</p>
+  <div class="box"><p class="mono" style="background:transparent">H_D = (p_D − q_D)/(1 − q_D),&nbsp; q_D = (n_D − 1)/(N − 1);&nbsp; silo if H_D ≥ 0.50, critical if ≥ 0.75; departments under 3 people never flagged</p></div>
+  <p>Volume rather than unique edges matters: unique edges saturate inside small departments and break the random baseline. On the real network
+    with shuffled department labels, the index's correlation with size is +0.00 (legacy ratio +0.88).</p>
+  <h2>9.2 Knowledge risk: a separate mechanism</h2>
+  <p>A sole expert without cross-department ties is a different risk from a broker, and stretching one formula over both mechanisms failed
+    (sole experts topped out at SPOF 0.61–0.63). Knowledge risk K(v) is computed from Confluence and Notion contribution counts: the share of a
+    person's domains where they are the only contributor (0.5), their document volume (0.3) and their domain breadth (0.2). An enhanced score
+    blends it in deliberately: SPOF⁺ = 0.7·SPOF + 0.3·K.</p>
+  <h2>9.3 Organizational health: don't average a rank</h2>
+  <p>The weekly 0–100 health score once gave 35 % of its weight to mean SPOF. Because SPOF is built from percentile ranks and the mean percentile
+    of any population is about 0.5, mean SPOF is about 0.4 for every organization; on the demo data it moved 0.427–0.433 in eight weeks and the
+    health score sat at 64.9 ± 0.1. Every component is now an absolute property of the network:</p>
+  <table>
+    <tr><th>Component</th><th>Definition</th><th class="n">Weight</th></tr>
+    <tr><td>Brokerage concentration</td><td>Share of all betweenness held by the top 5 %, rescaled so an even spread is 0</td><td class="n">0.35</td></tr>
+    <tr><td>Fragmentation</td><td>1 − exp(−1.5·(components − 1)): the first split costs 78 % at once</td><td class="n">0.25</td></tr>
+    <tr><td>Silos</td><td>Size-weighted positive homophily; outward-looking departments count 0</td><td class="n">0.20</td></tr>
+    <tr><td>Withdrawal</td><td>Share of people with a confident withdrawal flag</td><td class="n">0.20</td></tr>
+  </table>
+  <p>Over the same eight weeks the redesigned score spans 63.8–75.7 and moves with real changes in how concentrated brokerage is. Tiers:
+    healthy ≥ 80, caution 60–79, at risk 40–59, critical &lt; 40. The weekly digest wraps the score in a short Claude-written briefing.</p>
+  <div class="box green">
+    <h4>Lesson carried forward</h4>
+    <p>Rank transforms are good for combining an individual's signals and useless for comparing populations. Organization-level metrics need
+      graph-level quantities.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>9 · Silos, knowledge and health</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s10">
+  <div class="eyebrow">10 · Statistical alerting</div>
+  <h1>Alerts with a <em>false-alarm budget</em></h1>
+  <p class="lead">A November pass found four detectors that could not be right whatever their thresholds. Each was rebuilt to compare against a
+    null from the same data, with Benjamini–Hochberg control across the run.</p>
+  <table>
+    <tr><th>Detector</th><th>Structural defect</th><th>Redesign</th><th class="n">Quiet run: before → after</th></tr>
+    <tr><td>Churn</td><td>Every label stamped with one date, so the temporal split left zero training rows; features from active employees only, so leavers never appeared</td><td>Point-in-time feature log; purged temporal split; calibrated logistic regression</td><td class="n">— (could not train)</td></tr>
+    <tr><td>Peer departures</td><td>Counted departed neighbours in a graph of active employees: could never fire</td><td>Decayed tie-share exposure; permutation test; 30 % effect floor</td><td class="n">2.3 → 0.00 alerts</td></tr>
+    <tr><td>Equity</td><td>Group median vs. median of medians; betweenness medians are 0, so never fired on it; no noise model</td><td>Ratio of means vs. everyone else; 10,000 label permutations</td><td class="n">1.35 → 0.10 flags</td></tr>
+    <tr><td>Anomalies</td><td><span class="mono">contamination = 0.05</span> flagged 5 % of any org every run</td><td>Conformal p-values against the org's last 8 weeks</td><td class="n">5.00 → 0.10 alerts</td></tr>
+  </table>
+  <h2>10.1 Churn: make the label trainable</h2>
+  <p>A 90-day label is known only 90 days after the anchor date, and raw events are purged after 90 days, so the features a person had at the
+    anchor can no longer be recomputed when the label arrives. The daily scorer therefore writes the exact vector it scored to a feature log
+    (kept 455 days), and training reads those rows: train and serve see identical features with no look-ahead. PTO was dropped because only its
+    current value is stored, which would leak a leaver's frozen balance. Anchors 14 or more days apart are split by time, training rows whose
+    label window reaches the test fold are purged, and training refuses to run with fewer than 20 leavers. An unweighted logistic regression
+    keeps predicted and observed totals equal; class reweighting raised ECE from 0.011 to 0.23 in simulation and is not used. Tiers are relative
+    to the base rate (high ≥ 3×, medium ≥ 1.5×), because a calibrated 90-day probability rarely exceeds 0.3.</p>
+  <p>The graph attention network (ChurnGAT) is a challenger: at N = 300 a three-feature logistic regression beat its surrogate by 10.6 points of
+    AUROC (0.722 vs 0.616), and it is adopted only if it wins on held-out AUROC by 0.02 without a worse Brier score.</p>
+  <h2>10.2 Peer departures</h2>
+  <p>Exposure is the share of a person's collaboration volume with people who left in the last 90 days, each departure decayed with a 45-day
+    half-life. The null lands the same departures, with the same dates, on random people; p-values use sequential stopping; an alert needs
+    BH at q = 0.10 and an undiscounted share ≥ 30 %. When half of a 10-person team leaves within a month, 40 % of the rest are flagged. On real
+    e-mail, exposure does not predict leaving (AUROC 0.566 with it, 0.560 without), so the alert is worded as a handover check-in, not a churn
+    prediction.</p>
+  <h2>10.3 Structural equity</h2>
+  <p>For gender, tenure and level bands, each group's mean betweenness and degree are compared with everyone else's. A flag needs q ≤ 0.10 and
+    a ratio below 0.8, a number borrowed from the EEOC four-fifths rule as an investigation trigger only, since centrality is not a selection
+    rate. A rank test had 0 % power on a planted 60 % betweenness gap; the ratio of means has 80 %, and 100 % on a 40 % degree gap.</p>
+  <h2>10.4 Anomalies</h2>
+  <p>An Isolation Forest over eight features (centrality, 7-day deltas, entropy) is fitted on 20 % of the org's logged vectors from the past
+    eight weeks and calibrated on the rest; the last seven days are excluded so an ongoing episode cannot calibrate itself away. On a day with
+    eight planted archetypes all eight are caught with no false alerts; the fixed-contamination rule caught six.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>10 · Statistical alerting</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s11">
+  <div class="eyebrow">11 · Prescriptive models</div>
+  <h1>From diagnosis to action: <em>succession, scenarios, teams</em></h1>
+  <h2>11.1 Succession compatibility</h2>
+  <p>Candidates are border employees: outside the source's community, with at least one tie into it. Compatibility blends a weighted Jaccard over
+    shared neighbours (0.40), the candidate's embeddedness (0.25) and knowledge-domain overlap (0.35). The Jaccard first used raw edge weights,
+    which grow with tenure, so senior people looked like better successors because their numbers were bigger; it now compares shares of each
+    person's interaction budget. Each recommendation can generate a 90-day knowledge-transfer plan.</p>
+  <h2>11.2 Reorganization scenarios</h2>
+  <p>Operations (remove a person, merge departments, move a team) are applied to an in-memory copy of the graph. The simulator reports the change
+    in average shortest path, new disconnected components and the employees whose SPOF moves most; scenarios are saved and compared side by side.
+    The planner counts silos with the same homophily detector as the alerts; it previously used its own threshold.</p>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../screenshots/scenario-planner.png" alt="Scenario planner"><p class="cap">Figure 4. Scenario planner: before and after SPOF for a proposed change.</p></div>
+    <div class="fig"><img class="shot" src="../screenshots/team-optimizer.png" alt="Team builder"><p class="cap">Figure 5. Team builder: greedy cover of department pairs and domains.</p></div>
+  </div>
+  <h2>11.3 Team composition</h2>
+  <p>A team's score combines coverage of requested department pairs (0.40), domain coverage (0.35) and low load (0.25), where load is the summed
+    SPOF of its members. The objective is submodular, so greedy set cover is within 1 − 1/e of optimal; members above a SPOF threshold (default
+    0.70) are skipped so already-overloaded people are not piled on.</p>
+  <h2>11.4 Onboarding integration</h2>
+  <p>Hires within 180 days are compared with a cohort in the same 30-day tenure band. The score blends degree relative to the cohort median, cross-
+    department ties and community stability, which compares membership sets week over week because Louvain's labels are arbitrary between runs;
+    the first version compared labels and measured noise. An alert fires when degree is at or below the cohort's 25th percentile after day 60.</p>
+  <h2>11.5 Departure impact report</h2>
+  <p>When the HRIS records a termination, a report measures the structural damage at 30 and 60 days. HRIS identity was hardened in November: the
+    sync had matched people by name or by any role containing an e-mail prefix, defended because a mismatch "only" set tenure; once the sync
+    recorded departures, the same mismatch would mark the wrong person as gone. Employees now carry unique, database-enforced identifiers, and
+    involuntary exits are censored from churn labels. Each real exit is therefore also a future labelled example.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>11 · Prescriptive models</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s12">
+  <div class="eyebrow">12 · Privacy and governance</div>
+  <h1>Privacy by construction, <em>and the control that was not wired in</em></h1>
+  <h2>12.1 Boundaries enforced in code</h2>
+  <table>
+    <tr><th>Boundary</th><th>Mechanism</th><th>Status</th></tr>
+    <tr><td>No content</td><td>The event schema has no field for it</td><td><span class="badge b-acc">enforced</span></td></tr>
+    <tr><td>Consent and active status</td><td>SQL join on both endpoints before any graph build; extended in December to the dashboard edge and ego-network queries, which had returned ties to opted-out and departed people</td><td><span class="badge b-acc">enforced</span></td></tr>
+    <tr><td>Small-group suppression</td><td>Equity groups under 5 suppressed in SQL and again in the router; the reference group must also have 5; the API returns only a count of hidden groups</td><td><span class="badge b-acc">enforced</span></td></tr>
+    <tr><td>Retention</td><td>Raw events 90 days, snapshots 365 days; quarterly purge with audit log</td><td><span class="badge b-acc">enforced</span></td></tr>
+    <tr><td>Portability</td><td>GDPR Art. 20 export per employee</td><td><span class="badge b-acc">enforced</span></td></tr>
+    <tr><td>Role-filtered views</td><td>Managers see traffic lights only; analysts anonymised topology; executives aggregates</td><td><span class="badge b-rej">not enforced</span></td></tr>
+  </table>
+  <p>The small-group rule is an instance of a recurring lesson: the equity page promised a minimum of five per group while neither the task nor
+    the API enforced it, so a tenure band of two would have exposed their centrality. A privacy guarantee belongs in the query, with a test,
+    not in interface copy.</p>
+  <h2>12.2 The data protection impact assessment</h2>
+  <p>The DPIA concludes that a DPIA is required (systematic automated evaluation, new technology, unexpected combination of data) and identifies
+    fifteen threats in four families: re-identification, misuse, technical exploitation and model harms. Two residual risks require action by the
+    customer before deployment and cannot be solved by the platform: <b>score creep</b> (using scores in termination decisions, which must be
+    contractually prohibited) and <b>demographic bias amplification</b> (slice-level evaluation must precede production scoring).</p>
+  <h2>12.3 An access model documented but not wired in</h2>
+  <div class="box red">
+    <h4>Finding, December 2026</h4>
+    <p>The architecture, DPIA, privacy page and MCP guide described tenant schemas and role-filtered responses. In code, 55 data routes use a
+      connection that checks no credentials and opens the default schema; only the billing usage route resolves the tenant, and only three
+      scenario routes check a role. With no tenant resolved, the role defaults to <span class="mono">hr_admin</span>, so every caller sees everything.</p>
+  </div>
+  <p>The December audit corrected every document to say what is enforced, marked the DPIA's role-bypass threat as open, and recorded the fix as
+    the highest-priority open item: tenant resolution and role checks on every data route, a credential for the dashboard, and a test per role
+    that fails when the control is missing. The same audit closed three smaller gaps: a Stripe webhook that accepted unsigned events when no secret
+    was configured (now refused, with replay protection and secret rotation), an admin key read once at import and compared non-constant-time, and
+    a consent leak in the dashboard graph. Two remain open: the admin key is built into the browser bundle, and an internal alert endpoint accepts
+    any caller when its key is empty.</p>
+  <p class="small muted">Lesson: a security control needs a test that fails when it is absent, and a dependency that defaults to the most
+    privileged role turns a missing wire-up into silent full access.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>12 · Privacy and governance</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s13">
+  <div class="eyebrow">13 · Language models</div>
+  <h1>A natural-language agent <em>and an MCP server</em></h1>
+  <h2>13.1 Natural-language queries</h2>
+  <p>The API's <span class="mono">POST /query/natural</span> uses Claude with tool use. The model does not write SQL: it calls typed query tools
+    defined in the API, and the answer is composed from their results. The org-health DAG and the weekly digest also use Claude to write short
+    briefings over computed numbers. Language models never compute a score; they describe scores computed elsewhere.</p>
+  <h2>13.2 The MCP server</h2>
+  <p>In November the platform gained a Model Context Protocol server so that an assistant such as Claude can use the API and the web app. It is an
+    HTTP client of the API, never of the database, so it inherits whatever the API enforces (and, today, what it does not).</p>
+  <table>
+    <tr><th>Area</th><th>Tools (34 in all; one writes)</th></tr>
+    <tr><td>People and network</td><td>search_employees, get_network_overview, get_employee_profile, find_connection_path, get_reachability, get_knowledge_islands</td></tr>
+    <tr><td>Risk</td><td>get_spof_risks, simulate_departure (saves nothing), get_churn_risks, get_temporal_anomalies</td></tr>
+    <tr><td>Alerts and health</td><td>get_org_health, get_alerts, get_silo_members, get_departure_report</td></tr>
+    <tr><td>Knowledge and succession</td><td>get_knowledge_risks, get_knowledge_impact, get_succession_plan, get_succession_overview</td></tr>
+    <tr><td>Managers and onboarding</td><td>list_managers, get_team_view, get_one_on_one_suggestions, get_onboarding_cohort</td></tr>
+    <tr><td>Scenarios and teams</td><td>list_scenarios, get_scenario, <b>create_and_run_scenario</b>, compare_scenarios, optimize_team, list_departments_and_domains</td></tr>
+    <tr><td>Equity, compliance, app</td><td>get_equity_distribution, get_succession_equity_check, get_data_inventory, get_app_link, ask_synapse, check_api_health</td></tr>
+  </table>
+  <div class="cols">
+    <div>
+      <h3>Design choices</h3>
+      <ul class="small">
+        <li><b>Summarised, not raw.</b> A graph snapshot is about 200 KB; tools return what an answer needs.</li>
+        <li><b>Missing data is a status.</b> When a pipeline has not run, the tool says "not computed yet" instead of inventing.</li>
+        <li><b>Every person carries an app link</b> so the user verifies and acts in the dashboard.</li>
+        <li><b>Documentation as resources.</b> The model can read how a score is computed before explaining it.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Deliberately not exposed</h3>
+      <ul class="small">
+        <li>Tenant, key, billing and usage administration.</li>
+        <li>Seed, reset and retention purge (irreversible).</li>
+        <li>Consent changes and demographic import: legal acts about a person.</li>
+        <li>An individual's full GDPR export.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box gold">
+    <h4>Rules in the server's instructions</h4>
+    <p>Scores are triage signals for HR, never inputs to pay, promotion, performance or termination, and are not shared with the person scored;
+      <span class="mono">critical_uncertain</span> means review; equity flags are investigative heuristics for groups of at least five; when data
+      is missing, say so. An assistant's conversation logs become a new store of personal data, which the DPIA must cover.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>13 · Language models</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s14">
+  <div class="eyebrow">14 · Product surface</div>
+  <h1>Eleven pages built around <em>one graph</em></h1>
+  <div class="fig"><img class="shot" src="../screenshots/dashboard.png" alt="Dashboard"><p class="cap">Figure 6. Main dashboard: KPIs, collaboration graph (node size by brokerage) and alert registry, on the seeded 120-person demo organization.</p></div>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../screenshots/employee-detail.png" alt="Employee detail"><p class="cap">Figure 7. Employee profile: SPOF components, ego network coloured by each neighbour's own score, what-if.</p></div>
+    <div class="fig"><img class="shot" src="../screenshots/manager-view.png" alt="Manager view"><p class="cap">Figure 8. Manager view: a traffic light per direct report and suggested 1:1 prompts, no raw scores.</p></div>
+  </div>
+  <p class="small">Capturing these screens exposed product defects that no test had caught. Every profile showed "normal", including the
+    organization's top SPOF at 0.90, because the badge defaulted to the safe value when the endpoint returned no flag; the ego-network chart
+    coloured nodes by betweenness under a "SPOF risk" legend. Both were fixed (unknown is now shown as unknown). Two remain: the roster and the
+    manager view describe the same people's engagement from different sources, and a KPI reading "0 silos" sits above three department-level silo
+    alerts, the visible trace of having changed the unit of analysis from community to department.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>14 · Product surface</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s15">
+  <div class="eyebrow">15 · Evaluation I</div>
+  <h1>Planted ground truth: <em>does the code implement the model?</em></h1>
+  <p class="lead">Synthetic organizations with known roles; every number is the direct output of <span class="mono">tests/validation/</span>,
+    65 tests that need no database or Kafka.</p>
+  <h2>15.1 SPOF identification (100 people, seed 42)</h2>
+  <div class="cols">
+    <table>
+      <tr><th>Archetype</th><th class="n">Score</th><th class="n">Rank</th><th>Flag</th></tr>
+      <tr><td>Bridge (2)</td><td class="n">0.80 / 0.75</td><td class="n">2 / 3</td><td>critical / uncertain</td></tr>
+      <tr><td>Withdrawing</td><td class="n">0.86</td><td class="n">1</td><td>critical</td></tr>
+      <tr><td>Sole expert (2)</td><td class="n">0.61 / 0.47</td><td class="n">8 / 25</td><td>warning / elevated</td></tr>
+      <tr><td>Silo (max of 10)</td><td class="n">0.47</td><td class="n">22</td><td>elevated</td></tr>
+    </table>
+    <table>
+      <tr><th>Metric</th><th class="n">Result</th><th class="n">Gate</th></tr>
+      <tr><td>Precision@critical</td><td class="n">100 %</td><td class="n">≥ 80 %</td></tr>
+      <tr><td>Bridge recall</td><td class="n">100 %</td><td class="n">100 %</td></tr>
+      <tr><td>Spearman, archetype medians</td><td class="n">0.80</td><td class="n">≥ 0.60</td></tr>
+      <tr><td>Spearman vs. damage, individual</td><td class="n">0.565</td><td class="n">≥ 0.30</td></tr>
+      <tr><td>Precision@5 vs. damage</td><td class="n">60 %</td><td class="n">≥ 40 %</td></tr>
+    </table>
+  </div>
+  <p>The withdrawing archetype ranks first on SPOF but third on removal damage. That is intended: it fires about 15 days before departure, when the
+    graph has partly adapted. SPOF answers "whom should we worry about", not "how much will it hurt today".</p>
+  <h2>15.2 Detectors and models</h2>
+  <table>
+    <tr><th>Model</th><th>Key result</th><th>Gate</th></tr>
+    <tr><td>Entropy trend</td><td>Slope RMSE −53 %; withdrawal false positives 2.5 % (was 50.8 %)</td><td>≥ 35 %, ≤ 6 %</td></tr>
+    <tr><td>Sudden withdrawal</td><td>False alarms 0.38 % on an overdispersed null; 100 % power for a 90 % drop</td><td>≤ 0.5 %, ≥ 80 %</td></tr>
+    <tr><td>Churn, graph vs. tabular (N = 300)</td><td>Logistic regression AUROC 0.722 vs graph model 0.616; baseline kept</td><td>both &gt; 0.5</td></tr>
+    <tr><td>Churn, calibrated (1,500 people, 30 anchors)</td><td>Held-out AUROC 0.81, ECE 0.011, Brier skill +0.17; shuffled labels 0.52</td><td>≥ 0.70, ≤ 0.03</td></tr>
+    <tr><td>Peer departures</td><td>Random departures 0.00 alerts/run (old 2.3); half a team leaving: 40 % of the rest flagged</td><td>≤ 0.3, ≥ 35 %</td></tr>
+    <tr><td>Structural equity (120 people)</td><td>Random labels 0.10 flags/run (old 1.35); degree −40 %: 100 %; betweenness −60 %: 80 %</td><td>≤ 0.25, ≥ 80 %, ≥ 60 %</td></tr>
+    <tr><td>Anomalies, conformal</td><td>Quiet week 0.10 alerts (fixed contamination 5.00); 8 of 8 archetypes, 0 false</td><td>≤ 0.3, 100 %</td></tr>
+  </table>
+  <h2>15.3 Isolation Forest archetypes</h2>
+  <p>Eight injected anomalies (four archetypes at two severities) among 100 noisy normal employees: all eight detected at oracle contamination;
+    at a fixed 5 % the two moderate ones (entropy collapse, bridge collapse) were missed. Bridge collapse is the hardest pattern: current values
+    look ordinary, and the signal lives in the 7-day betweenness delta (−0.54).</p>
+  <div class="box">
+    <h4>What this evaluation can and cannot show</h4>
+    <p>It shows that formulas behave as designed and it caught real bugs. It cannot show that the designs match reality, because the generator
+      encodes the same assumptions; twice a model passed here and failed on real data (§16).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>15 · Evaluation I</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s16">
+  <div class="eyebrow">16 · Evaluation II</div>
+  <h1>A real network: <em>where the simulations were wrong</em></h1>
+  <p class="lead">SNAP email-Eu-core: e-mail of a European research institution, 1,005 people and 25,571 edges with 42 department labels, and
+    332,334 timestamped e-mails over 803 days. No HR records and no "truly withdrawing" labels, so each test uses a null known to contain no
+    signal or a signal injected into real histories.</p>
+  <table>
+    <tr><th>Model</th><th>Real-data null or injection</th><th>Result</th><th>Synthetic said</th></tr>
+    <tr><td>Silo index</td><td>Department labels shuffled</td><td>Size correlation <b>+0.00</b> (legacy +0.88)</td><td>unbiased</td></tr>
+    <tr><td>SPOF</td><td>All 986 people removed in turn</td><td>Spearman with damage <b>0.85</b> (v2 0.81)</td><td>0.57 individual</td></tr>
+    <tr><td>Entropy flag</td><td>Each person's 4 weeks shuffled</td><td><b>2.0 %</b> false positives (12.5 % before σ²<sub>extra</sub>)</td><td>2.5 %</td></tr>
+    <tr><td>Entropy flag</td><td>Last 2 weeks re-routed to top-2 recipients</td><td><b>58 %</b> power</td><td>37 %</td></tr>
+    <tr><td>Sudden withdrawal</td><td>Each person's 12 weeks shuffled</td><td><b>1.5 %</b> false alarms (Poisson v1 32–43 %)</td><td>0.05 % (v1)</td></tr>
+    <tr><td>Sudden withdrawal</td><td>90 % drop injected for 3 weeks</td><td><b>53 %</b> power per person</td><td>94–100 % (v1)</td></tr>
+    <tr><td>Population alerts</td><td>Everyone's weeks shuffled (~117 people)</td><td><b>0.00</b> false alerts per run (raw α 1.4–1.7)</td><td>—</td></tr>
+    <tr><td>Peer departures</td><td>20 random people "depart"</td><td><b>10 %</b> of runs with any alert, median 0 (old ~23 per run)</td><td>0.00</td></tr>
+    <tr><td>Structural equity</td><td>Random labels on real centrality</td><td><b>0.2</b> flags per run (old 2.5)</td><td>0.10</td></tr>
+    <tr><td>Churn</td><td>331 people who stop appearing = departures</td><td>AUROC <b>0.57</b>, Brier skill +0.004, ECE 0.046</td><td>0.81, ECE 0.011</td></tr>
+    <tr><td>Peer exposure as feature</td><td>Same labels, with vs. without</td><td>AUROC 0.566 vs 0.560: <b>no signal</b></td><td>—</td></tr>
+  </table>
+  <h2>16.1 Reading the results</h2>
+  <div class="cols">
+    <div>
+      <h3>Overturned</h3>
+      <p class="small">The Poisson sudden-withdrawal detector (0.05 % → 32–43 % false alarms) and the entropy flag's noise model (2.5 % → 12.5 %).
+        Real collaboration has weekly cycles, overdispersion, and week-to-week shifts in partners beyond sampling noise. Both were rebuilt and
+        are now guarded by tests that CI runs when the data can be fetched.</p>
+      <h3>Confirmed</h3>
+      <p class="small">The silo index is unbiased on real data, and undirected betweenness is marginally better than directed: an earlier
+        precision loss had been an artefact of a generator that defines bridges by who initiates.</p>
+    </div>
+    <div>
+      <h3>Departure prediction is weak</h3>
+      <p class="small">Out-of-time AUROC 0.57 where 0.50 is chance, Brier skill barely positive. Calibration held until the base rate drifted from
+        1.1 % to 5.9 % between training and test periods. The labels are noisy (disappearing from e-mail is not resigning), but the honest reading
+        is that metadata alone carries little information about intent to leave.</p>
+      <h3>Structure is strong</h3>
+      <p class="small">Who the network depends on can be measured, with uncertainty, and tracks real removal damage closely.</p>
+    </div>
+  </div>
+  <p class="small muted">The data is fetched at test time and not committed, because SNAP states no redistribution licence; tests skip when it is
+    absent. Sources: Yin et al. (2017), Leskovec et al. (2007), Paranjape et al. (2017).</p>
+  <div class="foot"><b>O<i>PB</i></b><span>16 · Evaluation II</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s17">
+  <div class="eyebrow">17 · Critical review</div>
+  <h1>Threats to validity, <em>and what is still open</em></h1>
+  <h2>17.1 Internal validity</h2>
+  <ul>
+    <li><b>Simulations that agree with the model.</b> Synthetic tests share the generator's assumptions; two "validated" detectors failed on real data. Results in §15 are evidence of correct implementation, not of fitness.</li>
+    <li><b>Weights fitted on the evaluation networks.</b> The SPOF weights were chosen on the same two networks they are scored on. A held-out organization, ideally with real departures, is required before the 0.85 can be read as out-of-sample.</li>
+    <li><b>A lucky test.</b> In December a real-network test passed on one Python hash seed and failed on another, because it iterated a set. Its bound had been calibrated on one ordering; the fixed test asserts the quantity BH actually controls (share of runs with any alert) and its documented figure changed.</li>
+  </ul>
+  <h2>17.2 External validity</h2>
+  <ul>
+    <li><b>One real network.</b> A research institution's e-mail is not a company's Slack, Jira and GitHub. Channel weights are argued from media-richness theory, not fitted.</li>
+    <li><b>No real departures.</b> Churn labels on real data are disappearances from e-mail. The value model's dominant lever cannot be estimated until a pilot records departures and interventions.</li>
+    <li><b>Fixed share of critical people.</b> Rank tiers flag about 12 % of any organization as critical, whatever its structure.</li>
+  </ul>
+  <h2>17.3 Construct validity</h2>
+  <ul>
+    <li><b>Dependency is not value.</b> SPOF measures structural dependency; using it as a contribution score would be a category error and would erode the honesty of the signal it depends on.</li>
+    <li><b>Vacations look like withdrawal.</b> HRIS leave dates could suppress sudden-withdrawal alerts; not yet implemented.</li>
+    <li><b>Contagion vs. shared cause.</b> Peer-departure alerts cannot tell contagion from a team losing its manager; the alert claims only elevated risk.</li>
+    <li><b>Consent bias.</b> Opted-out people are absent from the graph, which distorts centrality around them in a known direction.</li>
+  </ul>
+  <h2>17.4 Engineering and governance</h2>
+  <table>
+    <tr><th>#</th><th>Open item</th><th>Effort</th></tr>
+    <tr><td>10</td><td><b>Enforce tenant and role on every data route</b>; credential for the dashboard; one test per role</td><td>L</td></tr>
+    <tr><td>11</td><td>Admin key shipped in the browser bundle; move admin actions behind a server session</td><td>M</td></tr>
+    <tr><td>5</td><td>Backtest SPOF weights on real departures and refit per tenant</td><td>L</td></tr>
+    <tr><td>5c</td><td>Churn model cannot train until the feature log holds ≥ 90 days and ≥ 20 leavers</td><td>S (wait)</td></tr>
+    <tr><td>8</td><td>Unify the dashboard silo KPI with department-level alerts</td><td>S</td></tr>
+    <tr><td>9</td><td>Make the demo seed idempotent (a retry doubled the org 120 → 240 → 360)</td><td>M</td></tr>
+  </table>
+  <h2>17.5 Process</h2>
+  <p>Documentation drifted from code more than once: channel weights documented and never applied, a DPIA that rated unauthenticated access as
+    low residual risk while the data routes checked no credentials, and versioned model documents that replaced sections with "unchanged from
+    original" after the original had left the repository. The drift ledger and tests that import documented defaults are the response. The AI
+    agent that implemented the review also evaluated it and wrote this document; the mitigation is that every figure is reproducible from the
+    repository's tests, and that the unfavourable results are reported in the same tables as the favourable ones.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>17 · Critical review</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s18">
+  <div class="eyebrow">18 · Conclusion</div>
+  <h1>Structure can be measured. <em>Intent, mostly, cannot.</em></h1>
+  <h2>18.1 Answers to the research questions</h2>
+  <table>
+    <tr><th>RQ</th><th>Answer</th><th>Status</th></tr>
+    <tr><td>RQ1 · structural score</td><td>Yes, on the evidence available. Fitted to measured removal damage, SPOF reaches Spearman 0.85 on a real network and passes every planted gate, with a bootstrap P(critical) that holds uncertain cases for review. Not yet tested on a held-out organization or real departures.</td><td><span class="badge b-acc">supported</span></td></tr>
+    <tr><td>RQ2 · detectors with a known false-alarm rate</td><td>Yes. Under permutation or conformal nulls with BH control, quiet runs raise 0–0.2 false alerts where the old rules raised 1.35–23. Power is moderate (36–58 % for injected withdrawal) and limited by data volume per person.</td><td><span class="badge b-acc">supported</span></td></tr>
+    <tr><td>RQ3 · calibrated departure risk</td><td>Partly. Calibrated when the base rate is stable (ECE 0.011 in simulation), drifting when it is not (0.046 on real data); ranking on real data is weak (AUROC 0.57). Peer exposure adds nothing there.</td><td><span class="badge b-pro">weak</span></td></tr>
+    <tr><td>RQ4 · privacy and access enforced in code</td><td>Metadata-only, consent, retention and small-group suppression are enforced and tested. Role-filtered views are not: data routes treat every caller as an administrator.</td><td><span class="badge b-rej">partly</span></td></tr>
+    <tr><td>RQ5 · actual value</td><td>A working prototype with a measured structural core and a value hypothesis with a pilot protocol; no customer value has been measured.</td><td><span class="badge b-sup">unverified</span></td></tr>
+  </table>
+  <h2>18.2 What the project teaches beyond itself</h2>
+  <ol>
+    <li><b>Ask the null question first.</b> For every alert, how many does it raise when nothing is happening? Three of four detectors here could not answer, and one could not fire at all.</li>
+    <li><b>Fit to the observable.</b> Where the target of a score can be measured, even only in a test bed, argue less and fit more, then constrain the fit with the domain's gates.</li>
+    <li><b>Your simulator agrees with your model; reality does not have to.</b> Build nulls from real data and inject known signals into real histories.</li>
+    <li><b>A privacy or security promise is a test, not a sentence.</b> Every gap found in December was a documented control with no failing test behind it.</li>
+  </ol>
+  <h2>18.3 Actual value today</h2>
+  <p>Organizational Synapse is a credible instrument for one job: showing HR, with stated uncertainty and bounded false alarms, which people
+    and links the organization structurally depends on, and what a proposed change would do to them. It is not a predictor of who will resign, and
+    the documentation now says so on the first page. Before any deployment with real employees, it needs role enforcement on every data route,
+    a contractual prohibition on employment decisions, slice-level bias evaluation, and a pilot that turns departures into the labels this review
+    could not obtain.</p>
+  <div class="box green">
+    <h4>Next milestones</h4>
+    <p>Close open item 10 with per-role tests · run the 90-day pilot · backtest SPOF on real departures · train the churn model on the point-in-time
+      log once it holds enough history · re-evaluate the GNN challenger with N &gt; 500 labelled employees across three cohorts.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>18 · Conclusion</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="sref">
+  <div class="eyebrow">References</div>
+  <h1>Sources</h1>
+  <div class="cols small">
+    <div>
+      <p>AlKetbi, A., Yam, P., Marti, G., et al. (2025). Network contagion in financial labor markets: predicting turnover in Hong Kong. Complex Networks &amp; Their Applications XIV, Springer; arXiv:2509.08001.</p>
+      <p>Bates, S., Candès, E., Lei, L., Romano, Y., &amp; Sesia, M. (2023). Testing for outliers with conformal p-values. Annals of Statistics, 51(1).</p>
+      <p>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate. JRSS B, 57(1), 289–300.</p>
+      <p>Besag, J., &amp; Clifford, P. (1991). Sequential Monte Carlo p-values. Biometrika, 78(2), 301–304.</p>
+      <p>Blondel, V. D., Guillaume, J.-L., Lambiotte, R., &amp; Lefebvre, E. (2008). Fast unfolding of communities in large networks. J. Stat. Mech.</p>
+      <p>Brandes, U. (2001). A faster algorithm for betweenness centrality. Journal of Mathematical Sociology, 25(2), 163–177.</p>
+      <p>Burt, R. S. (1992). Structural Holes. Harvard University Press. (2004). Structural holes and good ideas. AJS, 110(2).</p>
+      <p>Coleman, J. S. (1958). Relational analysis: the study of social organizations with survey methods. Human Organization, 17(4).</p>
+      <p>Cross, R., &amp; Parker, A. (2004). The Hidden Power of Social Networks. Harvard Business School Press.</p>
+      <p>Daft, R. L., &amp; Lengel, R. H. (1986). Organizational information requirements, media richness and structural design. Management Science, 32(5).</p>
+      <p>DerSimonian, R., &amp; Laird, N. (1986). Meta-analysis in clinical trials. Controlled Clinical Trials, 7(3), 177–188.</p>
+      <p>Felps, W., et al. (2009). Turnover contagion. Academy of Management Journal, 52(3), 545–561.</p>
+      <p>Freeman, L. C. (1977). A set of measures of centrality based on betweenness. Sociometry, 40(1), 35–41.</p>
+      <p>Granovetter, M. S. (1973). The strength of weak ties. AJS, 78(6), 1360–1380.</p>
+      <p>Guo, C., Pleiss, G., Sun, Y., &amp; Weinberger, K. Q. (2017). On calibration of modern neural networks. ICML.</p>
+      <p>Hevner, A. R., March, S. T., Park, J., &amp; Ram, S. (2004). Design science in information systems research. MIS Quarterly, 28(1).</p>
+    </div>
+    <div>
+      <p>Leskovec, J., Kleinberg, J., &amp; Faloutsos, C. (2007). Graph evolution: densification and shrinking diameters. ACM TKDD, 1(1).</p>
+      <p>Liu, F. T., Ting, K. M., &amp; Zhou, Z.-H. (2008). Isolation Forest. ICDM.</p>
+      <p>Moreno, J. L. (1934). Who Shall Survive? Nervous and Mental Disease Publishing.</p>
+      <p>Nemhauser, G. L., Wolsey, L. A., &amp; Fisher, M. L. (1978). An analysis of approximations for maximizing submodular set functions. Math. Programming, 14.</p>
+      <p>Nygard, M. (2011). Documenting Architecture Decisions.</p>
+      <p>Paranjape, A., Benson, A. R., &amp; Leskovec, J. (2017). Motifs in temporal networks. WSDM.</p>
+      <p>Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall's tau. JASA, 63. Theil, H. (1950). Indagationes Mathematicae, 12.</p>
+      <p>Veličković, P., et al. (2018). Graph attention networks. ICLR.</p>
+      <p>Vovk, V., Gammerman, A., &amp; Shafer, G. (2005). Algorithmic Learning in a Random World. Springer.</p>
+      <p>Wenger, E. (1998). Communities of Practice. Cambridge University Press.</p>
+      <p>Yin, H., Benson, A. R., Leskovec, J., &amp; Gleich, D. F. (2017). Local higher-order graph clustering. KDD. (SNAP email-Eu-core.)</p>
+      <p>Regulation (EU) 2016/679 (GDPR), Arts. 20, 22, 35. Regulation (EU) 2024/1689 (AI Act), Annex III. EEOC Uniform Guidelines (four-fifths rule). SHRM replacement-cost estimates.</p>
+      <h3 style="margin-top:8px">Project records</h3>
+      <p>Design decisions: <span class="mono">docs/Decisions.md</span> (1–25). Formulas as implemented and drift ledger: <span class="mono">docs/MATH_MODEL.md</span>.
+        Results: <span class="mono">docs/VALIDATION.md</span>, <span class="mono">tests/validation/</span>. Churn model card: <span class="mono">docs/MODEL_CARD_CHURN.md</span>.
+        Lessons and open items: <span class="mono">docs/LESSONS_LEARNED.md</span>. DPIA: <span class="mono">docs/DPIA_THREAT_MODEL.md</span>.
+        Value model: <span class="mono">docs/BUSINESS_VALUE.md</span>. MCP: <span class="mono">docs/MCP.md</span>. Screenshots: <span class="mono">docs/screenshots/</span>,
+        captured from the seeded 120-person demo.</p>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>References</span><span class="pn"></span></div>
+</section>
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll("section.page"));
+  pages.forEach(function (p, i) { var n = p.querySelector(".pn"); if (n) n.textContent = String(i + 1); });
+  document.querySelectorAll(".tp").forEach(function (t) {
+    var target = document.getElementById(t.getAttribute("data-ref"));
+    t.textContent = target ? String(pages.indexOf(target) + 1) : "";
+  });
+  if (location.search.indexOf("check") >= 0) {
+    var over = [];
+    pages.forEach(function (p, i) {
+      var foot = p.querySelector(".foot"); var limit = foot ? foot.getBoundingClientRect().top : p.getBoundingClientRect().bottom;
+      var maxBottom = 0;
+      Array.prototype.forEach.call(p.children, function (c) { if (c !== foot && !c.classList.contains("meta")) { maxBottom = Math.max(maxBottom, c.getBoundingClientRect().bottom); } });
+      if (maxBottom > limit - 2) over.push((i + 1) + ":" + (p.id || "cover") + ":+" + Math.round(maxBottom - limit) + "px");
+    });
+    var d = document.createElement("div"); d.id = "overflow-report"; d.textContent = "OVERFLOW[" + over.join(",") + "]"; document.body.appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Organizational Synapse: una revisión académica</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #003366; --primary-80: #1A4D80; --primary-60: #336699; --primary-30: #99BBDD; --primary-10: #E0EAF4;
+  --gold: #C8982A; --gold-light: #E8C46A; --dark: #1C1C2E; --mid: #6B7280; --light: #F4F6F9; --white: #FFFFFF;
+  --green: #27B97C; --green-ice: #E0F7EF; --red: #E03448; --red-ice: #FDE7EA; --orange: #F07020; --orange-ice: #FEF0E6;
+  --purple: #7C4DBD; --purple-ice: #EFE8F8;
+  --fd: 'Fraunces', Georgia, serif; --fb: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--white); color: var(--dark); font-family: var(--fb);
+  font-size: 9.1pt; line-height: 1.43; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; padding: 0.5in 0.6in 0.66in; position: relative; overflow: hidden;
+  page-break-after: always; break-after: page; }
+.page::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--gold)); }
+.foot { position: absolute; bottom: 0.32in; left: 0.62in; right: 0.62in; display: flex; justify-content: space-between;
+  font-size: 7.2pt; color: var(--mid); border-top: 1px solid var(--primary-10); padding-top: 5px; }
+.foot b { font-family: var(--fd); color: var(--primary); font-weight: 600; letter-spacing: .5px; }
+.foot b i { color: var(--gold); }
+.eyebrow { font-size: 7.4pt; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); font-weight: 600;
+  display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gold); display: inline-block; }
+h1 { font-family: var(--fd); font-weight: 300; font-size: 19pt; line-height: 1.1; color: var(--primary); margin: 0 0 6px; }
+h1 em { font-style: italic; color: var(--gold); }
+h2 { font-family: var(--fd); font-weight: 400; font-size: 11.6pt; color: var(--primary); margin: 8px 0 2px; }
+h3 { font-size: 9.6pt; font-weight: 600; color: var(--primary-80); margin: 8px 0 2px; }
+p { margin: 0 0 5px; text-align: justify; hyphens: auto; }
+.lead { font-size: 9.7pt; color: var(--primary-80); margin-bottom: 6px; }
+code, .mono { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; font-size: 8.2pt; color: var(--primary-80);
+  background: var(--primary-10); padding: 0 3px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; font-size: 7.8pt; margin: 3px 0 6px; }
+th { background: var(--primary); color: #fff; font-weight: 500; font-size: 6.9pt; letter-spacing: 1.1px; text-transform: uppercase;
+  text-align: left; padding: 3px 5px; }
+td { padding: 2.6px 5px; border-bottom: 1px solid var(--primary-10); vertical-align: top; }
+tr:nth-child(even) td { background: #F7FAFD; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.cap { font-size: 7.6pt; color: var(--mid); margin: -2px 0 8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.box { background: var(--primary-10); border-left: 3px solid var(--primary); padding: 7px 11px; border-radius: 0 6px 6px 0; margin: 6px 0 8px; }
+.box.gold { background: #FBF4E4; border-left-color: var(--gold); }
+.box.red { background: var(--red-ice); border-left-color: var(--red); }
+.box.green { background: var(--green-ice); border-left-color: var(--green); }
+.box h4 { margin: 0 0 3px; font-size: 7.2pt; letter-spacing: 2.4px; text-transform: uppercase; color: var(--primary); }
+.box.gold h4 { color: #8A6512; } .box.red h4 { color: #9B1C2C; } .box.green h4 { color: #0D5C3A; }
+.box p, .box li { font-size: 8.1pt; margin-bottom: 2px; }
+ul, ol { margin: 0 0 6px 16px; padding: 0; } li { margin-bottom: 2px; }
+.badge { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 7pt; font-weight: 600; white-space: nowrap; }
+.b-acc { background: var(--green-ice); color: #0D5C3A; } .b-rej { background: var(--red-ice); color: #9B1C2C; }
+.b-pro { background: var(--orange-ice); color: #8A3A08; } .b-sup { background: #ECEEF2; color: #4B5563; }
+.b-na { background: var(--purple-ice); color: #4B2A85; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0; }
+.stat { background: var(--light); border-radius: 6px; padding: 7px 9px; }
+.stat .v { font-family: var(--fd); font-size: 17pt; font-weight: 300; color: var(--dark); line-height: 1; }
+.stat .v small { font-size: 8pt; color: var(--gold); font-family: var(--fb); }
+.stat .l { font-size: 6.8pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--mid); margin-top: 3px; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 7.8pt; }
+.bar .lab { width: 190px; text-align: right; color: var(--mid); flex-shrink: 0; }
+.bar .track { flex: 1; height: 15px; background: var(--light); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 3px; color: #fff; font-size: 7pt; font-weight: 600; display: flex; align-items: center; padding-left: 6px; }
+.flow { display: flex; flex-wrap: wrap; gap: 5px; align-items: stretch; margin: 6px 0; }
+.flow .st { flex: 1 1 0; min-width: 0; background: var(--primary-10); border-radius: 5px; padding: 5px 6px; font-size: 7.2pt; line-height: 1.3; }
+.flow .st b { display: block; color: var(--primary); font-size: 7.6pt; }
+.flow .st.g { background: #FBF4E4; } .flow .st.r { background: var(--red-ice); } .flow .st.gr { background: var(--green-ice); }
+.flow .ar { align-self: center; color: var(--gold); font-weight: 700; }
+img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px; display: block; }
+.fig { margin: 4px 0 8px; }
+/* cover */
+.cover { background: var(--primary); color: #fff; padding: 0.9in 0.8in;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 48px 48px; }
+.cover::before { height: 6px; }
+.cover .series { font-size: 8pt; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); }
+.cover h1 { color: #fff; font-size: 34pt; margin-top: 1.2in; }
+.cover h1 em { color: var(--gold-light); }
+.cover .sub { font-family: var(--fd); font-weight: 300; font-size: 13pt; color: #D7E3F0; max-width: 5.6in; margin-top: 14px; }
+.cover .ed { display: inline-block; margin-top: 22px; border: 1px solid var(--gold); color: var(--gold-light); padding: 4px 12px;
+  border-radius: 14px; font-size: 8pt; letter-spacing: 2.5px; text-transform: uppercase; }
+.cover .meta { position: absolute; bottom: 0.9in; left: 0.8in; right: 0.8in; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+.cover .meta .k { font-size: 7pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+.cover .meta .vv { font-size: 10pt; color: #fff; } .cover .meta .vv span { display: block; font-size: 8.5pt; color: #B8CBE0; }
+.cover .mono-mark { position: absolute; top: 0.85in; right: 0.8in; font-family: var(--fd); font-weight: 600; font-size: 22pt; color: #fff; }
+.cover .mono-mark i { color: var(--gold-light); }
+.cover .disc { margin-top: 26px; max-width: 5.8in; font-size: 8.4pt; color: #C9D7E6; border-left: 2px solid var(--gold); padding-left: 12px; }
+.toc { columns: 1; font-size: 9pt; }
+.toc div { display: flex; gap: 8px; padding: 3.2px 0; border-bottom: 1px dotted var(--primary-30); }
+.toc div span:first-child { width: 26px; color: var(--gold); font-weight: 600; }
+.toc div span:nth-child(2) { flex: 1; } .toc div span:last-child { color: var(--mid); }
+.kw { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.kw span { font-size: 7pt; padding: 1px 8px; border-radius: 10px; background: var(--primary-10); color: var(--primary-80); }
+.small { font-size: 8pt; } .muted { color: var(--mid); }
+.page.tight { font-size: 8.75pt; line-height: 1.38; }
+.page.tight table { font-size: 7.5pt; } .page.tight td { padding: 2.2px 5px; }
+.page.tight .box p, .page.tight .box li { font-size: 7.8pt; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="series">OPB Reference Series · Revisión académica</div>
+  <div class="mono-mark">O<i>PB</i></div>
+  <h1>¿Quién sostiene a la organización,<br><em>y con cuánta certeza lo sabemos?</em></h1>
+  <div class="sub">Una revisión de ingeniería de una plataforma de análisis de redes organizacionales para Recursos Humanos: un grafo de
+    colaboración construido solo con metadatos, puntajes de riesgo estructural ajustados al daño medido, alertas sujetas a un presupuesto de
+    falsas alarmas y una red real que contradijo lo que decían las simulaciones.</div>
+  <div class="ed">Edición 1 · estado del repositorio al 22 de diciembre de 2026</div>
+  <div class="disc">Este documento es una revisión técnica y crítica, no una propuesta comercial. Cada cifra proviene de las suites de prueba del
+    propio proyecto (<span class="mono" style="background:transparent;color:#E8C46A">tests/validation/</span>), de su CI, de su documentación o de
+    fuentes publicadas citadas en las referencias. Las organizaciones de las capturas y de la mayoría de las pruebas son sintéticas; los resultados
+    con datos reales usan la red pública SNAP email-Eu-core de una institución de investigación europea, no registros de empleados de ningún
+    cliente. Ningún resultado se ha validado con salidas reales de personal. La mayor parte del trabajo posterior a noviembre de 2026 la realizó
+    un agente de programación de IA bajo las instrucciones del dueño del producto.</div>
+  <div class="meta">
+    <div><div class="k">Autor</div><div class="vv">Octavio Pérez Bravo<span>Data &amp; AI Strategy Architect</span></div></div>
+    <div><div class="k">Sistema estudiado</div><div class="vv">Organizational Synapse<span>55 commits · PRs #1–#9</span></div></div>
+    <div><div class="k">Fecha</div><div class="vv">Diciembre de 2026<span>Edición 1</span></div></div>
+  </div>
+</section>
+
+
+<section class="page tight" id="sabs">
+  <div class="eyebrow">Contenido</div>
+  <h1>Índice</h1>
+  <div class="toc">
+    <div><span>—</span><span>Resumen</span><span class="tp" data-ref="sabs"></span></div>
+    <div><span>1</span><span>Introducción: problema, preguntas de investigación y alcance</span><span class="tp" data-ref="s1"></span></div>
+    <div><span>2</span><span>Contexto: la organización informal y el punto ciego de RR. HH.</span><span class="tp" data-ref="s2"></span></div>
+    <div><span>3</span><span>Valor de negocio: hipótesis, palancas, costos y límites</span><span class="tp" data-ref="s3"></span></div>
+    <div><span>4</span><span>Marco teórico: intermediación, entropía, homofilia y pruebas múltiples</span><span class="tp" data-ref="s4"></span></div>
+    <div><span>5</span><span>Metodología: ciencia del diseño en dos fases, dos tipos de verdad de referencia</span><span class="tp" data-ref="s5"></span></div>
+    <div><span>6</span><span>Arquitectura: del evento de colaboración a la decisión de RR. HH.</span><span class="tp" data-ref="s6"></span></div>
+    <div><span>7</span><span>El puntaje SPOF: pesos ajustados al daño medido</span><span class="tp" data-ref="s7"></span></div>
+    <div><span>8</span><span>Retraimiento: una tendencia ruidosa y una caída súbita</span><span class="tp" data-ref="s8"></span></div>
+    <div><span>9</span><span>Silos, riesgo de conocimiento y salud organizacional</span><span class="tp" data-ref="s9"></span></div>
+    <div><span>10</span><span>Alertas con presupuesto de falsas alarmas: rotación, pares, equidad, anomalías</span><span class="tp" data-ref="s10"></span></div>
+    <div><span>11</span><span>Modelos prescriptivos: sucesión, escenarios, equipos e incorporación</span><span class="tp" data-ref="s11"></span></div>
+    <div><span>12</span><span>Privacidad y gobernanza, y el control que no estaba conectado</span><span class="tp" data-ref="s12"></span></div>
+    <div><span>13</span><span>Modelos de lenguaje: un agente en lenguaje natural y un servidor MCP</span><span class="tp" data-ref="s13"></span></div>
+    <div><span>14</span><span>La superficie del producto</span><span class="tp" data-ref="s14"></span></div>
+    <div><span>15</span><span>Evaluación I: verdad de referencia plantada</span><span class="tp" data-ref="s15"></span></div>
+    <div><span>16</span><span>Evaluación II: una red real</span><span class="tp" data-ref="s16"></span></div>
+    <div><span>17</span><span>Revisión crítica: amenazas a la validez y límites</span><span class="tp" data-ref="s17"></span></div>
+    <div><span>18</span><span>Conclusión: respuestas a las preguntas de investigación y valor real</span><span class="tp" data-ref="s18"></span></div>
+    <div><span>—</span><span>Referencias</span><span class="tp" data-ref="sref"></span></div>
+  </div>
+  <div class="eyebrow" style="margin-top:12px">Resumen</div>
+  <p>Las organizaciones dependen de personas que el organigrama no muestra: intermediarios que conectan departamentos, únicos poseedores de un
+    cuerpo de conocimiento, colegas cuyo retraimiento antecede a una renuncia. Recursos Humanos suele enterarse de estas dependencias cuando una
+    se rompe. Esta revisión examina Organizational Synapse, una plataforma que construye un grafo ponderado de colaboración a partir de metadatos
+    de quién trabaja con quién (nunca el contenido, y solo de empleados activos que dieron su consentimiento), calcula puntos únicos de falla
+    estructurales (SPOF), detecta retraimiento, silos y salidas de pares, estima probabilidades calibradas de salida a 90 días y simula
+    reorganizaciones, sucesiones y composiciones de equipo.</p>
+  <p>El trabajo tuvo dos fases. Una primera construcción (abril–julio de 2026) produjo toda la plataforma. Una revisión en noviembre–diciembre de
+    2026 reconstruyó la mayor parte de las matemáticas bajo una regla: todo puntaje debe ajustarse a algo observable, o probarse contra ello, y
+    toda alerta debe decir cuántas dispara cuando no pasa nada. En una red pública real de correo de 986 personas, el puntaje SPOF rediseñado sigue
+    el daño medido al retirar a cada persona con Spearman 0.85 (antes 0.81); un detector de retraimiento súbito calibrado en simulación a 0.05 % de
+    falsas alarmas dio falsas alarmas en 32–43 % de los historiales reales y fue reemplazado (1.5 %); y las falsas alertas de cuatro detectores
+    bajaron casi a cero con nulos de permutación y control de Benjamini–Hochberg. La predicción de salidas sigue siendo débil con datos reales
+    (AUROC 0.57). El hallazgo central: la estructura se puede medir de forma confiable; la intención de irse, solo con metadatos, en gran medida no.</p>
+  <div class="kw"><span>análisis de redes organizacionales</span><span>people analytics</span><span>centralidad de intermediación</span><span>riesgo de persona clave</span>
+    <span>rotación</span><span>tasa de falsos descubrimientos</span><span>predicción conforme</span><span>calibración</span><span>privacidad por diseño</span><span>ciencia del diseño</span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>Organizational Synapse · Una revisión académica · O. Pérez Bravo</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s1">
+  <div class="eyebrow">01 · Introducción</div>
+  <h1>El organigrama muestra autoridad, <em>no dependencia</em></h1>
+  <p class="lead">Un ingeniero sénior se va y dos equipos pierden su único vínculo. Dos departamentos dejan de trabajar juntos meses antes de que
+    un proyecto se retrase. Las encuestas muestran cómo se siente la gente; no muestran cuánto depende la empresa de cada persona.</p>
+  <h2>1.1 Motivación</h2>
+  <p>Las herramientas de colaboración ya registran quién trabaja con quién: mensajes en Slack y Teams, asignaciones en Jira, revisiones de código en
+    GitHub, reuniones en calendarios, páginas en Confluence. Leídos como grafo, esos metadatos exponen la organización informal que describe la
+    investigación clásica de redes: intermediarios que cubren huecos estructurales, comunidades de práctica y grupos que se alejan. Leídos sin
+    cuidado, los mismos metadatos se vuelven vigilancia laboral, y un puntaje sobre una persona puede convertirse en insumo de un despido. Una
+    plataforma en este terreno debe, por tanto, acertar sobre la estructura, ser honesta sobre lo que no puede predecir y restrictiva sobre lo que
+    revela y a quién.</p>
+  <h2>1.2 Planteamiento del problema</h2>
+  <p>El proyecto pregunta si el riesgo estructural de personas (de quién depende la red, quién se está retrayendo, qué grupos se cierran, qué rompería
+    una reorganización) puede estimarse solo con metadatos de colaboración, con la incertidumbre explícita, con volúmenes de alerta acotados cuando no
+    pasa nada y dentro de restricciones de privacidad impuestas por construcción y no por política.</p>
+  <h2>1.3 Preguntas de investigación</h2>
+  <table>
+    <tr><th>PI</th><th>Pregunta</th><th>Se responde en</th></tr>
+    <tr><td>PI1</td><td>¿Un puntaje estructural compuesto identifica a las personas cuyo retiro más daña la red, con datos reales y no solo en simulaciones que comparten los supuestos del modelo?</td><td>§7, §16</td></tr>
+    <tr><td>PI2</td><td>¿Pueden detectarse retraimiento, silos, salidas de pares, inequidad estructural y anomalías con una tasa conocida de falsas alarmas cuando no pasa nada?</td><td>§8–§10, §15–§16</td></tr>
+    <tr><td>PI3</td><td>¿Puede estimarse el riesgo de salida a 90 días con probabilidades calibradas a partir de metadatos, y qué tan bien ordena con datos reales?</td><td>§10, §16</td></tr>
+    <tr><td>PI4</td><td>¿Las promesas de privacidad y acceso (solo metadatos, consentimiento, supresión de grupos pequeños, vistas filtradas por rol) se cumplen en el código?</td><td>§12, §17</td></tr>
+    <tr><td>PI5</td><td>¿Cuál es el valor real del sistema hoy y qué queda sin verificar?</td><td>§17, §18</td></tr>
+  </table>
+  <h2>1.4 Contribuciones</h2>
+  <ul>
+    <li>Pesos SPOF ajustados por búsqueda restringida al daño medido al retirar personas en una red real y una sintética, con una probabilidad bootstrap de ser crítico (§7).</li>
+    <li>Una regla aplicada a todos los detectores: calibrar contra un nulo construido con los mismos datos y controlar la tasa de falsos descubrimientos entre empleados (§8, §10).</li>
+    <li>Un banco de pruebas con una red real que revirtió dos resultados simulados y confirmó dos (§16), y un registro publicado de lo que falló (§17).</li>
+    <li>Un registro de variables a la fecha de corte que permite entrenar una etiqueta de salida a 90 días aunque los eventos se purguen a los 90 días (§10).</li>
+  </ul>
+  <h2>1.5 Alcance y convenciones</h2>
+  <p>La revisión cubre el repositorio al 22 de diciembre de 2026, después del pull request #9. No evalúa el cumplimiento legal en ninguna
+    jurisdicción ni juzga a ninguna persona. «SPOF» designa el puntaje estructural de punto único de falla; «salida» significa baja voluntaria.</p>
+  <div class="box">
+    <h4>Conflicto de interés</h4>
+    <p>El autor es el dueño del producto. Desde noviembre de 2026, la mayor parte del código, las pruebas y los documentos los escribió un agente de
+      programación de IA por instrucciones del dueño; el mismo agente ejecutó las evaluaciones aquí reportadas. Por ello la revisión cita solo
+      salidas de pruebas y resultados registrados, y reporta fallas y diseños descartados con el mismo peso que los aciertos (§17).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>1 · Introducción</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s2">
+  <div class="eyebrow">02 · Contexto</div>
+  <h1>Dos organizaciones: la del papel <em>y la que funciona</em></h1>
+  <h2>2.1 La organización informal</h2>
+  <p>La sociometría de Moreno (1934) mapeó a quién busca realmente la gente. Granovetter (1973) mostró que la información novedosa viaja por lazos
+    débiles entre grupos más que por colegas cercanos, que comparten lo que uno ya sabe. Burt (1992, 2004) formalizó la brecha entre dos grupos que no
+    se hablan como un <i>hueco estructural</i>: quien lo cubre controla el flujo de información entre ellos y es desproporcionadamente difícil de
+    reemplazar. Wenger (1998) describió comunidades de práctica que se forman a través de las unidades formales en torno a problemas comunes. Cross y
+    Parker (2004) llevaron estas ideas a la gestión como análisis de redes organizacionales (ONA), normalmente mediante encuestas periódicas.</p>
+  <table>
+    <tr><th>Lo que RR. HH. puede ver</th><th>Lo que no puede ver sin datos de red</th></tr>
+    <tr><td>Plantilla y líneas de reporte</td><td>Quiénes son los verdaderos nodos de conocimiento e intermediarios</td></tr>
+    <tr><td>Evaluaciones de desempeño, listas de promoción</td><td>Qué vínculos informales sostienen la coordinación entre equipos</td></tr>
+    <tr><td>Resultados de encuestas de clima</td><td>Quién está reduciendo en silencio su colaboración</td></tr>
+    <tr><td>Cartas de renuncia</td><td>Cambios en la red en las semanas previas a una renuncia</td></tr>
+    <tr><td>Puestos y taxonomías de habilidades</td><td>Quién domina un tema que nadie más documenta</td></tr>
+  </table>
+  <h2>2.2 De las encuestas a los metadatos pasivos</h2>
+  <p>El ONA por encuesta es lento, tiene sesgo de respuesta y está desactualizado cuando se analiza. El ONA pasivo lee continuamente el rastro digital de
+    las herramientas de colaboración. Cambia el autorreporte por comportamiento: gana escala y pierde contexto. Un correo no es una relación, unas
+    vacaciones parecen retraimiento y el volumen de un canal no dice nada de su importancia. La teoría de la riqueza de medios (Daft y Lengel, 1986)
+    justifica ponderar los canales de forma desigual: una revisión de código transmite más conocimiento tácito que un mensaje de chat.</p>
+  <h2>2.3 La rotación y sus señales en la red</h2>
+  <p>Los costos de reemplazo suelen citarse entre 50 y 200 % del salario (SHRM), y subestiman el costo de perder a un intermediario, cuyos vínculos hay
+    que reconstruir y no solo cubrir. La literatura de rotación reporta que los empleados reducen su involucramiento antes de irse y que las salidas se
+    agrupan entre colegas conectados (contagio de rotación; Felps et al., 2009; AlKetbi et al., 2025). Si alguna de esas señales es visible en metadatos,
+    con una tasa de error útil, es una pregunta empírica que este proyecto tuvo que responder por sí mismo (§16).</p>
+  <h2>2.4 Los empleados como titulares de datos</h2>
+  <p>Un empleado no puede negarse libremente a su empleador, así que el consentimiento es débil como única base legal, y puntuar personas es un
+    tratamiento de alto riesgo según el art. 35 del RGPD. El art. 22 restringe las decisiones basadas únicamente en tratamiento automatizado; la Ley de IA
+    de la UE clasifica como de alto riesgo la IA usada en decisiones de empleo. La respuesta de diseño es mantener la plataforma como instrumento de
+    triaje para RR. HH., nunca como insumo de salario, promoción o despido (§12).</p>
+  <div class="box gold">
+    <h4>Lo que el sistema no intenta</h4>
+    <p>No lee el contenido de los mensajes, no califica el desempeño, no predice a quién despedir ni muestra a los gerentes puntajes numéricos sobre
+      sus colaboradores. No afirma que una posición en la red mida la contribución de una persona: el SPOF mide dependencia, no valor.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>2 · Contexto</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s3">
+  <div class="eyebrow">03 · Valor de negocio</div>
+  <h1>Una hipótesis de valor, <em>todavía no una medición</em></h1>
+  <p class="lead">El valor no viene de los tableros. Viene de decisiones tomadas antes, o de otra manera, porque una señal estructural era visible.</p>
+  <h2>3.1 Decisiones que cambia</h2>
+  <table>
+    <tr><th>Decisión</th><th>Base habitual</th><th>Con la plataforma</th></tr>
+    <tr><td>A quién retener primero</td><td>Antigüedad, puesto, intuición</td><td>Dependencia estructural ordenada, con P(crítico)</td></tr>
+    <tr><td>Cuándo intervenir</td><td>Carta de renuncia</td><td>Tendencia de retraimiento confiable; alerta de caída súbita</td></tr>
+    <tr><td>Quién sucede a una persona crítica</td><td>9-box, calificaciones de potencial</td><td>Proporción de red compartida, dominios en común, arraigo</td></tr>
+    <tr><td>Qué rompería una reorganización</td><td>Organigrama redibujado</td><td>Longitud de caminos simulada, nuevos grupos aislados, cambios de SPOF</td></tr>
+    <tr><td>Quién integra un equipo transversal</td><td>Disponibilidad, conocidos</td><td>Cobertura voraz de pares de departamentos y dominios, sin sobrecargar nodos</td></tr>
+    <tr><td>Si una persona nueva se está integrando</td><td>Revisión a 90 días</td><td>Puntaje de integración relativo a su cohorte, alerta al día 60</td></tr>
+  </table>
+  <h2>3.2 Palancas de valor y un ejemplo</h2>
+  <p>Se modelan cinco palancas, cada una con un insumo medible. La dominante es evitar salidas de personas estructuralmente críticas:
+    <span class="mono">Valor_A = N_críticos × p_salida × efecto_retención × C_reemplazo</span>. En la organización de demostración de 120 personas
+    (1,799 aristas, 18 nodos críticos) y con insumos de ejemplo, las palancas suman alrededor de 235 mil dólares al año:</p>
+  <div class="bar"><span class="lab">A · Retención de personas críticas</span><span class="track"><span class="fill" style="width:43%;background:var(--primary)">$101k</span></span></div>
+  <div class="bar"><span class="lab">B · Recuperación más rápida tras una salida</span><span class="track"><span class="fill" style="width:31%;background:var(--primary-60)">$72k</span></span></div>
+  <div class="bar"><span class="lab">C · Daño de reorganización evitado</span><span class="track"><span class="fill" style="width:10%;background:var(--gold)">$24k</span></span></div>
+  <div class="bar"><span class="lab">D · Integración de nuevos ingresos</span><span class="track"><span class="fill" style="width:8%;background:var(--gold)">$19k</span></span></div>
+  <div class="bar"><span class="lab">E · Tiempo de analistas y HRBP</span><span class="track"><span class="fill" style="width:8%;background:var(--mid)">$19k</span></span></div>
+  <p class="cap">Figura 1. Valor anual ilustrativo por palanca (BUSINESS_VALUE.md §4). Todos los insumos monetarios son supuestos que deben reemplazarse.</p>
+  <p>Dos propiedades importan más que el total. El valor crece con la concentración del riesgo estructural, no con la plantilla: una empresa de 120
+    personas con 18 nodos críticos arriesga más por persona que una de 1,000 con una red plana. Y la estimación es lineal en el
+    <i>efecto_retención</i>, la proporción de salidas que evita una conversación temprana, que es el insumo menos conocido de todos.</p>
+  <h2>3.3 Cómo se probaría la hipótesis</h2>
+  <table>
+    <tr><th>Fase</th><th>Semanas</th><th>Criterio de salida</th></tr>
+    <tr><td>Línea base</td><td>0–2</td><td>Los HRBP coinciden en que ≥ 70 % de los primeros 20 son personas que les preocuparía perder</td></tr>
+    <tr><td>Sombra</td><td>3–8</td><td>Puntajes registrados antes de cada salida; cada salida recibe un reporte de impacto</td></tr>
+    <tr><td>Acción</td><td>9–12</td><td>Intervenciones registradas; al menos un escenario simulado antes de un cambio real</td></tr>
+    <tr><td>Cierre</td><td>13</td><td>Tasas de salida de señalados vs. no señalados; cada supuesto de §3.2 sustituido por una medición</td></tr>
+  </table>
+  <div class="box red">
+    <h4>Estado de la evidencia</h4>
+    <p>No se ha hecho ningún piloto. El modelo de valor es una hipótesis con protocolo, no un resultado. La sección 16 agrega un dato aleccionador: con
+      datos reales, ordenar por riesgo de salida es apenas mejor que el azar, así que la palanca A depende del riesgo estructural, no de predecir quién se irá.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>3 · Valor de negocio</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s4">
+  <div class="eyebrow">04 · Marco teórico</div>
+  <h1>Los conceptos <em>en que descansa el diseño</em></h1>
+  <h2>4.1 Intermediación y betweenness</h2>
+  <p>La centralidad de intermediación o <i>betweenness</i> (Freeman, 1977) es la proporción de caminos más cortos entre otros pares que pasan por un
+    nodo; Brandes (2001) la calcula en O(nm). Es el indicador estándar de la intermediación de Burt. En un grafo ponderado, el costo de un camino es el
+    inverso de la fuerza del vínculo, así que los colaboradores frecuentes quedan «más cerca». La betweenness tiene un fuerte sesgo a la derecha, por lo
+    que domina cualquier combinación lineal con cantidades acotadas a menos que primero se lleven las entradas a una escala común, por ejemplo con
+    rangos percentiles.</p>
+  <h2>4.2 La entropía como amplitud de la atención</h2>
+  <p>La entropía de Shannon de la distribución de interacciones de una persona entre sus contrapartes, H = −Σ p log₂ p, mide qué tan ampliamente
+    colabora. Una entropía decreciente indica atención que se estrecha a menos personas: la señal de retraimiento. Con cuatro puntos semanales, la
+    pendiente estimada es ruidosa. Theil–Sen (mediana de pendientes por pares) resiste valores atípicos; la contracción de Bayes empírico acerca cada
+    estimación ruidosa a la población en proporción a su varianza; DerSimonian–Laird (1986) estima la varianza entre personas cuando el ruido de cada una
+    es distinto y conocido.</p>
+  <h2>4.3 Homofilia y silos</h2>
+  <p>La proporción interna de interacciones de un departamento crece con su tamaño incluso con mezcla aleatoria. El índice de homofilia de Coleman,
+    H = (p − q)/(1 − q), corrige la proporción interna observada p por la esperada al azar q, de modo que un mismo umbral significa lo mismo para un
+    departamento de 5 y uno de 60. La modularidad de Louvain (Blondel et al., 2008) encuentra comunidades, pero sus etiquetas son arbitrarias entre corridas.</p>
+  <h2>4.4 Conteos con sobredispersión</h2>
+  <p>Los conteos semanales de actividad están sobredispersos: en correo real su varianza es unas cinco veces la media, con un fuerte ciclo semanal. Un
+    modelo de Poisson trata esa varianza como señal y da falsas alarmas; una binomial negativa con línea base personal la trata como ruido.</p>
+  <h2>4.5 Muchas personas, muchas pruebas</h2>
+  <p>Un detector que corre a diario sobre cada empleado es un problema de pruebas múltiples: un α individual de 1 % produce aproximadamente una falsa
+    alerta por cada cien personas en cada corrida, indefinidamente. Benjamini–Hochberg (1995) controla la tasa de falsos descubrimientos en una corrida;
+    bajo un nulo global acota en q la probabilidad de que una corrida dispare alguna alerta. Aquí los p-valores válidos provienen de tres fuentes:</p>
+  <table>
+    <tr><th>Fuente del nulo</th><th>Idea</th><th>Se usa en</th></tr>
+    <tr><td>Permutación</td><td>Barajar lo que porta la señal (destinos de salidas, etiquetas de grupo, orden de semanas) y recalcular</td><td>Salidas de pares, equidad, retraimiento súbito</td></tr>
+    <tr><td>Conforme dividido</td><td>Comparar hoy con un conjunto de calibración del pasado reciente; p es uniforme si nada cambió (Vovk et al., 2005)</td><td>Anomalías</td></tr>
+    <tr><td>Monte Carlo secuencial</td><td>Dejar de sortear permutaciones para una persona cuando suficientes sorteos nulos la superan (Besag y Clifford, 1991)</td><td>Salidas de pares</td></tr>
+  </table>
+  <h2>4.6 Calibración y fuga de información</h2>
+  <p>Una probabilidad está calibrada si los eventos pronosticados al 20 % ocurren cerca del 20 % de las veces; el error de calibración esperado (ECE) y el
+    puntaje de Brier la miden. Reponderar clases mejora la sensibilidad pero destruye la calibración. Una evaluación temporal debe purgar las filas de
+    entrenamiento cuya ventana de etiqueta se traslapa con el periodo de prueba, y toda variable debe conocerse a la fecha de corte; si no, el modelo ve el futuro.</p>
+  <h2>4.7 Selección submodular</h2>
+  <p>Cubrir pares de departamentos y dominios de conocimiento con un equipo es un objetivo de cobertura monótono y submodular, así que la elección voraz
+    queda a (1 − 1/e) del óptimo (Nemhauser et al., 1978).</p>
+  <h2>4.8 Ciencia del diseño</h2>
+  <p>Hevner et al. (2004) plantean la investigación en sistemas de información como construir un artefacto y evaluarlo contra el problema que atiende;
+    la contribución es la evaluación, no la construcción. Las decisiones de arquitectura se registran al estilo de Nygard (2011).</p>
+  <div class="foot"><b>O<i>PB</i></b><span>4 · Marco teórico</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s5">
+  <div class="eyebrow">05 · Metodología</div>
+  <h1>Ciencia del diseño en dos fases, <em>dos tipos de verdad de referencia</em></h1>
+  <h2>5.1 Enfoque</h2>
+  <p>Primero se construyó el artefacto y después se evaluó contra las preguntas de §1.3. El proyecto no dispone de datos reales de resultados de RR. HH.,
+    así que la evaluación usa dos tipos complementarios de verdad de referencia, y cada uno responde una pregunta distinta.</p>
+  <div class="cols">
+    <div class="box">
+      <h4>Verdad plantada (sintética)</h4>
+      <p>Organizaciones generadas con intermediarios, personas en retraimiento, expertos únicos y silos conocidos. Comprueba que el código implementa el
+        modelo. No puede comprobar que el modelo se ajuste al mundo, porque el generador comparte los supuestos del modelo.</p>
+    </div>
+    <div class="box gold">
+      <h4>Nulos e inyecciones reales</h4>
+      <p>Las redes públicas SNAP email-Eu-core: 1,005 personas, 42 departamentos, 332,334 correos con fecha a lo largo de 803 días. Las señales se eliminan
+        barajando (un nulo que se sabe vacío) o se inyectan en historiales reales (una señal que se sabe presente).</p>
+    </div>
+  </div>
+  <h2>5.2 Proceso y cronología</h2>
+  <div class="flow">
+    <div class="st"><b>Abr 2026</b>Motor de grafo, Airflow, ML, API; primer commit el 25 de abril</div><div class="ar">›</div>
+    <div class="st"><b>May–Jul</b>Funciones del roadmap, marco de validación, DPIA, lint, revisión con cliente 28 jun</div><div class="ar">›</div>
+    <div class="st g"><b>25 nov</b>Revisión a nivel de código; matemáticas reconstruidas; banco de red real</div><div class="ar">›</div>
+    <div class="st g"><b>26 nov</b>Alertas estadísticas, identificadores únicos, servidor MCP (PRs #1–#8)</div><div class="ar">›</div>
+    <div class="st r"><b>22 dic</b>Auditoría: sensores de DAG, fuga de consentimiento, webhook, documentación (PR #9)</div>
+  </div>
+  <p class="cap">Figura 2. Dos fases: una construcción completa en funciones y una revisión que trató cada puntaje como una afirmación por probar.</p>
+  <h2>5.3 Protocolo de medición</h2>
+  <ul>
+    <li><b>Umbrales antes que ajustes.</b> Cada prueba de validación fija su umbral en código (por ejemplo Precision@critical ≥ 80 %, falsas alertas por corrida tranquila ≤ 0.3); un cambio que lo rompe hace fallar la CI.</li>
+    <li><b>Primero el nulo.</b> Para cada alerta, la primera pregunta fue cuántas dispara cuando no pasa nada; solo después, cuántas detecta.</li>
+    <li><b>Ajustar a lo observable.</b> Cuando el objetivo de un puntaje puede medirse, aunque sea solo en un banco de pruebas, el puntaje se ajusta a él en lugar de argumentarse.</li>
+    <li><b>Determinismo.</b> Las semillas son fijas y ninguna iteración depende del orden de hash de Python; en diciembre se encontró y corrigió una prueba que pasaba solo con una semilla de hash (§17).</li>
+    <li><b>Bitácora de desviaciones.</b> Cada diferencia entre la especificación del modelo y el código es una fila de MATH_MODEL.md §12, resuelta o justificada, y cada fila resuelta está fijada por una prueba.</li>
+  </ul>
+  <h2>5.4 Tamaño del artefacto</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">25.2k</div><div class="l">líneas de Python (app)</div></div>
+    <div class="stat"><div class="v">13.6k</div><div class="l">líneas de pruebas</div></div>
+    <div class="stat"><div class="v">781</div><div class="l">pruebas recolectadas</div></div>
+    <div class="stat"><div class="v">72</div><div class="l">rutas de API · 18 routers</div></div>
+    <div class="stat"><div class="v">14</div><div class="l">archivos de DAG de Airflow</div></div>
+    <div class="stat"><div class="v">21</div><div class="l">migraciones SQL</div></div>
+    <div class="stat"><div class="v">11</div><div class="l">páginas del tablero</div></div>
+    <div class="stat"><div class="v">34</div><div class="l">herramientas MCP · 1 escribe</div></div>
+  </div>
+  <h2>5.5 Trabajo delegado</h2>
+  <p>Desde noviembre el dueño dirigió y un agente de IA implementó, midió y documentó. Eso hizo la revisión rápida y amplia, y exige rigor al registro:
+    aquí un resultado cuenta solo si lo produce una prueba. El agente también redactó esta revisión; §17 indica dónde importa.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>5 · Metodología</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s6">
+  <div class="eyebrow">06 · Arquitectura</div>
+  <h1>Del evento de colaboración <em>a la decisión de RR. HH.</em></h1>
+  <p class="lead">Una plataforma orientada a lotes con una capa delgada de tiempo real: los metadatos llegan continuamente, el grafo y los modelos se
+    recalculan con un calendario, y una API y un tablero sirven lo calculado.</p>
+  <div class="flow">
+    <div class="st"><b>Fuentes</b>Slack, Teams, Jira, GitHub, calendario; Confluence, Notion; Workday, BambooHR</div><div class="ar">›</div>
+    <div class="st"><b>Ingesta</b>Productores → Kafka (KRaft) → consumidor de aristas → <span class="mono">raw_events</span></div><div class="ar">›</div>
+    <div class="st g"><b>Airflow</b>Grafo diario a las 02:00; rotación, sucesión, equidad, salud y resumen semanales</div><div class="ar">›</div>
+    <div class="st"><b>PostgreSQL 15</b>Sistema de registro; Redis como caché y pub/sub; Neo4j opcional</div><div class="ar">›</div>
+    <div class="st gr"><b>Servicio</b>FastAPI, React + Sigma.js, alertas por WebSocket, Claude, MCP</div>
+  </div>
+  <p class="cap">Figura 3. Flujo de datos. PostgreSQL es el único sistema de registro; Redis y Neo4j pueden eliminarse y reconstruirse a partir de él.</p>
+  <h2>6.1 Solo metadatos, por esquema</h2>
+  <p>Toda fuente se reduce a un registro: <span class="mono">{event_id, source, target, channel, direction, timestamp, weight}</span>. El esquema no
+    tiene ningún campo capaz de guardar el cuerpo, el asunto o un adjunto de un mensaje, así que el contenido no puede entrar por error. Los eventos crudos
+    se conservan 90 días y las instantáneas diarias del grafo 365.</p>
+  <h2>6.2 La columna vertebral diaria</h2>
+  <div class="flow">
+    <div class="st"><b>sync_hris</b></div><div class="ar">›</div><div class="st"><b>build_graph</b>ventana de 30 días, consentimiento ∧ activo</div><div class="ar">›</div>
+    <div class="st"><b>compute_metrics</b></div><div class="ar">›</div><div class="st"><b>detect_silos</b></div><div class="ar">›</div>
+    <div class="st"><b>score_risks</b>bootstrap</div><div class="ar">›</div><div class="st r"><b>flag_spof</b></div><div class="ar">›</div>
+    <div class="st"><b>broadcast</b></div>
+  </div>
+  <p>Todos los demás DAG esperan a este mediante un sensor de Airflow o leen lo que escribió. Las escrituras son upserts por fecha y empleado, así que
+    repetir una corrida es idempotente. En diciembre la auditoría encontró que siete sensores entre DAG nunca podían cumplirse: con calendarios
+    distintos y sin función de fecha, cada uno esperaba una corrida aguas arriba con su propia fecha lógica, que nunca existe. Constantes de calendario
+    compartidas y una función <span class="mono">latest_run_of(cron)</span> los corrigieron, y ahora una prueba falla si un sensor carece de función de
+    fecha o nombra una tarea que su DAG aguas arriba no tiene.</p>
+  <h2>6.3 Servicio y multiinquilino</h2>
+  <p>La API tiene 18 routers y 72 rutas. Un middleware de inquilino resuelve una clave de API (guardada como hash SHA-256) a un esquema y un rol, y fija
+    el <span class="mono">search_path</span> de la conexión, de modo que ninguna consulta lleva un predicado de inquilino que pueda olvidarse. Los esquemas
+    de inquilino se crean ejecutando las mismas migraciones que el esquema por defecto. Las alertas en vivo van de Airflow a Redis pub/sub y de ahí a los
+    clientes WebSocket de cada proceso de la API. La sección 12 explica por qué el modelo de roles está diseñado pero aún no se aplica en las rutas de datos.</p>
+  <div class="cols">
+    <div>
+      <h3>Degradación gradual</h3>
+      <p class="small">Redis, Neo4j, la API de Claude y las bibliotecas de GNN son opcionales; si faltan se degrada una función, nunca el núcleo.</p>
+    </div>
+    <div>
+      <h3>Núcleo puro, capa delgada</h3>
+      <p class="small">El código de puntaje recibe datos simples y nunca toca la base de datos, así que las 65 pruebas de validación corren en cerca de un minuto sin infraestructura.</p>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>6 · Arquitectura</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s7">
+  <div class="eyebrow">07 · Riesgo estructural</div>
+  <h1>El puntaje SPOF: <em>pesos ajustados al daño medido</em></h1>
+  <h2>7.1 Grafo y componentes</h2>
+  <p>El peso de una arista suma los eventos de una ventana de 30 días, escalados por canal (GitHub 3.0, calendario 2.5, Jira 1.5, chat y correo 1.0) y por
+    dirección (revisó 1.5 … envió 0.7). La betweenness se calcula sobre la proyección no dirigida con costo de camino 1/fuerza, de forma exacta hasta 500
+    personas y con muestreo de k pivotes de Brandes (k = 200) por encima. Cada componente se convierte en rango percentil R antes de ponderar:</p>
+  <div class="box"><p class="mono" style="background:transparent">SPOF(v) = clip( α·R(BC) + β·R(CDR) + γ·R(1 − CC) − δ·R(entropy_trend), 0, 1 )
+    &nbsp;&nbsp; α, β, γ, δ = 0.50, 0.325, 0.05, 0.125</p></div>
+  <p>CDR es la proporción de vínculos salientes de una persona que cruzan departamentos; 1 − CC premia vecindarios dispersos y no redundantes; el término
+    de entropía reduce el puntaje de quienes amplían su colaboración. Pasar primero a rangos fue en sí una corrección: en la v1 la betweenness cruda
+    dominaba sin importar su peso nominal, así que α = 0.4 se comportaba como 0.9.</p>
+  <h2>7.2 De dónde salen los pesos</h2>
+  <p>«El daño si esta persona se va» es observable en un banco de pruebas: se retira a cada persona y se recalculan la longitud media de los caminos y la
+    alcanzabilidad. Un ajuste por mínimos cuadrados en la red real de 986 personas dio BC ≈ 0.81, CDR ≈ 0.13 y agrupamiento ≈ −0.06: el peso de 0.2 que la
+    v2 daba al agrupamiento no portaba señal. Sin embargo, la betweenness sola señala a expertos únicos y miembros de silos en la organización sintética.
+    Por eso los pesos finales se eligieron con una búsqueda restringida sobre 575 combinaciones en pasos de 0.025, conservando solo las que pasan todos
+    los umbrales de arquetipos (todos los intermediarios críticos, precision@critical ≥ 80 %, expertos únicos &lt; 0.7, miembros de silo &lt; 0.5) y
+    ordenando las sobrevivientes por su acuerdo con el daño en ambas redes.</p>
+  <table>
+    <tr><th>Spearman (SPOF, daño medido al retirar)</th><th class="n">v2 · 0.4/0.3/0.2/0.1, dirigido</th><th class="n">v3.4 · ajustado, no dirigido</th></tr>
+    <tr><td>Red real, los 986 retiros</td><td class="n">0.81</td><td class="n"><b>0.85</b></td></tr>
+    <tr><td>Organización sintética, los 100 retiros</td><td class="n">0.35</td><td class="n"><b>0.57</b></td></tr>
+  </table>
+  <p>La betweenness no dirigida sola alcanza 0.87–0.91 en la red real. El compuesto cede un poco de acuerdo con el daño a cambio de la separación que
+    RR. HH. necesita: un experto único es un riesgo de conocimiento, que se puntúa aparte (§9), no un puente estructural.</p>
+  <h2>7.3 Incertidumbre: P(crítico)</h2>
+  <p>Al remuestrear los eventos de una ventana solo se conservó cerca del 77 % de los 20 principales intermediarios de la red real; un #3 de la línea base
+    cayó en cualquier lugar entre el #2 y el #20. La principal incertidumbre es el ruido de los datos, no la elección de pesos. Treinta réplicas remuestrean
+    eventos con reemplazo, reconstruyen el grafo, sortean pesos de una Dirichlet(200·w) y vuelven a puntuar; P(crítico) es la proporción de réplicas ≥ 0.7.</p>
+  <table>
+    <tr><th>Bandera</th><th>Regla</th><th>Acción</th></tr>
+    <tr><td><span class="badge b-rej">critical</span></td><td>puntaje ≥ 0.7 y P(crítico) ≥ 0.9</td><td>Alerta automática</td></tr>
+    <tr><td><span class="badge b-pro">critical_uncertain</span></td><td>puntaje ≥ 0.7, P(crítico) &lt; 0.9</td><td>Revisión humana, sin alerta automática</td></tr>
+    <tr><td><span class="badge b-pro">warning</span> · <span class="badge b-sup">elevated</span></td><td>0.5–0.7 · 0.4–0.5</td><td>Capacitación cruzada · vigilar entropía</td></tr>
+  </table>
+  <div class="box red">
+    <h4>Límites conocidos</h4>
+    <p>Los pesos se ajustaron a dos redes: una institución de investigación real y una organización sintética. Los niveles por rango señalan una proporción
+      casi fija de cualquier organización (12.6 % de la red real puntúa ≥ 0.7); se probó una regla adaptada a la estructura y casi no señaló a nadie, así que no se adoptó.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>7 · El puntaje SPOF</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s8">
+  <div class="eyebrow">08 · Retraimiento</div>
+  <h1>Una tendencia ruidosa <em>y una caída súbita</em></h1>
+  <h2>8.1 La tendencia que nunca se había calculado</h2>
+  <p>La tendencia de entropía es la señal que antes se mueve en todo el sistema. La revisión de noviembre encontró que nunca se había calculado con datos
+    reales: el SQL de agrupación usaba <span class="mono">EXTRACT(EPOCH FROM (date − date))</span>, que falla en PostgreSQL porque <span class="mono">date − date</span>
+    es un entero, así que toda tendencia guardada valía 0. El término de entropía del SPOF, las variables de entropía del detector de anomalías y el
+    componente de retraimiento de la salud organizacional funcionaban sin su señal. Además las semanas eran desiguales y sesgaban las pendientes hacia arriba.</p>
+  <h2>8.2 Corregir el estimador antes que el umbral</h2>
+  <p>Con pendientes reales disponibles, una pendiente de mínimos cuadrados con cuatro puntos resultó demasiado ruidosa: su rango entre los percentiles 10
+    y 90 en los datos de demostración iba de −0.46 a +0.38 bits por semana, de modo que la regla anterior («toda pendiente negativa es retraimiento»)
+    señalaba al 51 % de los empleados estables simulados y a 53 de 118 en la demostración. El estimador se reconstruyó en tres pasos: una pendiente de
+    Theil–Sen; una varianza de ruido por persona con el método delta más un término poblacional de variación entre semanas σ²<sub>extra</sub>; y una
+    contracción de DerSimonian–Laird hacia la mediana. La bandera pasó a ser una afirmación de confianza: P(pendiente verdadera &lt; −0.05) ≥ 0.90.</p>
+  <table>
+    <tr><th>Bandera de entropía</th><th>Organización sintética</th><th>Correo real</th></tr>
+    <tr><td>RMSE de la pendiente vs. mínimos cuadrados</td><td>0.300 → <b>0.140</b> (−53 %)</td><td>sin verdad de referencia</td></tr>
+    <tr><td>Falsos positivos en personas estables / con semanas barajadas</td><td><b>2.5 %</b> (regla anterior 50.8 %)</td><td><b>2.0 %</b> (antes 48.9 %; 12.5 % sin σ²<sub>extra</sub>)</td></tr>
+    <tr><td>Potencia</td><td>37 %; 84 % con ≥ 20 eventos/semana</td><td><b>58 %</b> al redirigir las 2 últimas semanas</td></tr>
+  </table>
+  <p>La primera versión con contracción pasó su propia simulación y colapsó en la base de demostración, contrayendo a todos hacia la mediana: la fórmula de
+    varianza sobrestimaba el ruido entre 1.5 y 14 veces, y el τ² por método de momentos fallaba cuando el ruido variaba varios órdenes de magnitud entre
+    personas. Ambos problemas solo aparecieron al correr con datos que la simulación no había generado.</p>
+  <h2>8.3 Retraimiento súbito: lo que la red real revirtió</h2>
+  <p>La tendencia contraída reacciona despacio ante un paro abrupto. Un primer detector, un punto de cambio de Poisson sobre 28 conteos diarios calibrado
+    en simulación a 0.05 % de falsas alarmas, dio falsas alarmas en <b>32–43 %</b> de los historiales reales con el orden barajado: el correo real tiene
+    fines de semana a cerca de 0.1× los días hábiles y una varianza de unas 4.8 veces la media. Parches estacionales y de cuasi-Poisson bajaron las falsas
+    alarmas a cerca de 14 %, pero la potencia cayó a 6–16 %. El reemplazo compara las últimas tres semanas de interacciones <i>iniciadas</i> por la persona
+    con una binomial negativa ajustada a sus nueve semanas previas.</p>
+  <div class="cols">
+    <table>
+      <tr><th>Correo real</th><th class="n">Poisson v1</th><th class="n">Línea base NB</th></tr>
+      <tr><td>Falsas alarmas, historiales barajados</td><td class="n">32–43 %</td><td class="n"><b>1.5 %</b></td></tr>
+      <tr><td>Potencia, caída de 90 %</td><td class="n">—</td><td class="n"><b>53 %</b></td></tr>
+      <tr><td>Falsas alertas por corrida (~117 personas)</td><td class="n">1.4–1.7</td><td class="n"><b>0.00</b></td></tr>
+    </table>
+    <div class="box gold" style="margin-top:3px">
+      <h4>Control de volumen</h4>
+      <p>Con datos reales, los p-valores NB crudos eran unas 15 veces demasiado pequeños. Se recalibran contra un nulo conjunto, con las semanas de cada
+        empleado barajadas unas 20,000 veces, y luego se controlan con Benjamini–Hochberg a q = 0.10. Unas vacaciones siguen pareciendo exactamente una
+        caída; la alerta pide a RR. HH. verificar primero si hay una ausencia registrada.</p>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>8 · Retraimiento</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s9">
+  <div class="eyebrow">09 · Grupos y conocimiento</div>
+  <h1>Silos, riesgo de conocimiento <em>y salud organizacional</em></h1>
+  <h2>9.1 Silos: toda proporción necesita una línea base</h2>
+  <p>El primer detector señalaba departamentos cuya razón de vínculos internos a salientes superaba 2.5. Con mezcla aleatoria esa razón vale
+    (n−1)/(N−n): cerca de 1.0 para un departamento con la mitad de la organización y 0.24 para uno pequeño. En los datos de demostración invirtió el
+    orden: Ingeniería (60 personas) salía como el más aislado con 5.95, mientras que RR. HH., el más cerrado en relación con su tamaño (12.4 veces su
+    línea base aleatoria), salía como el menos aislado. Ahora el detector usa la homofilia de Coleman sobre el volumen de interacción, por departamento
+    (la unidad que alguien gestiona) y no por comunidad de Louvain, que puede absorber un departamento aislado dentro de un nodo central.</p>
+  <div class="box"><p class="mono" style="background:transparent">H_D = (p_D − q_D)/(1 − q_D),&nbsp; q_D = (n_D − 1)/(N − 1);&nbsp; silo si H_D ≥ 0.50, crítico si ≥ 0.75; departamentos de menos de 3 personas nunca se señalan</p></div>
+  <p>Importa usar volumen y no aristas únicas: las aristas únicas se saturan dentro de departamentos pequeños y rompen la línea base aleatoria. En la red
+    real, con etiquetas de departamento barajadas, la correlación del índice con el tamaño es +0.00 (la razón anterior, +0.88).</p>
+  <h2>9.2 Riesgo de conocimiento: un mecanismo aparte</h2>
+  <p>Un experto único sin vínculos con otros departamentos es un riesgo distinto al de un intermediario, y estirar una sola fórmula para cubrir ambos
+    mecanismos falló (los expertos únicos no pasaban de un SPOF de 0.61–0.63). El riesgo de conocimiento K(v) se calcula con los conteos de contribución
+    en Confluence y Notion: la proporción de sus dominios en que la persona es la única contribuyente (0.5), su volumen de documentos (0.3) y la amplitud de
+    sus dominios (0.2). Un puntaje ampliado lo integra de forma deliberada: SPOF⁺ = 0.7·SPOF + 0.3·K.</p>
+  <h2>9.3 Salud organizacional: no promediar un rango</h2>
+  <p>El puntaje semanal de salud de 0 a 100 daba antes el 35 % de su peso al SPOF promedio. Como el SPOF se construye con rangos percentiles y el percentil
+    medio de cualquier población es cerca de 0.5, el SPOF promedio vale cerca de 0.4 en toda organización; en la demostración se movió entre 0.427 y 0.433
+    en ocho semanas y la salud se quedó en 64.9 ± 0.1. Ahora cada componente es una propiedad absoluta de la red:</p>
+  <table>
+    <tr><th>Componente</th><th>Definición</th><th class="n">Peso</th></tr>
+    <tr><td>Concentración de intermediación</td><td>Proporción de toda la betweenness en manos del 5 % superior, reescalada para que un reparto parejo valga 0</td><td class="n">0.35</td></tr>
+    <tr><td>Fragmentación</td><td>1 − exp(−1.5·(componentes − 1)): la primera división cuesta 78 % de golpe</td><td class="n">0.25</td></tr>
+    <tr><td>Silos</td><td>Homofilia positiva ponderada por tamaño; los departamentos abiertos cuentan 0</td><td class="n">0.20</td></tr>
+    <tr><td>Retraimiento</td><td>Proporción de personas con bandera de retraimiento confiable</td><td class="n">0.20</td></tr>
+  </table>
+  <p>En las mismas ocho semanas el puntaje rediseñado va de 63.8 a 75.7 y se mueve con los cambios reales en la concentración de la intermediación. Niveles:
+    saludable ≥ 80, precaución 60–79, en riesgo 40–59, crítico &lt; 40. El resumen semanal acompaña el puntaje con un breve informe redactado por Claude.</p>
+  <div class="box green">
+    <h4>Lección que se conserva</h4>
+    <p>Los rangos sirven para combinar las señales de un individuo y no sirven para comparar poblaciones. Las métricas de nivel organizacional necesitan
+      magnitudes del grafo completo.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>9 · Silos, conocimiento y salud</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s10">
+  <div class="eyebrow">10 · Alertas estadísticas</div>
+  <h1>Alertas con un <em>presupuesto de falsas alarmas</em></h1>
+  <p class="lead">Una revisión en noviembre encontró cuatro detectores que no podían acertar con ningún umbral. Cada uno se reconstruyó para compararse
+    contra un nulo de los mismos datos, con control de Benjamini–Hochberg en toda la corrida.</p>
+  <table>
+    <tr><th>Detector</th><th>Defecto estructural</th><th>Rediseño</th><th class="n">Corrida tranquila: antes → después</th></tr>
+    <tr><td>Rotación</td><td>Todas las etiquetas con la misma fecha, así que la división temporal dejaba cero filas de entrenamiento; variables solo de empleados activos, así que quienes se iban nunca aparecían</td><td>Registro de variables a la fecha de corte; división temporal con purga; regresión logística calibrada</td><td class="n">— (no podía entrenar)</td></tr>
+    <tr><td>Salidas de pares</td><td>Contaba vecinos que se fueron en un grafo de empleados activos: nunca podía disparar</td><td>Exposición por proporción de vínculo con decaimiento; prueba de permutación; piso de efecto de 30 %</td><td class="n">2.3 → 0.00 alertas</td></tr>
+    <tr><td>Equidad</td><td>Mediana del grupo vs. mediana de medianas; las medianas de betweenness son 0, así que nunca disparaba con ella; sin modelo de ruido</td><td>Razón de medias contra todos los demás; 10,000 permutaciones de etiquetas</td><td class="n">1.35 → 0.10 banderas</td></tr>
+    <tr><td>Anomalías</td><td><span class="mono">contamination = 0.05</span> señalaba al 5 % de cualquier organización en cada corrida</td><td>p-valores conformes contra las últimas 8 semanas de la organización</td><td class="n">5.00 → 0.10 alertas</td></tr>
+  </table>
+  <h2>10.1 Rotación: hacer entrenable la etiqueta</h2>
+  <p>Una etiqueta a 90 días solo se conoce 90 días después de la fecha de corte, y los eventos crudos se purgan a los 90 días, así que las variables que
+    tenía una persona en esa fecha ya no pueden recalcularse cuando llega su etiqueta. Por eso el puntuador diario escribe el vector exacto que puntuó en
+    un registro de variables (que se guarda 455 días) y el entrenamiento lee esas filas: entrenamiento y servicio ven las mismas variables, sin mirar al
+    futuro. Se eliminaron los días de vacaciones porque solo se guarda su valor actual, lo que filtraría el saldo congelado de quien se fue. Las fechas de
+    corte, separadas al menos 14 días, se dividen por tiempo; se purgan las filas de entrenamiento cuya ventana alcanza el periodo de prueba, y el
+    entrenamiento se niega a correr con menos de 20 salidas. Una regresión logística sin ponderar iguala los totales predichos y observados; reponderar
+    clases subió el ECE de 0.011 a 0.23 en simulación y no se usa. Los niveles son relativos a la tasa base (alto ≥ 3×, medio ≥ 1.5×), porque una
+    probabilidad calibrada a 90 días rara vez supera 0.3.</p>
+  <p>La red de atención sobre grafos (ChurnGAT) es un retador: con N = 300, una regresión logística de tres variables superó a su sustituto por 10.6 puntos
+    de AUROC (0.722 vs 0.616), y solo se adopta si gana por 0.02 de AUROC fuera de muestra sin empeorar el Brier.</p>
+  <h2>10.2 Salidas de pares</h2>
+  <p>La exposición es la proporción del volumen de colaboración de una persona con quienes se fueron en los últimos 90 días, con cada salida descontada
+    con una vida media de 45 días. El nulo asigna las mismas salidas, con las mismas fechas, a personas al azar; los p-valores usan paro secuencial; una
+    alerta requiere BH a q = 0.10 y una proporción sin descontar ≥ 30 %. Cuando la mitad de un equipo de 10 se va en un mes, se señala al 40 % del resto.
+    En correo real la exposición no predice la salida (AUROC 0.566 con ella, 0.560 sin ella), así que la alerta se redacta como una revisión de traspaso
+    de trabajo, no como una predicción de rotación.</p>
+  <h2>10.3 Equidad estructural</h2>
+  <p>Para bandas de género, antigüedad y nivel, la betweenness y el grado medios de cada grupo se comparan con los del resto. Una bandera requiere
+    q ≤ 0.10 y una razón menor que 0.8, cifra tomada de la regla de cuatro quintos de la EEOC solo como disparador de investigación, porque la
+    centralidad no es una tasa de selección. Una prueba de rangos tenía 0 % de potencia ante una brecha plantada de 60 % en betweenness; la razón de medias
+    tiene 80 %, y 100 % ante una brecha de 40 % en grado.</p>
+  <h2>10.4 Anomalías</h2>
+  <p>Un Isolation Forest sobre ocho variables (centralidad, cambios a 7 días, entropía) se ajusta con el 20 % de los vectores registrados de la organización
+    en las últimas ocho semanas y se calibra con el resto; los últimos siete días se excluyen para que un episodio en curso no se calibre a sí mismo. En un
+    día con ocho arquetipos plantados se detectan los ocho sin falsas alertas; la regla de contaminación fija detectaba seis.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>10 · Alertas estadísticas</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s11">
+  <div class="eyebrow">11 · Modelos prescriptivos</div>
+  <h1>Del diagnóstico a la acción: <em>sucesión, escenarios, equipos</em></h1>
+  <h2>11.1 Compatibilidad de sucesión</h2>
+  <p>Los candidatos son empleados de frontera: fuera de la comunidad de la persona de origen, con al menos un vínculo hacia ella. La compatibilidad combina
+    un Jaccard ponderado sobre vecinos compartidos (0.40), el arraigo del candidato (0.25) y el traslape de dominios de conocimiento (0.35). El Jaccard
+    usaba al principio pesos crudos de aristas, que crecen con la antigüedad, así que las personas veteranas parecían mejores sucesoras porque sus números
+    eran más grandes; ahora compara proporciones del presupuesto de interacción de cada persona. Cada recomendación puede generar un plan de transferencia
+    de conocimiento a 90 días.</p>
+  <h2>11.2 Escenarios de reorganización</h2>
+  <p>Las operaciones (retirar a una persona, fusionar departamentos, mover un equipo) se aplican a una copia en memoria del grafo. El simulador reporta el
+    cambio en el camino más corto promedio, los nuevos componentes desconectados y los empleados cuyo SPOF más se mueve; los escenarios se guardan y se
+    comparan lado a lado. El planificador cuenta silos con el mismo detector de homofilia que las alertas; antes usaba su propio umbral.</p>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../screenshots/scenario-planner.png" alt="Planificador de escenarios"><p class="cap">Figura 4. Planificador de escenarios: SPOF antes y después de un cambio propuesto.</p></div>
+    <div class="fig"><img class="shot" src="../screenshots/team-optimizer.png" alt="Constructor de equipos"><p class="cap">Figura 5. Constructor de equipos: cobertura voraz de pares de departamentos y dominios.</p></div>
+  </div>
+  <h2>11.3 Composición de equipos</h2>
+  <p>El puntaje de un equipo combina la cobertura de los pares de departamentos solicitados (0.40), la cobertura de dominios (0.35) y una carga baja
+    (0.25), donde la carga es la suma del SPOF de sus miembros. El objetivo es submodular, así que la cobertura voraz queda a 1 − 1/e del óptimo; se omiten
+    los miembros por encima de un umbral de SPOF (0.70 por defecto) para no sobrecargar a quienes ya lo están.</p>
+  <h2>11.4 Integración de nuevos ingresos</h2>
+  <p>Las contrataciones de los últimos 180 días se comparan con una cohorte en la misma banda de antigüedad de 30 días. El puntaje combina el grado
+    relativo a la mediana de la cohorte, los vínculos con otros departamentos y la estabilidad de comunidad, que compara conjuntos de miembros semana a
+    semana porque las etiquetas de Louvain son arbitrarias entre corridas; la primera versión comparaba etiquetas y medía ruido. Se dispara una alerta
+    cuando el grado está en o por debajo del percentil 25 de la cohorte después del día 60.</p>
+  <h2>11.5 Reporte de impacto de una salida</h2>
+  <p>Cuando el HRIS registra una baja, un reporte mide el daño estructural a los 30 y 60 días. La identidad del HRIS se reforzó en noviembre: la
+    sincronización emparejaba personas por nombre o por cualquier rol que contuviera un prefijo de correo, algo que se defendía porque un error «solo»
+    asignaba la antigüedad; una vez que la sincronización registraba salidas, el mismo error marcaría como ida a la persona equivocada. Ahora los empleados
+    tienen identificadores únicos impuestos por la base de datos y las bajas involuntarias se censuran en las etiquetas de rotación. Cada salida real es,
+    además, un futuro ejemplo etiquetado.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>11 · Modelos prescriptivos</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s12">
+  <div class="eyebrow">12 · Privacidad y gobernanza</div>
+  <h1>Privacidad por construcción, <em>y el control que no estaba conectado</em></h1>
+  <h2>12.1 Límites impuestos en el código</h2>
+  <table>
+    <tr><th>Límite</th><th>Mecanismo</th><th>Estado</th></tr>
+    <tr><td>Sin contenido</td><td>El esquema del evento no tiene campo para él</td><td><span class="badge b-acc">aplicado</span></td></tr>
+    <tr><td>Consentimiento y estado activo</td><td>Unión SQL en ambos extremos antes de construir el grafo; en diciembre se extendió a las consultas de aristas y de red personal del tablero, que devolvían vínculos con personas sin consentimiento o que ya se habían ido</td><td><span class="badge b-acc">aplicado</span></td></tr>
+    <tr><td>Supresión de grupos pequeños</td><td>Grupos de equidad de menos de 5 suprimidos en SQL y de nuevo en el router; el grupo de referencia también debe tener 5; la API solo devuelve cuántos grupos se ocultaron</td><td><span class="badge b-acc">aplicado</span></td></tr>
+    <tr><td>Retención</td><td>Eventos crudos 90 días, instantáneas 365 días; purga trimestral con bitácora de auditoría</td><td><span class="badge b-acc">aplicado</span></td></tr>
+    <tr><td>Portabilidad</td><td>Exportación por empleado según el art. 20 del RGPD</td><td><span class="badge b-acc">aplicado</span></td></tr>
+    <tr><td>Vistas filtradas por rol</td><td>Gerentes solo ven semáforos; analistas, topología anonimizada; ejecutivos, agregados</td><td><span class="badge b-rej">no aplicado</span></td></tr>
+  </table>
+  <p>La regla de grupos pequeños es un caso de una lección recurrente: la página de equidad prometía un mínimo de cinco por grupo mientras que ni la
+    tarea ni la API lo imponían, así que una banda de antigüedad con dos personas habría expuesto su centralidad. Una garantía de privacidad va en la
+    consulta, con una prueba, no en el texto de la interfaz.</p>
+  <h2>12.2 La evaluación de impacto en la protección de datos</h2>
+  <p>La DPIA concluye que es obligatoria (evaluación automatizada sistemática, tecnología nueva, combinación inesperada de datos) e identifica quince
+    amenazas en cuatro familias: reidentificación, mal uso, explotación técnica y daños del modelo. Dos riesgos residuales requieren acción del cliente
+    antes de desplegar y la plataforma no puede resolverlos: el <b>desvío de uso de los puntajes</b> (usarlos en decisiones de despido, lo que debe
+    prohibirse por contrato) y la <b>amplificación de sesgos demográficos</b> (la evaluación por segmentos debe preceder al uso en producción).</p>
+  <h2>12.3 Un modelo de acceso documentado pero no conectado</h2>
+  <div class="box red">
+    <h4>Hallazgo, diciembre de 2026</h4>
+    <p>La arquitectura, la DPIA, la página de privacidad y la guía MCP describían esquemas por inquilino y respuestas filtradas por rol. En el código, 55
+      rutas de datos usan una conexión que no verifica credenciales y abre el esquema por defecto; solo la ruta de uso de facturación resuelve el inquilino
+      y solo tres rutas de escenarios verifican un rol. Sin inquilino resuelto, el rol por defecto es <span class="mono">hr_admin</span>, así que cualquiera ve todo.</p>
+  </div>
+  <p>La auditoría de diciembre corrigió todos los documentos para que digan qué se aplica, marcó como abierta la amenaza de evasión de rol en la DPIA y
+    registró la corrección como el pendiente de mayor prioridad: resolución de inquilino y verificación de rol en cada ruta de datos, una credencial para
+    el tablero y una prueba por rol que falle si falta el control. La misma auditoría cerró tres brechas menores: un webhook de Stripe que aceptaba eventos
+    sin firma cuando no había secreto configurado (ahora se rechazan, con protección contra repetición y rotación de secretos), una clave de administración
+    leída una sola vez al importar y comparada en tiempo no constante, y una fuga de consentimiento en el grafo del tablero. Quedan dos abiertas: la clave de
+    administración se incluye en el paquete del navegador y un endpoint interno de alertas acepta a cualquiera si su clave está vacía.</p>
+  <p class="small muted">Lección: un control de seguridad necesita una prueba que falle cuando falta, y una dependencia que por defecto asume el rol con
+    más privilegios convierte una conexión olvidada en acceso total silencioso.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>12 · Privacidad y gobernanza</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s13">
+  <div class="eyebrow">13 · Modelos de lenguaje</div>
+  <h1>Un agente en lenguaje natural <em>y un servidor MCP</em></h1>
+  <h2>13.1 Consultas en lenguaje natural</h2>
+  <p><span class="mono">POST /query/natural</span> usa Claude con uso de herramientas. El modelo no escribe SQL: llama herramientas de consulta tipadas
+    definidas en la API y la respuesta se compone con sus resultados. El DAG de salud organizacional y el resumen semanal también usan Claude para redactar
+    informes breves sobre cifras ya calculadas. Los modelos de lenguaje nunca calculan un puntaje; describen puntajes calculados en otra parte.</p>
+  <h2>13.2 El servidor MCP</h2>
+  <p>En noviembre la plataforma sumó un servidor de Model Context Protocol para que un asistente como Claude pueda usar la API y la aplicación web. Es un
+    cliente HTTP de la API, nunca de la base de datos, así que hereda lo que la API impone (y, hoy, lo que no impone).</p>
+  <table>
+    <tr><th>Área</th><th>Herramientas (34 en total; una escribe)</th></tr>
+    <tr><td>Personas y red</td><td>search_employees, get_network_overview, get_employee_profile, find_connection_path, get_reachability, get_knowledge_islands</td></tr>
+    <tr><td>Riesgo</td><td>get_spof_risks, simulate_departure (no guarda nada), get_churn_risks, get_temporal_anomalies</td></tr>
+    <tr><td>Alertas y salud</td><td>get_org_health, get_alerts, get_silo_members, get_departure_report</td></tr>
+    <tr><td>Conocimiento y sucesión</td><td>get_knowledge_risks, get_knowledge_impact, get_succession_plan, get_succession_overview</td></tr>
+    <tr><td>Gerentes e incorporación</td><td>list_managers, get_team_view, get_one_on_one_suggestions, get_onboarding_cohort</td></tr>
+    <tr><td>Escenarios y equipos</td><td>list_scenarios, get_scenario, <b>create_and_run_scenario</b>, compare_scenarios, optimize_team, list_departments_and_domains</td></tr>
+    <tr><td>Equidad, cumplimiento, app</td><td>get_equity_distribution, get_succession_equity_check, get_data_inventory, get_app_link, ask_synapse, check_api_health</td></tr>
+  </table>
+  <div class="cols">
+    <div>
+      <h3>Decisiones de diseño</h3>
+      <ul class="small">
+        <li><b>Resumido, no crudo.</b> Una instantánea del grafo pesa unos 200 KB; las herramientas devuelven lo que necesita la respuesta.</li>
+        <li><b>La falta de datos es un estado.</b> Si un pipeline no ha corrido, la herramienta dice «aún no calculado» en lugar de inventar.</li>
+        <li><b>Cada persona lleva un enlace a la app</b> para que el usuario verifique y actúe en el tablero.</li>
+        <li><b>La documentación como recurso.</b> El modelo puede leer cómo se calcula un puntaje antes de explicarlo.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Deliberadamente no expuesto</h3>
+      <ul class="small">
+        <li>Administración de inquilinos, claves, facturación y uso.</li>
+        <li>Siembra, reinicio y purga de retención (irreversibles).</li>
+        <li>Cambios de consentimiento e importación demográfica: actos legales sobre una persona.</li>
+        <li>La exportación completa del RGPD de un individuo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box gold">
+    <h4>Reglas en las instrucciones del servidor</h4>
+    <p>Los puntajes son señales de triaje para RR. HH., nunca insumos de salario, promoción, desempeño o despido, y no se comparten con la persona
+      puntuada; <span class="mono">critical_uncertain</span> significa revisión; las banderas de equidad son heurísticas de investigación para grupos de al
+      menos cinco; si faltan datos, se dice. Las conversaciones de un asistente se vuelven un nuevo almacén de datos personales que la DPIA debe cubrir.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>13 · Modelos de lenguaje</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s14">
+  <div class="eyebrow">14 · Superficie del producto</div>
+  <h1>Once páginas construidas en torno <em>a un solo grafo</em></h1>
+  <div class="fig"><img class="shot" src="../screenshots/dashboard.png" alt="Tablero"><p class="cap">Figura 6. Tablero principal: indicadores, grafo de colaboración (tamaño de nodo por intermediación) y registro de alertas, sobre la organización de demostración de 120 personas.</p></div>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../screenshots/employee-detail.png" alt="Perfil de empleado"><p class="cap">Figura 7. Perfil de empleado: componentes del SPOF, red personal coloreada con el puntaje propio de cada vecino, simulación «qué pasaría si».</p></div>
+    <div class="fig"><img class="shot" src="../screenshots/manager-view.png" alt="Vista de gerente"><p class="cap">Figura 8. Vista de gerente: un semáforo por colaborador directo y sugerencias para reuniones 1:1, sin puntajes crudos.</p></div>
+  </div>
+  <p class="small">Capturar estas pantallas expuso defectos de producto que ninguna prueba había detectado. Todos los perfiles mostraban «normal», incluido
+    el SPOF más alto de la organización con 0.90, porque la etiqueta tomaba el valor seguro cuando el endpoint no devolvía bandera; el gráfico de red personal
+    coloreaba los nodos por betweenness bajo una leyenda de «riesgo SPOF». Ambos se corrigieron (lo desconocido ahora se muestra como desconocido). Quedan
+    dos: la lista de personas y la vista de gerente describen el involucramiento de las mismas personas con fuentes distintas, y un indicador que dice
+    «0 silos» aparece sobre tres alertas de silo por departamento, huella visible de haber cambiado la unidad de análisis de comunidad a departamento.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>14 · Superficie del producto</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s15">
+  <div class="eyebrow">15 · Evaluación I</div>
+  <h1>Verdad plantada: <em>¿el código implementa el modelo?</em></h1>
+  <p class="lead">Organizaciones sintéticas con roles conocidos; cada número es la salida directa de <span class="mono">tests/validation/</span>,
+    65 pruebas que no necesitan base de datos ni Kafka.</p>
+  <h2>15.1 Identificación SPOF (100 personas, semilla 42)</h2>
+  <div class="cols">
+    <table>
+      <tr><th>Arquetipo</th><th class="n">Puntaje</th><th class="n">Rango</th><th>Bandera</th></tr>
+      <tr><td>Intermediario (2)</td><td class="n">0.80 / 0.75</td><td class="n">2 / 3</td><td>critical / uncertain</td></tr>
+      <tr><td>En retraimiento</td><td class="n">0.86</td><td class="n">1</td><td>critical</td></tr>
+      <tr><td>Experto único (2)</td><td class="n">0.61 / 0.47</td><td class="n">8 / 25</td><td>warning / elevated</td></tr>
+      <tr><td>Silo (máx. de 10)</td><td class="n">0.47</td><td class="n">22</td><td>elevated</td></tr>
+    </table>
+    <table>
+      <tr><th>Métrica</th><th class="n">Resultado</th><th class="n">Umbral</th></tr>
+      <tr><td>Precision@critical</td><td class="n">100 %</td><td class="n">≥ 80 %</td></tr>
+      <tr><td>Sensibilidad en intermediarios</td><td class="n">100 %</td><td class="n">100 %</td></tr>
+      <tr><td>Spearman, medianas por arquetipo</td><td class="n">0.80</td><td class="n">≥ 0.60</td></tr>
+      <tr><td>Spearman vs. daño, individual</td><td class="n">0.565</td><td class="n">≥ 0.30</td></tr>
+      <tr><td>Precision@5 vs. daño</td><td class="n">60 %</td><td class="n">≥ 40 %</td></tr>
+    </table>
+  </div>
+  <p>El arquetipo en retraimiento queda primero en SPOF pero tercero en daño al retirarlo. Es lo esperado: se activa unos 15 días antes de la salida, cuando
+    el grafo ya se adaptó en parte. El SPOF responde «quién debería preocuparnos», no «cuánto dolerá hoy».</p>
+  <h2>15.2 Detectores y modelos</h2>
+  <table>
+    <tr><th>Modelo</th><th>Resultado clave</th><th>Umbral</th></tr>
+    <tr><td>Tendencia de entropía</td><td>RMSE de la pendiente −53 %; falsos positivos de retraimiento 2.5 % (antes 50.8 %)</td><td>≥ 35 %, ≤ 6 %</td></tr>
+    <tr><td>Retraimiento súbito</td><td>Falsas alarmas 0.38 % con un nulo sobredisperso; 100 % de potencia ante una caída de 90 %</td><td>≤ 0.5 %, ≥ 80 %</td></tr>
+    <tr><td>Rotación, grafo vs. tabular (N = 300)</td><td>Regresión logística AUROC 0.722 vs modelo de grafo 0.616; se conserva la línea base</td><td>ambos &gt; 0.5</td></tr>
+    <tr><td>Rotación calibrada (1,500 personas, 30 cortes)</td><td>AUROC fuera de muestra 0.81, ECE 0.011, Brier skill +0.17; etiquetas barajadas 0.52</td><td>≥ 0.70, ≤ 0.03</td></tr>
+    <tr><td>Salidas de pares</td><td>Salidas al azar 0.00 alertas/corrida (antes 2.3); la mitad de un equipo se va: 40 % del resto señalado</td><td>≤ 0.3, ≥ 35 %</td></tr>
+    <tr><td>Equidad estructural (120 personas)</td><td>Etiquetas al azar 0.10 banderas/corrida (antes 1.35); grado −40 %: 100 %; betweenness −60 %: 80 %</td><td>≤ 0.25, ≥ 80 %, ≥ 60 %</td></tr>
+    <tr><td>Anomalías, conforme</td><td>Semana tranquila 0.10 alertas (contaminación fija 5.00); 8 de 8 arquetipos, 0 falsas</td><td>≤ 0.3, 100 %</td></tr>
+  </table>
+  <h2>15.3 Arquetipos del Isolation Forest</h2>
+  <p>Ocho anomalías inyectadas (cuatro arquetipos con dos severidades) entre 100 empleados normales con ruido: las ocho se detectan con la contaminación
+    exacta; con un 5 % fijo se pierden las dos moderadas (colapso de entropía, colapso de puente). El colapso de puente es el patrón más difícil: los
+    valores actuales parecen normales y la señal está en el cambio de betweenness a 7 días (−0.54).</p>
+  <div class="box">
+    <h4>Lo que esta evaluación puede y no puede mostrar</h4>
+    <p>Muestra que las fórmulas se comportan como se diseñaron y detectó errores reales. No puede mostrar que los diseños correspondan a la realidad,
+      porque el generador codifica los mismos supuestos; dos veces un modelo pasó aquí y falló con datos reales (§16).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>15 · Evaluación I</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s16">
+  <div class="eyebrow">16 · Evaluación II</div>
+  <h1>Una red real: <em>donde las simulaciones se equivocaron</em></h1>
+  <p class="lead">SNAP email-Eu-core: el correo de una institución de investigación europea, 1,005 personas y 25,571 aristas con 42 etiquetas de
+    departamento, y 332,334 correos con fecha a lo largo de 803 días. Sin registros de RR. HH. ni etiquetas de «retraimiento real», así que cada prueba
+    usa un nulo que se sabe sin señal o una señal inyectada en historiales reales.</p>
+  <table>
+    <tr><th>Modelo</th><th>Nulo o inyección con datos reales</th><th>Resultado</th><th>La simulación decía</th></tr>
+    <tr><td>Índice de silo</td><td>Etiquetas de departamento barajadas</td><td>Correlación con tamaño <b>+0.00</b> (anterior +0.88)</td><td>insesgado</td></tr>
+    <tr><td>SPOF</td><td>Las 986 personas retiradas una a una</td><td>Spearman con el daño <b>0.85</b> (v2 0.81)</td><td>0.57 individual</td></tr>
+    <tr><td>Bandera de entropía</td><td>Las 4 semanas de cada persona barajadas</td><td><b>2.0 %</b> falsos positivos (12.5 % antes de σ²<sub>extra</sub>)</td><td>2.5 %</td></tr>
+    <tr><td>Bandera de entropía</td><td>Últimas 2 semanas redirigidas a los 2 contactos principales</td><td><b>58 %</b> de potencia</td><td>37 %</td></tr>
+    <tr><td>Retraimiento súbito</td><td>Las 12 semanas de cada persona barajadas</td><td><b>1.5 %</b> falsas alarmas (Poisson v1 32–43 %)</td><td>0.05 % (v1)</td></tr>
+    <tr><td>Retraimiento súbito</td><td>Caída de 90 % inyectada por 3 semanas</td><td><b>53 %</b> de potencia por persona</td><td>94–100 % (v1)</td></tr>
+    <tr><td>Alertas poblacionales</td><td>Semanas de todos barajadas (~117 personas)</td><td><b>0.00</b> falsas alertas por corrida (α crudo 1.4–1.7)</td><td>—</td></tr>
+    <tr><td>Salidas de pares</td><td>20 personas al azar «se van»</td><td><b>10 %</b> de corridas con alguna alerta, mediana 0 (antes ~23 por corrida)</td><td>0.00</td></tr>
+    <tr><td>Equidad estructural</td><td>Etiquetas al azar sobre centralidad real</td><td><b>0.2</b> banderas por corrida (antes 2.5)</td><td>0.10</td></tr>
+    <tr><td>Rotación</td><td>331 personas que dejan de aparecer = salidas</td><td>AUROC <b>0.57</b>, Brier skill +0.004, ECE 0.046</td><td>0.81, ECE 0.011</td></tr>
+    <tr><td>Exposición a pares como variable</td><td>Mismas etiquetas, con y sin ella</td><td>AUROC 0.566 vs 0.560: <b>sin señal</b></td><td>—</td></tr>
+  </table>
+  <h2>16.1 Cómo leer los resultados</h2>
+  <div class="cols">
+    <div>
+      <h3>Revertido</h3>
+      <p class="small">El detector de retraimiento súbito de Poisson (0.05 % → 32–43 % de falsas alarmas) y el modelo de ruido de la bandera de
+        entropía (2.5 % → 12.5 %). La colaboración real tiene ciclos semanales, sobredispersión y cambios de contrapartes entre semanas más allá del ruido
+        de muestreo. Ambos se reconstruyeron y ahora los protegen pruebas que la CI ejecuta cuando puede descargar los datos.</p>
+      <h3>Confirmado</h3>
+      <p class="small">El índice de silo es insesgado con datos reales, y la betweenness no dirigida es ligeramente mejor que la dirigida: una pérdida
+        de precisión anterior era un artefacto de un generador que define a los puentes por quién inicia el contacto.</p>
+    </div>
+    <div>
+      <h3>La predicción de salidas es débil</h3>
+      <p class="small">AUROC fuera de tiempo de 0.57 cuando 0.50 es el azar, y un Brier skill apenas positivo. La calibración se sostuvo hasta que la tasa
+        base pasó de 1.1 % a 5.9 % entre el periodo de entrenamiento y el de prueba. Las etiquetas son ruidosas (desaparecer del correo no es renunciar),
+        pero la lectura honesta es que los metadatos por sí solos dicen poco sobre la intención de irse.</p>
+      <h3>La estructura es sólida</h3>
+      <p class="small">De quién depende la red puede medirse, con incertidumbre, y sigue de cerca el daño real de retirar a cada persona.</p>
+    </div>
+  </div>
+  <p class="small muted">Los datos se descargan al correr las pruebas y no se incluyen en el repositorio, porque SNAP no declara una licencia de
+    redistribución; las pruebas se omiten si faltan. Fuentes: Yin et al. (2017), Leskovec et al. (2007), Paranjape et al. (2017).</p>
+  <div class="foot"><b>O<i>PB</i></b><span>16 · Evaluación II</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s17">
+  <div class="eyebrow">17 · Revisión crítica</div>
+  <h1>Amenazas a la validez <em>y lo que sigue abierto</em></h1>
+  <h2>17.1 Validez interna</h2>
+  <ul>
+    <li><b>Simulaciones que coinciden con el modelo.</b> Las pruebas sintéticas comparten los supuestos del generador; dos detectores «validados» fallaron con datos reales. Los resultados de §15 son evidencia de una implementación correcta, no de adecuación.</li>
+    <li><b>Pesos ajustados sobre las redes de evaluación.</b> Los pesos SPOF se eligieron con las mismas dos redes en que se evalúan. Hace falta una organización reservada, idealmente con salidas reales, antes de leer el 0.85 como un resultado fuera de muestra.</li>
+    <li><b>Una prueba con suerte.</b> En diciembre una prueba con la red real pasaba con una semilla de hash de Python y fallaba con otra, porque iteraba un conjunto. Su umbral se había calibrado con un solo orden; la prueba corregida verifica lo que BH realmente controla (proporción de corridas con alguna alerta) y la cifra documentada cambió.</li>
+  </ul>
+  <h2>17.2 Validez externa</h2>
+  <ul>
+    <li><b>Una sola red real.</b> El correo de una institución de investigación no es el Slack, Jira y GitHub de una empresa. Los pesos por canal se argumentan con la teoría de la riqueza de medios; no se ajustan.</li>
+    <li><b>Sin salidas reales.</b> Las etiquetas de rotación con datos reales son desapariciones del correo. La palanca dominante del modelo de valor no puede estimarse hasta que un piloto registre salidas e intervenciones.</li>
+    <li><b>Proporción fija de personas críticas.</b> Los niveles por rango señalan como críticas a cerca del 12 % de cualquier organización, sea cual sea su estructura.</li>
+  </ul>
+  <h2>17.3 Validez de constructo</h2>
+  <ul>
+    <li><b>Dependencia no es valor.</b> El SPOF mide dependencia estructural; usarlo como puntaje de contribución sería un error de categoría y erosionaría la honestidad de la señal de la que depende.</li>
+    <li><b>Las vacaciones parecen retraimiento.</b> Las fechas de ausencia del HRIS podrían suprimir las alertas de retraimiento súbito; aún no se implementa.</li>
+    <li><b>Contagio vs. causa común.</b> Las alertas de salidas de pares no distinguen el contagio de un equipo que pierde a su gerente; la alerta solo afirma un riesgo elevado.</li>
+    <li><b>Sesgo de consentimiento.</b> Las personas sin consentimiento no están en el grafo, lo que distorsiona la centralidad a su alrededor en una dirección conocida.</li>
+  </ul>
+  <h2>17.4 Ingeniería y gobernanza</h2>
+  <table>
+    <tr><th>#</th><th>Pendiente</th><th>Esfuerzo</th></tr>
+    <tr><td>10</td><td><b>Aplicar inquilino y rol en cada ruta de datos</b>; credencial para el tablero; una prueba por rol</td><td>L</td></tr>
+    <tr><td>11</td><td>Clave de administración incluida en el paquete del navegador; mover las acciones de administración a una sesión de servidor</td><td>M</td></tr>
+    <tr><td>5</td><td>Validar los pesos SPOF con salidas reales y reajustarlos por inquilino</td><td>L</td></tr>
+    <tr><td>5c</td><td>El modelo de rotación no puede entrenarse hasta que el registro tenga ≥ 90 días y ≥ 20 salidas</td><td>S (esperar)</td></tr>
+    <tr><td>8</td><td>Unificar el indicador de silos del tablero con las alertas por departamento</td><td>S</td></tr>
+    <tr><td>9</td><td>Hacer idempotente la siembra de demostración (un reintento duplicó la organización 120 → 240 → 360)</td><td>M</td></tr>
+  </table>
+  <h2>17.5 Proceso</h2>
+  <p>La documentación se desvió del código más de una vez: pesos por canal documentados y nunca aplicados, una DPIA que calificaba como bajo el riesgo
+    residual del acceso sin autenticación mientras las rutas de datos no verificaban credenciales, y documentos versionados del modelo que reemplazaban
+    secciones con «sin cambios respecto al original» cuando el original ya no estaba en el repositorio. La bitácora de desviaciones y las pruebas que
+    importan los valores documentados son la respuesta. El agente de IA que implementó la revisión también la evaluó y redactó este documento; la
+    mitigación es que cada cifra puede reproducirse con las pruebas del repositorio y que los resultados desfavorables aparecen en las mismas tablas que
+    los favorables.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>17 · Revisión crítica</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s18">
+  <div class="eyebrow">18 · Conclusión</div>
+  <h1>La estructura se puede medir. <em>La intención, casi nunca.</em></h1>
+  <h2>18.1 Respuestas a las preguntas de investigación</h2>
+  <table>
+    <tr><th>PI</th><th>Respuesta</th><th>Estado</th></tr>
+    <tr><td>PI1 · puntaje estructural</td><td>Sí, con la evidencia disponible. Ajustado al daño medido al retirar personas, el SPOF alcanza Spearman 0.85 en una red real y pasa todos los umbrales plantados, con una P(crítico) bootstrap que reserva los casos inciertos para revisión. Aún no se prueba en una organización reservada ni con salidas reales.</td><td><span class="badge b-acc">respaldado</span></td></tr>
+    <tr><td>PI2 · detectores con tasa de falsas alarmas conocida</td><td>Sí. Con nulos de permutación o conformes y control BH, las corridas tranquilas disparan 0–0.2 falsas alertas donde las reglas anteriores disparaban 1.35–23. La potencia es moderada (36–58 % ante retraimiento inyectado) y la limita el volumen de datos por persona.</td><td><span class="badge b-acc">respaldado</span></td></tr>
+    <tr><td>PI3 · riesgo de salida calibrado</td><td>En parte. Calibrado cuando la tasa base es estable (ECE 0.011 en simulación), desviado cuando no lo es (0.046 con datos reales); el orden con datos reales es débil (AUROC 0.57). La exposición a pares no aporta nada ahí.</td><td><span class="badge b-pro">débil</span></td></tr>
+    <tr><td>PI4 · privacidad y acceso en el código</td><td>Solo metadatos, consentimiento, retención y supresión de grupos pequeños se aplican y se prueban. Las vistas filtradas por rol no: las rutas de datos tratan a todo usuario como administrador.</td><td><span class="badge b-rej">en parte</span></td></tr>
+    <tr><td>PI5 · valor real</td><td>Un prototipo funcional con un núcleo estructural medido y una hipótesis de valor con protocolo de piloto; no se ha medido valor para ningún cliente.</td><td><span class="badge b-sup">sin verificar</span></td></tr>
+  </table>
+  <h2>18.2 Lo que el proyecto enseña más allá de sí mismo</h2>
+  <ol>
+    <li><b>Primero la pregunta del nulo.</b> Para cada alerta: ¿cuántas dispara cuando no pasa nada? Tres de cuatro detectores no podían responderlo, y uno ni siquiera podía disparar.</li>
+    <li><b>Ajustar a lo observable.</b> Cuando el objetivo de un puntaje puede medirse, aunque sea solo en un banco de pruebas, argumentar menos y ajustar más, y luego restringir el ajuste con los umbrales del dominio.</li>
+    <li><b>Tu simulador coincide con tu modelo; la realidad no tiene por qué.</b> Construir nulos con datos reales e inyectar señales conocidas en historiales reales.</li>
+    <li><b>Una promesa de privacidad o seguridad es una prueba, no una frase.</b> Cada brecha encontrada en diciembre era un control documentado sin una prueba que fallara detrás.</li>
+  </ol>
+  <h2>18.3 Valor real hoy</h2>
+  <p>Organizational Synapse es un instrumento creíble para una tarea: mostrar a RR. HH., con incertidumbre explícita y falsas alarmas acotadas, de qué
+    personas y vínculos depende estructuralmente la organización y qué le haría un cambio propuesto. No predice quién va a renunciar, y la documentación
+    ya lo dice en la primera página. Antes de cualquier despliegue con empleados reales necesita aplicar roles en cada ruta de datos, una prohibición
+    contractual de usarlo en decisiones de empleo, una evaluación de sesgos por segmento y un piloto que convierta las salidas en las etiquetas que esta
+    revisión no pudo obtener.</p>
+  <div class="box green">
+    <h4>Próximos hitos</h4>
+    <p>Cerrar el pendiente 10 con pruebas por rol · correr el piloto de 90 días · validar el SPOF con salidas reales · entrenar el modelo de rotación con el
+      registro a la fecha de corte cuando tenga suficiente historia · reevaluar el retador GNN con N &gt; 500 empleados etiquetados en tres cohortes.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>18 · Conclusión</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="sref">
+  <div class="eyebrow">Referencias</div>
+  <h1>Fuentes</h1>
+  <div class="cols small">
+    <div>
+      <p>AlKetbi, A., Yam, P., Marti, G., et al. (2025). Network contagion in financial labor markets: predicting turnover in Hong Kong. Complex Networks &amp; Their Applications XIV, Springer; arXiv:2509.08001.</p>
+      <p>Bates, S., Candès, E., Lei, L., Romano, Y., &amp; Sesia, M. (2023). Testing for outliers with conformal p-values. Annals of Statistics, 51(1).</p>
+      <p>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate. JRSS B, 57(1), 289–300.</p>
+      <p>Besag, J., &amp; Clifford, P. (1991). Sequential Monte Carlo p-values. Biometrika, 78(2), 301–304.</p>
+      <p>Blondel, V. D., Guillaume, J.-L., Lambiotte, R., &amp; Lefebvre, E. (2008). Fast unfolding of communities in large networks. J. Stat. Mech.</p>
+      <p>Brandes, U. (2001). A faster algorithm for betweenness centrality. Journal of Mathematical Sociology, 25(2), 163–177.</p>
+      <p>Burt, R. S. (1992). Structural Holes. Harvard University Press. (2004). Structural holes and good ideas. AJS, 110(2).</p>
+      <p>Coleman, J. S. (1958). Relational analysis: the study of social organizations with survey methods. Human Organization, 17(4).</p>
+      <p>Cross, R., &amp; Parker, A. (2004). The Hidden Power of Social Networks. Harvard Business School Press.</p>
+      <p>Daft, R. L., &amp; Lengel, R. H. (1986). Organizational information requirements, media richness and structural design. Management Science, 32(5).</p>
+      <p>DerSimonian, R., &amp; Laird, N. (1986). Meta-analysis in clinical trials. Controlled Clinical Trials, 7(3), 177–188.</p>
+      <p>Felps, W., et al. (2009). Turnover contagion. Academy of Management Journal, 52(3), 545–561.</p>
+      <p>Freeman, L. C. (1977). A set of measures of centrality based on betweenness. Sociometry, 40(1), 35–41.</p>
+      <p>Granovetter, M. S. (1973). The strength of weak ties. AJS, 78(6), 1360–1380.</p>
+      <p>Guo, C., Pleiss, G., Sun, Y., &amp; Weinberger, K. Q. (2017). On calibration of modern neural networks. ICML.</p>
+      <p>Hevner, A. R., March, S. T., Park, J., &amp; Ram, S. (2004). Design science in information systems research. MIS Quarterly, 28(1).</p>
+    </div>
+    <div>
+      <p>Leskovec, J., Kleinberg, J., &amp; Faloutsos, C. (2007). Graph evolution: densification and shrinking diameters. ACM TKDD, 1(1).</p>
+      <p>Liu, F. T., Ting, K. M., &amp; Zhou, Z.-H. (2008). Isolation Forest. ICDM.</p>
+      <p>Moreno, J. L. (1934). Who Shall Survive? Nervous and Mental Disease Publishing.</p>
+      <p>Nemhauser, G. L., Wolsey, L. A., &amp; Fisher, M. L. (1978). An analysis of approximations for maximizing submodular set functions. Math. Programming, 14.</p>
+      <p>Nygard, M. (2011). Documenting Architecture Decisions.</p>
+      <p>Paranjape, A., Benson, A. R., &amp; Leskovec, J. (2017). Motifs in temporal networks. WSDM.</p>
+      <p>Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall's tau. JASA, 63. Theil, H. (1950). Indagationes Mathematicae, 12.</p>
+      <p>Veličković, P., et al. (2018). Graph attention networks. ICLR.</p>
+      <p>Vovk, V., Gammerman, A., &amp; Shafer, G. (2005). Algorithmic Learning in a Random World. Springer.</p>
+      <p>Wenger, E. (1998). Communities of Practice. Cambridge University Press.</p>
+      <p>Yin, H., Benson, A. R., Leskovec, J., &amp; Gleich, D. F. (2017). Local higher-order graph clustering. KDD. (SNAP email-Eu-core.)</p>
+      <p>Reglamento (UE) 2016/679 (RGPD), arts. 20, 22 y 35. Reglamento (UE) 2024/1689 (Ley de IA), anexo III. EEOC Uniform Guidelines (regla de cuatro quintos). Estimaciones de costo de reemplazo de SHRM.</p>
+      <h3 style="margin-top:8px">Registros del proyecto</h3>
+      <p>Decisiones de diseño: <span class="mono">docs/Decisions.md</span> (1–25). Fórmulas implementadas y bitácora de desviaciones: <span class="mono">docs/MATH_MODEL.md</span>.
+        Resultados: <span class="mono">docs/VALIDATION.md</span>, <span class="mono">tests/validation/</span>. Ficha del modelo de rotación: <span class="mono">docs/MODEL_CARD_CHURN.md</span>.
+        Lecciones y pendientes: <span class="mono">docs/LESSONS_LEARNED.md</span>. DPIA: <span class="mono">docs/DPIA_THREAT_MODEL.md</span>.
+        Modelo de valor: <span class="mono">docs/BUSINESS_VALUE.md</span>. MCP: <span class="mono">docs/MCP.md</span>. Capturas: <span class="mono">docs/screenshots/</span>,
+        tomadas de la demostración sembrada con 120 personas.</p>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>Referencias</span><span class="pn"></span></div>
+</section>
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll("section.page"));
+  pages.forEach(function (p, i) { var n = p.querySelector(".pn"); if (n) n.textContent = String(i + 1); });
+  document.querySelectorAll(".tp").forEach(function (t) {
+    var target = document.getElementById(t.getAttribute("data-ref"));
+    t.textContent = target ? String(pages.indexOf(target) + 1) : "";
+  });
+  if (location.search.indexOf("check") >= 0) {
+    var over = [];
+    pages.forEach(function (p, i) {
+      var foot = p.querySelector(".foot"); var limit = foot ? foot.getBoundingClientRect().top : p.getBoundingClientRect().bottom;
+      var maxBottom = 0;
+      Array.prototype.forEach.call(p.children, function (c) { if (c !== foot && !c.classList.contains("meta")) { maxBottom = Math.max(maxBottom, c.getBoundingClientRect().bottom); } });
+      if (maxBottom > limit - 2) over.push((i + 1) + ":" + (p.id || "cover") + ":+" + Math.round(maxBottom - limit) + "px");
+    });
+    var d = document.createElement("div"); d.id = "overflow-report"; d.textContent = "OVERFLOW[" + over.join(",") + "]"; document.body.appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>
